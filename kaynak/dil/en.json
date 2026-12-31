@@ -570,5 +570,9 @@
  "Onayla": "Confirm",
  "İki adımlı girişi kapat": "Turn off two-step login",
  "Üye:": "Member:",
- "Gamerack,": "Gamerack,"
+ "Gamerack,": "Gamerack,",
+ "Konsol ve PC’de var": "On console and PC",
+ "Konsolda var": "On console",
+ "PC’de var": "On PC",
+ "Xbox Game Pass": "Xbox Game Pass"
 }
