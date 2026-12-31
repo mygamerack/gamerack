@@ -1,0 +1,53 @@
+# Her pazartesi oyun veritabanını (Steam), Game Pass / EA Play listesini (Microsoft) ve ana sayfanın büyük oyun havuzunu yeniler, siteyi yayınlatır.
+# Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Haftalık güncelleme > Run workflow
+name: Haftalık güncelleme
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/haftalik.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: haftalik
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            hepsi
+            profil
+            sahne
+            img/b
+            kaynak/net
+      - name: Oyun veritabanı
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q pillow==11.3.0
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/steam_al.py "$RUNNER_TEMP/steam.jsonl"
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/veri_yaz.py "$RUNNER_TEMP/steam.jsonl"
+      - name: Game Pass ve EA Play
+        continue-on-error: true
+        run: |
+          python3 -I kaynak/net/uyelik.py
+          python3 -I kaynak/net/uyelik_yaz.py
+      - name: Kaydet ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A hepsi profil sahne games.json uyelik.json img/b/adres.json kaynak/net/uyelik.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          python3 -I kaynak/net/surum_yaz.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html en.html surum.txt
+          git commit -qm "Haftalık güncelleme"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
