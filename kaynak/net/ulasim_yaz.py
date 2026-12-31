@@ -1,6 +1,6 @@
 # "Ulaşım simülatörü" türünü (29, harfi D) yalnız üyelikli sitenin verisine yazar. deneme: python3 -I net/ulasim_yaz.py ; yazmak için: yaz
 import json,re,sys,os,random
-S='/home/user/oyun-sitesi/';R={int(k):v for k,v in json.load(open('/home/user/oyun-kaynak/net/ulasim.json')).items()}
+S='/home/user/oyun-sitesi/';R={int(k):v for k,v in json.load(open('/home/user/oyun-kaynak/net/ulasim.json')).items()} if os.path.exists('/home/user/oyun-kaynak/net/ulasim.json') else {}
 GUC={10383,1616};ARAC={1100687,15045,7622,6910,13577};YOL={1644}
 # Savaş, yarış, korku ve benzeri ağır basıyorsa ulaşım simülatörü sayılmaz
 YOK={37799,4168,11104,1678,4994,1774,1663,4255,4885,1667,122,3814,1716,1625,1659,4637,4026,9551,3799,12095,9130,5613,1665,1664,1721,1645,16598,701,15564,87918,4520,5900,1684,1755,7208,5900,220585,22602,1743,3916,84,1445}

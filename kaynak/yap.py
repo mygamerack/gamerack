@@ -108,6 +108,20 @@ u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb
  const dg=(k,ad,c,p)=>c||p?`<a class="b upb ${k}" href="https://www.xbox.com/${en?'en-US':'tr-TR'}/games/store/x/${o[0]}" target="_blank" rel="noopener"><b>${ad}</b><small>${c&&p?'Konsol ve PC’de var':c?'Konsolda var':'PC’de var'}</small></a>`:'';
  return dg('gp','Xbox Game Pass',f.includes('k'),f.includes('p'))+dg('ea','EA Play',f.includes('e'),f.includes('f'))};
 const detay=(id,el)=>{'''))
+# Ana sayfanın büyük oyunları: havuz (ozet.json: vit ve hv) her hafta yenilenir (net/veri_yaz.py), sayfa bu havuzdan her gün başka bir takım gösterir
+u=d(u,("const kod=g=>g.own?'':","const kod=g=>g.own?'':g.c?'s'+g.id.slice(1):g.sk?'s'+g.sk:"),("if(k[0]==='n')g.nk=kn;else if(k[0]==='e')","if(k[0]==='s')g.sk=kn;else if(k[0]==='n')g.nk=kn;else if(k[0]==='e')"),
+ ("const renkK=g=>RK[g.id]||(kod(g)?Kapak.renk(kod(g)):","const renkK=g=>RK[g.id]||OZ?.hv?.[g.id]?.[1]||(kod(g)&&!/^s/.test(kod(g))?Kapak.renk(kod(g)):"),
+ ("const vitrin=()=>(OZ?.vit||[]).map(arsiv).filter(g=>g?.d);",'''const GNO=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+// Listeyi n'lik takımlara böler, günün takımını verir; bütün takımlar gösterilmeden aynı oyun yeniden gelmez, her turda sıra yeniden karışır
+const gunluk=(l,n)=>{if(l.length<=n)return l;const t=Math.ceil(l.length/n),c=Math.floor(GNO/t),z=s=>{let h=2166136261^c;for(const x of s)h=Math.imul(h^x.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0},r=[...l].sort((a,b)=>z(a.id)-z(b.id)),b=GNO%t*n;return[...r.slice(b,b+n),...r.slice(0,Math.max(0,b+n-r.length))]};
+const vitrin=()=>gunluk([...OZ?.vit||[],...Object.keys(OZ?.hv||{})].map(i=>arsiv(i)).filter(g=>g?.d&&!g.u),14);
+const buyuk=g=>g.b||!!OZ?.hv?.[g.id];
+const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.test(v[0])){b.h='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+(navigator.connection?.saveData?v[0].replace('_2x',''):v[0]);HVO[b.h]=[+v[2]||50,45]}return b};'''.replace('\\\\','\\')),
+ ("up=all.filter(g=>g.d&&days(g.d)>=0&&(S[g.id]||g.h)).slice(0,12);const v=vitrin()","{const c=all.filter(g=>g.d&&days(g.d)>=0&&(S[g.id]||buyuk(g))),f=c.filter(g=>S[g.id]).slice(0,6),s=new Set([...f,...gunluk(c.filter(g=>!S[g.id]),12-f.length)]);up=c.filter(g=>s.has(g))}const v=vitrin()"),
+ ("Kabuk1.kur(0,o.map(bic))","Kabuk1.kur(0,o.map(bicB))"),("all.filter(g=>g.b&&g.h&&g.d&&days(g.d)>0)","all.filter(g=>buyuk(g)&&g.d&&days(g.d)>0)"),(".slice(0,24).map(bic));",".slice(0,24).map(bicB));"),
+ # Çıkan oyun Yaklaşanlar'dan düşer; arşivde ve takip listesinde kalır
+ ("all.filter(g=>(!mine||S[g.id])&&","all.filter(g=>(mine?S[g.id]:gelecek(g))&&"),
+ ("y>'2027'?y:","y>YS?y:"),("const head=g=>","const YS=''+Math.max(2027,new Date().getFullYear()),YS1=''+(+YS+1);const head=g=>"),("(g.k>'2028'&&","(g.k>YS1&&"))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -121,7 +135,13 @@ AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))
 SN=sorted(__import__('glob').glob(SITE+'sahne/*.json'));SV=hashlib.sha256(b''.join(open(x,'rb').read() for x in SN)).hexdigest()[:10]
 KNET+=open('sahne.js').read().replace('@N@',SV).replace('/*DEPOLAR*/',json.dumps(open('net/depo.txt').read().split(),separators=(',',':')))
-KBK=d(open('kabuk.js').read(),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
+KNET='const HVO={};'+d(KNET,("odak=u=>(ODK[","odak=u=>(HVO[u]||ODK["),("if(k.startsWith('img/'))return indir(k);","if(/^(img\\/|https:)/.test(k))return indir(k);if(k.startsWith('kap:s')){const u=await Net.yol(k.slice(4));if(!u)throw 0;const b=await indir(u),c=document.createElement('canvas');c.width=96;c.height=54;const x=c.getContext('2d');x.filter='blur(2px)';x.drawImage(b,0,0,96,54);b.close();return createImageBitmap(c)}"),
+ # Kodu s ile başlayan kapaklar (sonradan eklenen oyunlar) doğrudan Steam'den gelir
+ ("const ciz=c=>{c.iste=1;if(c.dolu)return;","const ciz=c=>{c.iste=1;if(c.dolu)return;if(c.dataset.kap[0]==='s'){Net.tek(c);return}"))
+KNET=d(KNET,("return{async yol(k)",'''let tn=0;const tb=[];const tek=async c=>{if(c.bek)return;c.bek=1;if(tn>3)await new Promise(r=>tb.push(r));tn++;let b;try{if(c.isConnected&&c.iste&&!c.dolu){await(A||adres());b=await getir(c.dataset.kap)}}catch{}tn--;tb.shift()?.();c.bek=0;if(!b)return;
+ if(c.isConnected&&c.iste&&!c.dolu){const w=Math.min(hedef(c),b.width);c.width=w;c.height=Math.round(w*187/400);const x=c.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);c.dolu=c.net=1;if(!document.documentElement.classList.contains('still'))c.animate([{opacity:0},{opacity:1}],260)}b.close()};
+return{tek,async yol(k)'''))
+KBK=d(open('kabuk.js').read(),("{if(g.h.startsWith('img/')){$('yedek')","{if(/^(img\\/|https:)/.test(g.h)){$('yedek')"),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
 KBK=d(KBK,(' onload="this.style.opacity=1"',''),("</div>`;const c=kap.querySelector('canvas');","</div>`;kap.querySelector('img')?.addEventListener('load',e=>{e.target.style.opacity=1});const c=kap.querySelector('canvas');"),("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
