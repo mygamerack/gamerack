@@ -1,5 +1,5 @@
 # Her pazartesi Xbox Game Pass ve EA Play listesini Microsoft'un kataloğundan yeniler ve siteyi yayınlatır.
-# Elle çalıştırmak için: Actions > Game Pass ve EA Play listesi > Run workflow
+# Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Game Pass ve EA Play listesi > Run workflow
 name: Game Pass ve EA Play listesi
 on:
   schedule:
