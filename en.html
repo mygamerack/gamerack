@@ -247,7 +247,7 @@ dialog .b.kpt{position:absolute;z-index:4;top:22px;right:22px;width:52px;height:
 /* 2K ve 4K ekranlarda pencere yazısıyla birlikte büyür; --z değerini pencere.js ölçer */
 dialog{zoom:var(--z,1)}@media(min-width:721px){dialog{max-height:calc(92dvh/var(--z,1))}}
 </style><script>// GitHub Pages dosyaları tarayıcıda 10 dakika tutulur. Veri dosyaları sürüm numarasıyla istenir; sayfa eskiyse kendini bir kez yeniler
-(()=>{const S='a1178ff9a4',D='b620583814',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
+(()=>{const S='56c44e796f',D='b620583814',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
 let son=0;const bak=async()=>{son=Date.now();try{const r=await F('surum.txt?'+son,{cache:'no-store'}),t=(await r.text()).trim();if(!r.ok||!/^\w{10}$/.test(t)||t===S||sessionStorage.getItem('surum')===t)return;
  const y=await(await F(location.pathname,{cache:'reload'})).text();if(!y.includes(t))return;const p=document.getElementById('panel');if(document.querySelector('dialog[open]')||son<Date.now()-15e3&&p&&!p.hidden)return;sessionStorage.setItem('surum',t);location.reload()}catch{}};
 bak();document.addEventListener('visibilitychange',()=>{const p=document.getElementById('panel');if(!document.hidden&&Date.now()-son>6e5&&p?.hidden)bak()})})();
@@ -257,7 +257,7 @@ const DIL=(()=>{const{x:X,t:T}={"x":{"simülasyon":"simulation","macera":"advent
 const W=[[/^(\d{4}) (?:ilk|birinci|1\.) çeyrek$/,'Q1 $1'],[/^(\d{4}) (?:ikinci|2\.) çeyrek$/,'Q2 $1'],[/^(\d{4}) (?:üçüncü|3\.) çeyrek$/,'Q3 $1'],[/^(\d{4}) (?:son|dördüncü|4\.) çeyrek$/,'Q4 $1'],[/^(\d{4}) ilk yarısı$/,'First half of $1'],[/^(\d{4}) ikinci yarısı$/,'Second half of $1'],[/^(\d{4}) ortası$/,'Mid $1'],[/^(\d{4}) sonu$/,'Late $1'],[/^(\d{4}) başı$/,'Early $1'],[/^Tarih yok$/,'No date']];
 const w=s=>{for(const[r,y]of W)if(r.test(s))return s.replace(r,y);return s.replace(/^[\p{L}]+/u,m=>A[m]||m)};
 const x=s=>T[s]||s.replace(/2\. Dünya Savaşı/gi,'ikinci dünya savaşı').split(/\.\s+|\.$/).filter(Boolean).map(c=>{const t=c.split(',').map(p=>X[lo(p.trim())]||p.trim()).join(', ');return t[0].toUpperCase()+t.slice(1)+'.'}).join(' ');
-let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=a1178ff9a4').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
+let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=56c44e796f').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
 </script></head><body>
 <img id="yedek" alt=""><canvas id="sivi" aria-hidden="true"></canvas>
 <header id="ust"><div id="marka"><svg class="mrk" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M60 18H49a4 4 0 0 0-4-4H18a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4v-1H19v-8h41v11a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4h32a12 12 0 0 1 12 12z"/><g><rect x="19" y="18.5" width="7" height="16" rx="1.5"/><rect x="28.5" y="18.5" width="7" height="16" rx="1.5"/><path d="m39 20.7 6.5-2.4 5.5 14.6-6.5 2.4z"/></g></svg><b id="logo">Gamerack</b></div>
@@ -1159,7 +1159,7 @@ const yonCiz=()=>{if(!sahip)return uyeListeye();uyYaz(`<button class="b" data-ug
 $('hyk').onclick=()=>yonGit();
 const adresUye=()=>{const m=/^#uye\/(.+)$/.exec(location.hash);if(!m)return'';try{return decodeURIComponent(m[1])}catch{return''}};
 addEventListener('popstate',()=>{const a=adresUye();if(a){if(a!==uyAd)uyeGit(a,0)}else if(yonAdres()&&sahip)uyAd='',uyGor('yon');else if(msjAdres()&&BEN)msjGit(msjAd(),0);else if(location.hash==='#kutuphane'&&UG!=='ben'&&UG!=='uye')uyeListeye()});
-const uyBasla=a=>{if(!UA.url){for(const i of['uy','uyk'])$(i).hidden=true;yorumCek=null;return}uyDug();Cam.kutu($('uys'));const j=/access_token|error_description/.test(ilkAdres);let var_=null;try{var_=localStorage.getItem('oyun.oturum')}catch{}if(j)history.replaceState(null,'',ilkAdres);if(var_||j)sbAl().catch(()=>{});if(a)ilk.then(()=>uyeGit(a,0))};
+const uyBasla=a=>{if(!UA.url){for(const i of['uy','uyk'])$(i).hidden=true;yorumCek=null;return}uyDug();Cam.kutu($('uys'));const j=/access_token|error_description/.test(ilkAdres);let var_=null;try{var_=localStorage.getItem('oyun.oturum')}catch{}if(/[#&]error(_code|_description)?=/.test(ilkAdres)){history.replaceState(null,'',location.pathname);setTimeout(()=>{girisAc();umod('unut');$('uh').textContent='This link has expired or was already used. Request a new one.'},900);if(var_)sbAl().catch(()=>{});return}if(j)history.replaceState(null,'',ilkAdres);if(var_||j)sbAl().catch(()=>{});if(a)ilk.then(()=>uyeGit(a,0))};
 // ---- Topluluk: profil resmi, rozet, mesaj, uyarı, yasak ve yönetim işlemleri. Veritabanı kurulumu yapılmadıysa (YENI=false) hiçbiri görünmez
 let YENI=null,YASAK=null,DURUM=null,okunmamis=0;
 const RZR={kirmizi:'Red',altin:'Gold',mavi:'Blue',yesil:'Green',mor:'Purple',pembe:'Pink',gri:'Gray'},FOTO=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
