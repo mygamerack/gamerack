@@ -1,17 +1,19 @@
 # Yasal bilgiler sayfaları: yasal.html (Türkçe) ve legal.html (İngilizce). yap.py çağırır.
 HUKUK,DESTEK='gamerack.legal@gmail.com','gamerack.support@gmail.com'
-GUN=('31 Aralık 2026','December 31, 2026')
+GUN=('1 Ocak 2027','January 1, 2027')
 IL=lambda a:f'<a href="mailto:{a}">{a}</a>'
 TR=[('kosullar','Kullanım koşulları',f'''
 <p>Gamerack, video oyunları için ücretsiz bir arşiv ve kişisel kütüphane sitesidir. Siteyi kullanarak bu koşulları kabul edersin. Kabul etmiyorsan siteyi kullanma.</p>
 <h3>Sitenin ne olduğu</h3>
 <p>Gamerack oyun satmaz, oyun dosyası, rom, crack ya da indirme bağlantısı sunmaz. Sitede reklam ve ücretli hizmet yoktur. Gamerack; Valve, Steam, YouTube, HowLongToBeat, Sony, Microsoft, Nintendo ya da herhangi bir oyun yayıncısıyla bağlantılı değildir, onlar tarafından onaylanmış ya da desteklenmiş değildir.</p>
 <h3>Üyelik</h3>
-<ul><li>Üye olmak için en az 13 yaşında olmalısın. Yaşadığın ülke daha yüksek bir yaş arıyorsa o yaş geçerlidir. 18 yaşından küçüksen velinin izni gerekir.</li><li>Şifreni korumak ve hesabından yapılanlar senin sorumluluğundadır.</li><li>Başka birinin ya da bir kurumun kimliğine bürünen kullanıcı adı alma.</li><li>Hesabını istediğin an, hesap pencerendeki “Hesabı sil” bölümünden silebilirsin.</li></ul>
+<ul><li>Üye olmak için en az 13 yaşında olmalısın. Yaşadığın ülke daha yüksek bir yaş arıyorsa o yaş geçerlidir. 18 yaşından küçüksen velinin izni gerekir.</li><li>Şifreni korumak ve hesabından yapılanlar senin sorumluluğundadır.</li><li>Başka birinin ya da bir kurumun kimliğine bürünen kullanıcı adı alma. Site yönetimi gibi görünen adlar kapalıdır.</li><li>Hesabını istediğin an, hesap pencerendeki “Hesabı sil” bölümünden silebilirsin.</li></ul>
 <h3>Yasak olanlar</h3>
 <ul><li>Hakaret, tehdit, taciz, nefret söylemi, müstehcen içerik ve yasa dışı paylaşımlar</li><li>Başkasının kişisel bilgilerini izinsiz paylaşmak</li><li>Hakkı sana ait olmayan bir resmi profil resmi yapmak ya da izinsiz içerik paylaşmak</li><li>Korsan oyun, hile ya da zararlı yazılım bağlantısı vermek</li><li>İstenmeyen toplu mesaj göndermek, siteyi otomatik araçlarla zorlamak, güvenliğini aşmaya çalışmak</li></ul>
 <h3>Yazdıkların</h3>
 <p>Yorumların, puanların ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer.</p>
+<h3>Hukuka aykırı içerik bildirimi</h3>
+<p>Üye sayfalarında ve yorumlarda “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
 <h3>Uyarı ve engelleme</h3>
 <p>Yönetici, bu koşullara aykırı içeriği kaldırabilir, üyeyi uyarabilir, hesabı süreli ya da süresiz kapatabilir. Haksız olduğunu düşünüyorsan <a href="#iletisim">iletişim</a> bölümünden itiraz edebilirsin.</p>
 <h3>Bilgilerin doğruluğu</h3>
@@ -26,6 +28,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Üye olursan tutulan veriler</h3>
 <div class="tb"><table><thead><tr><th>Veri</th><th>Neden</th><th>Kim görür</th></tr></thead><tbody>
 <tr><td>E-posta ve şifre</td><td>Hesabını açmak, giriş yapman</td><td>E-postanı yalnız yönetici görür. Şifren okunamayacak biçimde (özetlenerek) saklanır, kimse göremez.</td></tr>
+<tr><td>İki adımlı giriş anahtarı (açarsan)</td><td>Girişte kodunu doğrulamak</td><td>Sitede kimse; altyapı sağlayıcısında saklanır</td></tr>
 <tr><td>Kullanıcı adı, üyelik tarihi, profil resmi, rozetler</td><td>Üye sayfan</td><td>Herkes</td></tr>
 <tr><td>Kütüphanen: oyunlar, durum, saat, puan</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
@@ -39,6 +42,8 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Verilerin gittiği yerler</h3>
 <ul><li><b>Supabase:</b> üyelik ve veritabanı hizmeti. Üye verileri burada tutulur.</li><li><b>Resend:</b> şifre yenileme postalarını gönderir; yalnız e-posta adresin ve postanın içeriği ona iletilir.</li><li><b>GitHub Pages:</b> sitenin dosyalarını sunar; ziyaretçilerin IP adreslerini güvenlik için kaydeder.</li><li><b>Steam, YouTube ve GitHub görsel sunucuları:</b> bazı oyun görselleri doğrudan bu sunuculardan açılır. Tarayıcın bağlanırken IP adresin ve tarayıcı bilgin onlara ulaşır.</li></ul>
 <p>Bu sağlayıcıların sunucuları yurt dışında olabilir; yani verilerin Türkiye dışına aktarılabilir. Fragman, mağaza ya da takvim düğmesine basarsan o sitenin kendi gizlilik kuralları geçerli olur. Veriler ayrıca, yasa gereği zorunlu olduğunda yetkili kurumlarla paylaşılır.</p>
+<h3>Güvenlik</h3>
+<p>Bağlantılar şifrelidir, her üyenin verisine erişim veritabanında ayrı ayrı denetlenir ve isteyen üye iki adımlı girişi açabilir. Verilerini etkileyen bir ihlal olursa sana ve yasanın gerektirdiği kurumlara gecikmeden bildirilir.</p>
 <h3>Ne kadar saklanır</h3>
 <p>Verilerin hesabın açık kaldığı sürece saklanır. Hesabını sildiğinde kütüphanen, notların, takip listen, yorumların, profil resmin, gönderdiğin ve aldığın mesajlar veritabanından silinir. Altyapı sağlayıcılarının yedekleri ve bağlantı kayıtları kendi süreleri dolunca silinir.</p>
 <h3>Hakların</h3>
@@ -46,16 +51,16 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3 id="cerez">Çerezler ve tarayıcı deposu</h3>
 <p>Gamerack reklam ya da izleme çerezi kullanmaz. Tarayıcının yerel deposunda yalnız sitenin çalışması için gerekenler durur: oturumun, dil seçimin, süzme ayarların, kütüphanenin ve notlarının kopyası. Bunları tarayıcı ayarlarından silebilirsin; silersen oturumun kapanır, üye değilsen eklediğin oyunlar da gider.</p>'''),
 ('telif','Telif hakkı ve marka bildirimi',f'''
-<p>Sitedeki oyun adları, logolar, kapak resimleri, afişler, ekran görüntüleri ve fragmanlar ilgili geliştiricilere, yayıncılara ve hak sahiplerine aittir. Gamerack bunlar üzerinde hak iddia etmez; görseller yalnız oyunu tanıtmak ve ayırt etmek için gösterilir.</p>
+<p>Sitedeki oyun adları, logolar, kapak resimleri, afişler, ekran görüntüleri ve fragmanlar ilgili geliştiricilere, yayıncılara ve hak sahiplerine aittir. Gamerack bunlar üzerinde hak iddia etmez; görseller yalnız oyunu tanıtmak ve ayırt etmek için gösterilir. Bazı görseller site hızlı ve düzgün açılsın diye boyutu ve netliği ayarlanarak bu sitede tutulur. Bu görseller lisanslanmış değildir; hak sahibi istediğinde kaldırılır.</p>
 <p>Steam, Valve Corporation’ın; PlayStation, Sony Interactive Entertainment’ın; Xbox, Microsoft’un; Nintendo Switch, Nintendo’nun; YouTube, Google’ın markasıdır. Diğer tüm markalar sahiplerine aittir.</p>
-<p>Gamerack adı, logosu ve sitenin kendi tasarımı bunların dışındadır. Yazı tipleri Gabarito ve Onest, SIL Open Font License ile kullanılır.</p>
+<p>Gamerack adı, logosu ve sitenin kendi tasarımı bunların dışındadır. Yazı tipleri <a href="yazi/gabarito-OFL.txt">Gabarito</a> ve <a href="yazi/onest-OFL.txt">Onest</a>, SIL Open Font License ile; üyelik için kullanılan <a href="uye/LICENSE">Supabase kitaplığı</a> MIT lisansıyla kullanılır.</p>
 <h3>Hak sahibiysen</h3>
 <p>Bir içeriğin hakkını ihlal ettiğini düşünüyorsan {IL(HUKUK)} adresine yaz. 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile ABD’deki DMCA kapsamındaki bildirimler incelenir ve haklı bulunan içerik gecikmeden kaldırılır. Bildirimde şunlar bulunsun:</p>
 <ol><li>Hakkı ihlal edilen eserin adı ve sana ait olduğunu gösteren bilgi</li><li>Kaldırılmasını istediğin içeriğin sitedeki yeri: oyun adı ve sayfa bağlantısı</li><li>Hak sahibi ya da yetkili temsilcisi olarak adın ve sana ulaşılabilecek bir iletişim yolu</li><li>Kullanıma izin verilmediğine iyi niyetle inandığını ve bilgilerin doğru olduğunu belirten beyanın</li><li>İmzan ya da elektronik imzan</li></ol>
 <h3>İtiraz</h3>
 <p>Paylaştığın bir içerik yanlışlıkla kaldırıldıysa aynı yoldan, neden hakkın olduğunu açıklayarak itiraz edebilirsin. Başkalarının haklarını tekrar tekrar ihlal eden hesaplar kapatılır.</p>
 <h3>Kaynaklar</h3>
-<p>Oyun listesi ve görseller Steam mağaza sayfaları, libretro kapak arşivi, Wikipedia ve VGChartz’dan; süreler HowLongToBeat oyuncu verilerinden derlendi. Wikipedia metin ve listeleri Creative Commons Atıf-AynıLisanslaPaylaş lisansı altındadır.</p>'''),
+<p>Oyun listesi ve görseller Steam mağaza sayfaları, libretro kapak arşivi, Wikipedia ve VGChartz’dan; süreler HowLongToBeat oyuncu verilerinden derlendi. Yaklaşan oyunlar için Wikipedia’nın <a href="https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027">2027’de çıkan oyunlar</a> ve <a href="https://en.wikipedia.org/wiki/List_of_video_games_in_development">geliştirilen oyunlar</a> listelerinden yararlanıldı; bilgiler kısaltıldı ve Türkçeye çevrildi. Wikipedia’dan alınan metinler <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a> lisansı altındadır ve aynı lisansla paylaşılabilir.</p>'''),
 ('iletisim','İletişim',f'''
 <ul><li><b>Telif, marka, KVKK ve diğer hukuki konular:</b> {IL(HUKUK)}</li><li><b>Hesap sorunları, içerik şikâyeti, uyarı ve engelleme itirazları, öneriler:</b> {IL(DESTEK)}</li></ul>
 <p>Hesabınla ilgili yazıyorsan kullanıcı adını ekle, şifreni asla yazma. Bize yazdığın e-posta yalnız isteğini yanıtlamak için kullanılır. Hesabını silmek için yazman gerekmez: hesap pencerendeki “Hesabı sil” yeterlidir.</p>''')]
@@ -64,11 +69,13 @@ EN=[('terms','Terms of use',f'''
 <h3>What the site is</h3>
 <p>Gamerack does not sell games and does not offer game files, ROMs, cracks or download links. There are no ads or paid services. Gamerack is not affiliated with, endorsed by or sponsored by Valve, Steam, YouTube, HowLongToBeat, Sony, Microsoft, Nintendo or any game publisher.</p>
 <h3>Membership</h3>
-<ul><li>You must be at least 13 to join. If your country requires a higher age, that age applies. If you are under 18 you need a parent’s or guardian’s permission.</li><li>You are responsible for keeping your password safe and for what is done from your account.</li><li>Do not choose a username that impersonates another person or organization.</li><li>You can delete your account at any time under “Delete account” in your account window.</li></ul>
+<ul><li>You must be at least 13 to join. If your country requires a higher age, that age applies. If you are under 18 you need a parent’s or guardian’s permission.</li><li>You are responsible for keeping your password safe and for what is done from your account.</li><li>Do not choose a username that impersonates another person or organization. Names that look like site management are blocked.</li><li>You can delete your account at any time under “Delete account” in your account window.</li></ul>
 <h3>What is not allowed</h3>
 <ul><li>Insults, threats, harassment, hate speech, obscene content and illegal posts</li><li>Sharing someone else’s personal information without permission</li><li>Using a profile picture or posting content you have no right to use</li><li>Links to pirated games, cheats or malware</li><li>Spam, overloading the site with automated tools, or trying to break its security</li></ul>
 <h3>What you write</h3>
 <p>Your reviews, ratings and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account.</p>
+<h3>Reporting unlawful content</h3>
+<p>Member pages and reviews have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, and content found to be unlawful is removed without delay.</p>
 <h3>Warnings and bans</h3>
 <p>The administrator may remove content that breaks these terms, warn a member, or close an account for a time or permanently. If you think this was a mistake, you can object through the <a href="#contact">contact</a> section.</p>
 <h3>Accuracy</h3>
@@ -83,6 +90,7 @@ EN=[('terms','Terms of use',f'''
 <h3>Data kept if you join</h3>
 <div class="tb"><table><thead><tr><th>Data</th><th>Why</th><th>Who sees it</th></tr></thead><tbody>
 <tr><td>Email and password</td><td>To open your account and sign you in</td><td>Only the administrator sees your email. Your password is stored hashed, so nobody can read it.</td></tr>
+<tr><td>Two-step login key (if you turn it on)</td><td>To check your code when you log in</td><td>Nobody on the site; stored by the infrastructure provider</td></tr>
 <tr><td>Username, join date, profile picture, badges</td><td>Your member page</td><td>Everyone</td></tr>
 <tr><td>Your library: games, status, hours, score</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
@@ -96,6 +104,8 @@ EN=[('terms','Terms of use',f'''
 <h3>Where data goes</h3>
 <ul><li><b>Supabase:</b> membership and database service. Member data is stored here.</li><li><b>Resend:</b> sends password reset emails; it receives only your email address and the content of the email.</li><li><b>GitHub Pages:</b> serves the site’s files and logs visitors’ IP addresses for security.</li><li><b>Steam, YouTube and GitHub image servers:</b> some game images load directly from these servers. When your browser connects, they receive your IP address and browser details.</li></ul>
 <p>These providers’ servers may be abroad, so your data may be transferred outside your country. If you press a trailer, store or calendar button, that site’s own privacy rules apply. Data is also shared with authorities when the law requires it.</p>
+<h3>Security</h3>
+<p>Connections are encrypted, access to each member’s data is checked separately in the database, and members can turn on two-step login. If a breach affects your data, you and the authorities required by law will be told without delay.</p>
 <h3>How long it is kept</h3>
 <p>Your data is kept while your account is open. When you delete your account, your library, notes, watchlist, reviews, profile picture and the messages you sent and received are deleted from the database. Infrastructure providers’ backups and connection logs are deleted when their own retention periods end.</p>
 <h3>Your rights</h3>
@@ -103,16 +113,16 @@ EN=[('terms','Terms of use',f'''
 <h3 id="cookies">Cookies and browser storage</h3>
 <p>Gamerack uses no advertising or tracking cookies. Your browser’s local storage holds only what the site needs to work: your session, language choice, filter settings, and a copy of your library and notes. You can clear it in your browser settings; you will then be signed out, and if you are not a member the games you added will be lost.</p>'''),
 ('copyright','Copyright and trademark notice',f'''
-<p>Game names, logos, covers, artwork, screenshots and trailers on this site belong to their respective developers, publishers and rights holders. Gamerack claims no rights over them; images are shown only to present and identify each game.</p>
+<p>Game names, logos, covers, artwork, screenshots and trailers on this site belong to their respective developers, publishers and rights holders. Gamerack claims no rights over them; images are shown only to present and identify each game. Some images are kept on this site with their size and sharpness adjusted so pages load quickly and look right. These images are not licensed; they are removed when the rights holder asks.</p>
 <p>Steam is a trademark of Valve Corporation; PlayStation of Sony Interactive Entertainment; Xbox of Microsoft; Nintendo Switch of Nintendo; YouTube of Google. All other trademarks belong to their owners.</p>
-<p>The Gamerack name, logo and the site’s own design are separate from these. The Gabarito and Onest typefaces are used under the SIL Open Font License.</p>
+<p>The Gamerack name, logo and the site’s own design are separate from these. The <a href="yazi/gabarito-OFL.txt">Gabarito</a> and <a href="yazi/onest-OFL.txt">Onest</a> typefaces are used under the SIL Open Font License, and the <a href="uye/LICENSE">Supabase library</a> used for accounts under the MIT License.</p>
 <h3>If you are a rights holder</h3>
 <p>If you believe content infringes your rights, write to {IL(HUKUK)}. Notices under Turkish Law No. 5846 on Intellectual and Artistic Works and the US DMCA are reviewed, and content found to infringe is removed without delay. Please include:</p>
 <ol><li>The name of the work and information showing that it is yours</li><li>Where the content is on the site: the game’s name and a page link</li><li>Your name as the rights holder or authorized representative, and a way to reach you</li><li>A statement that you believe in good faith the use is not authorized and that your information is accurate</li><li>Your signature or electronic signature</li></ol>
 <h3>Objections</h3>
 <p>If something you posted was removed by mistake, you can object the same way and explain why you have the right to use it. Accounts that repeatedly infringe others’ rights are closed.</p>
 <h3>Sources</h3>
-<p>The game list and images were compiled from Steam store pages, the libretro cover archive, Wikipedia and VGChartz; play times come from HowLongToBeat player data. Wikipedia text and lists are available under the Creative Commons Attribution-ShareAlike license.</p>'''),
+<p>The game list and images were compiled from Steam store pages, the libretro cover archive, Wikipedia and VGChartz; play times come from HowLongToBeat player data. For upcoming games, Wikipedia’s lists of <a href="https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027">games released in 2027</a> and <a href="https://en.wikipedia.org/wiki/List_of_video_games_in_development">games in development</a> were used; the information was shortened and translated. Text taken from Wikipedia is under the <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a> license and may be shared under the same license.</p>'''),
 ('contact','Contact',f'''
 <ul><li><b>Copyright, trademarks, privacy and other legal matters:</b> {IL(HUKUK)}</li><li><b>Account problems, content complaints, objections to warnings or bans, suggestions:</b> {IL(DESTEK)}</li></ul>
 <p>If you are writing about your account, include your username and never your password. Your email is used only to answer your request. You do not need to write to delete your account: “Delete account” in your account window is enough.</p>''')]
@@ -132,7 +142,7 @@ def yaz(site,logo):
     yt=open('yazi/yazi.css').read();yt='\n'.join(x for x in yt.split('\n') if x.startswith('@font-face'))
     for dil,L,ad,g,ana,on,geri,ac in(('tr',TR,'yasal.html',GUN[0],'./','Yasal bilgiler','Gamerack’e dön','Gamerack kullanım koşulları, gizlilik ve KVKK metni, telif bildirimi.'),('en',EN,'legal.html',GUN[1],'en.html','Legal information','Back to Gamerack','Gamerack terms of use, privacy notice and copyright notice.')):
         sec=lambda d,u,t,e:f'<a href="{u}" lang="{d}" hreflang="{d}" title="{e}"{" aria-current=true" if d==dil else ""}>{t}</a>'
-        h=f'''<!DOCTYPE html><html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{on} | Gamerack</title><meta name="description" content="{ac}"><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="alternate" hreflang="tr" href="https://gamerack.org/yasal.html"><link rel="alternate" hreflang="en" href="https://gamerack.org/legal.html"><style>{yt}
+        h=f'''<!DOCTYPE html><html lang="{dil}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{on} | Gamerack</title><meta name="description" content="{ac}"><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="alternate" hreflang="tr" href="https://gamerack.org/yasal.html"><link rel="alternate" hreflang="en" href="https://gamerack.org/legal.html"><style>{yt}
 {CSS}</style></head><body><div class="k"><header><a class="lg" href="{ana}">{logo}Gamerack</a><div class="d c">{sec('tr','yasal.html','TR','Türkçe')}{sec('en','legal.html','EN','English')}</div></header>
 <h1>{on}</h1><p class="t">{'Son güncelleme' if dil=='tr' else 'Last updated'}: {g}</p><div class="g"><nav class="i c" aria-label="{'Bölümler' if dil=='tr' else 'Sections'}">'''+''.join(f'<a href="#{i}">{b}</a>' for i,b,_ in L)+'</nav><main>'+''.join(f'<section id="{i}"><h2>{b}</h2>{m}</section>' for i,b,m in L)+f'<a class="b c" href="{ana}">{geri}</a></main></div></div></body></html>'
         open(site+ad,'w').write(h)

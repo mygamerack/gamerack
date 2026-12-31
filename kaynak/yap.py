@@ -96,6 +96,11 @@ u=d(u,("$('kt').textContent=kedit?'Kütüphanendeki oyun':'Kütüphaneye ekle';"
  ("$('hek').hidden=$('hml').hidden=!v;","$('hek').hidden=$('hml').hidden=$('hmb').hidden=!v;"),
  ("$('kx').onclick=",open('pencere.js').read()+"$('kx').onclick="))
 u=d(u,("'Ritim','Yaratık toplama'];","'Ritim','Yaratık toplama','Ulaşım simülatörü'];"),("13,14,15,16,12","13,14,29,15,16,12"))
+# Bildirme bağlantıları ve sunucuya güvenmeden çalışan sayfa kuralları
+from yasal import HUKUK,DESTEK
+u=d(u,('@HUKUK@',HUKUK),('@DESTEK@',DESTEK),
+ ('''Bu yorumu kaldır</button>`:''}</div>`''','''Bu yorumu kaldır</button>`:''}${x.u?`<p class="bil"><a href="${bildir(0,'Yorum: '+x.ad+', '+(bulG(id)?.n||id))}">Bu yorumu bildir</a></p>`:''}</div>`'''),
+ ('''${bnz.length>1?`<div class="onz">''','''${g.own?'':`<p class="bil"><a href="${bildir(1,'Oyun: '+g.n)}">Telif ya da hata bildir</a></p>`}${bnz.length>1?`<div class="onz">'''))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -112,7 +117,7 @@ KNET+=open('sahne.js').read().replace('@N@',SV).replace('/*DEPOLAR*/',json.dumps
 KBK=d(open('kabuk.js').read(),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
-KBK=d(KBK,("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
+KBK=d(KBK,(' onload="this.style.opacity=1"',''),("</div>`;const c=kap.querySelector('canvas');","</div>`;kap.querySelector('img')?.addEventListener('load',e=>{e.target.style.opacity=1});const c=kap.querySelector('canvas');"),("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
 # Büyütülen pencerede fare ve ekran ölçüleri pencerenin kendi ölçüsüne çevrilir
 CAM=d(open('cam.js').read(),("const r=pf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;","const r=pf.getBoundingClientRect(),z=r.width/pf.offsetWidth||1,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;"),
  ("const r=s.getBoundingClientRect(),w=","const r0=s.getBoundingClientRect(),z=r0.width/s.offsetWidth||1,innerWidth=self.innerWidth/z,innerHeight=self.innerHeight/z,r={left:r0.left/z,top:r0.top/z,bottom:r0.bottom/z,width:r0.width/z},w="))
@@ -175,9 +180,18 @@ en=en.replace(' title="Türkçe" aria-current="true">',' title="Türkçe">').rep
 # İlk gelişte tarayıcı dilleri arasında Türkçe yoksa İngilizce sayfa açılır; elle yapılan seçim hep önce gelir
 w=d(w,('<meta charset="utf-8">','''<meta charset="utf-8"><script>'''+open('tasi.js').read().strip()+'''</script><script>try{const d=localStorage['oyun.dil'];if(d?d==='en':!/bot|crawl|spider/i.test(navigator.userAgent)&&![].concat(navigator.languages||navigator.language).some(x=>/^tr/i.test(x)))location.replace('en.html'+location.search+location.hash)}catch{}</script>'''))
 en=d(en,('<meta charset="utf-8">','<meta charset="utf-8"><script>'+open('tasi.js').read().strip()+'</script>'))
+# İçerik güvenlik kuralı: yalnız bu sayfanın kendi betikleri (özetiyle) çalışır, yalnız bilinen adreslere bağlanılır
+import base64
+KORU="if(self!==top){document.documentElement.style.display='none';try{top.location=location.href}catch{}}"
+GOR='https://shared.akamai.steamstatic.com https://i.ytimg.com https://raw.githubusercontent.com';SU=re.search(r"url:'(https://[^']+)'",open(SITE+'ayar.js').read())[1]
+def csp(h):
+    assert not re.search(r'<[a-z][^<>]*\son[a-z]+="',h),re.search(r'<[a-z][^<>]*\son[a-z]+="[^"]*"',h)[0][-120:]
+    h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><script>'+KORU+'</script>',1)
+    o=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',h,re.S))
+    return h.replace('<meta charset="utf-8">',f'''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' {o}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: {GOR}; connect-src 'self' {SU} {GOR}; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="robots" content="noimageindex">''',1)
 AC=open('dil/acik-en.json').read()
 assert '@IMZA@' not in w+en and open('imza.txt').read() not in w+en
-V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=w.replace('@S@',V);en=en.replace('@S@',V)
+V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=csp(w.replace('@S@',V));en=csp(en.replace('@S@',V))
 os.makedirs(SITE+'dil',exist_ok=True);open(SITE+'dil/en.json','w').write(AC);open(SITE+'en.html','w').write(en)
 os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V)
 print('üyelikli',V,D,len(w.encode()))

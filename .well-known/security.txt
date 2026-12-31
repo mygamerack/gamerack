@@ -1,0 +1,4 @@
+Contact: mailto:gamerack.support@gmail.com
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: tr, en
+Canonical: https://gamerack.org/.well-known/security.txt
