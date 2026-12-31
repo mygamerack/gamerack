@@ -1,4 +1,4 @@
-# Haftalık veritabanı güncellemesi: steam_al.py çıktısını sitenin dosyalarına işler. Kullanım: veri_yaz.py steam.jsonl [--dene klasör]
+# Haftalık veritabanı güncellemesi: steam_al.py çıktısını sitenin dosyalarına işler. Kullanım: veri_yaz.py steam.jsonl [konsol.json] [--dene klasör]
 # Kimlikler hiç değişmez: üyelerin kütüphanesi, takibi ve yorumları kimliğe bağlıdır. Eldeki kayıt silinmez.
 # Çıkanların tarihi kesinleşir, ertelenenler düzelir, yeni oyunlar bilinirlik sırasındaki yerine eklenir, en çok beklenenler takvime girer.
 import json,re,sys,os,unicodedata,datetime,collections,subprocess,statistics,io,colorsys,bisect
@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor as T
 N=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,N)
 from steam_al import sor
-import ulasim_yaz as UL
+import ulasim_yaz as UL,konsol_yaz as KY
 O=os.path.join(N,'../..','') if os.path.exists(N+'/../../hepsi') else '/home/user/oyun-sitesi/'
 HF='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL';PT=ZoneInfo('America/Los_Angeles');BUGUN=datetime.date.today();BG=int(BUGUN.strftime('%Y%m%d'))
 ILK=20001 # hepsi/0.json'daki oyun sayısı
@@ -103,7 +103,7 @@ def yaz(p,s):
         os.remove(p)
     open(p,'w').write(s)
 kisa=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-def ana(dosya):
+def ana(dosya,konsol=None):
     say=collections.Counter()
     with open(dosya) as f:P=json.loads(f.readline());S={x['i']:x for x in map(json.loads,f)}
     Z=json.load(open(O+'hepsi/ozet.json'));R=[(x.split('|')+['']*9)[:9] for z in range(Z['k']) for x in json.load(open(f'{O}hepsi/{z}.json'))]
@@ -173,8 +173,14 @@ def ana(dosya):
         TT[g['id']]=q[9] if q and q[9] else prof(x);YG.append(g);gad.add(nz(n))
         if q:cik.add(str(i))
     G+=YG;R=[q for q in R if q[0] not in cik];say['takvime giren']=len(YG);say['arşivden takvime taşınan']=len(cik)
+    # 4b) PlayStation ve Switch listeleri
+    KR=[]
+    if konsol:
+        ku=lambda n:not(KOTU.search(n) or CP.search(n));KR,KG,KD,KB,ks=KY.isle(json.load(open(konsol)),R,G,TT,(nz,ad,sid,AY,sure,ku,BUGUN,TAD));G+=KG;gad|={nz(g['n']) for g in KG};say.update(ks)
+        print('konsol takvim değişen',len(KD),KD[:12]);print('konsol takvime giren',[(g['n'],g['d'] or g['w'],g['p']) for g in KG][::max(1,len(KG)//25)]);print('konsol arşive giren',[(q[1],q[2],q[3],q[4]) for q,_ in KR][::max(1,len(KR)//25)]);print('emin olunamayan',KB[::max(1,len(KB)//25)])
+        assert len(KR)<15000 and len(KG)<4000,(len(KR),len(KG))
     # 5) Arşive yeni oyunlar ve ünlenenlerin yeri. Sıra, inceleme sayısı daha çok olan Steam oyunlarının sayısından bulunur
-    var|={sid(g['id']) for g in YG};adlar={nz(q[1]) for q in R if not q[0].isdigit()};YN=[]
+    var|={sid(g['id']) for g in YG};adlar={nz(q[1]) for q in R+[q for q,_ in KR] if not q[0].isdigit()};YN=[]
     for i,x in S.items():
         if i in yer or i in var or not uygun(x):continue
         z=nz(x['n'])
@@ -189,12 +195,12 @@ def ana(dosya):
         if puan[k]>=300 and k>200:
             h=hedef(puan[k])
             if h<k*.6:TAS.append((h,k))
-    tk={k for _,k in TAS};ekle=[(hedef(x['r'] if not x['cs'] else -1),-x['r'],q) for q,x in YN]+[(h,-puan[k],R[k]) for h,k in TAS];ekle.sort(key=lambda a:(a[0],a[1]));say['sırası yükselen']=len(TAS)
+    tk={k for _,k in TAS};ekle=[(hedef(x['r'] if not x['cs'] else -1),-x['r'],q) for q,x in YN]+[(h,-puan[k],R[k]) for h,k in TAS];ekle+=[(min(len(R),16000 if l else ILK),0,q) for q,l in KR];ekle.sort(key=lambda a:(a[0],a[1]));say['sırası yükselen']=len(TAS)
     Y=[];e=0
     for k,q in enumerate(R):
         while e<len(ekle) and ekle[e][0]<=k:Y.append(ekle[e][2]);e+=1
         if k not in tk:Y.append(q)
-    Y+=[a[2] for a in ekle[e:]];assert len(Y)==len(R)+len(YN);R=Y
+    Y+=[a[2] for a in ekle[e:]];assert len(Y)==len(R)+len(YN)+len(KR);R=Y
     # 6) Bilinenlere etiket, kapak ve Türkçe tanıtım
     TAN=[];yeniler={q[0] for q,_ in YN}
     for k,q in enumerate(R[:ILK]):
@@ -255,4 +261,4 @@ def ana(dosya):
     print(dict(say));print('arşiv',n0,'→',len(R),'takvim',g0,'→',len(G),'toplam',len(R)+len(G))
     print('takvim örnekleri',DG[:12]);print('takvime girenler',[g['n'] for g in YG[:15]]);print('yeni ünlüler',[q[1] for q,x in sorted(YN,key=lambda a:-a[1]['r'])[:15]])
 if __name__=='__main__':
-    C=os.path.join(sys.argv[sys.argv.index('--dene')+1],'') if '--dene' in sys.argv else O;ana(sys.argv[1])
+    C=os.path.join(sys.argv[sys.argv.index('--dene')+1],'') if '--dene' in sys.argv else O;ana(sys.argv[1],next((a for a in sys.argv[2:] if a.endswith('.json')),None))

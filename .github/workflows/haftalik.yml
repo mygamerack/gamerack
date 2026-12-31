@@ -1,4 +1,4 @@
-# Her pazartesi oyun veritabanını (Steam), Game Pass / EA Play listesini (Microsoft) ve ana sayfanın büyük oyun havuzunu yeniler, siteyi yayınlatır.
+# Her pazartesi oyun veritabanını (Steam), PlayStation ve Switch oyunlarını (Vikipedi listeleri), Game Pass / EA Play listesini (Microsoft) ve ana sayfanın büyük oyun havuzunu yeniler, siteyi yayınlatır.
 # Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Haftalık güncelleme > Run workflow
 name: Haftalık güncelleme
 on:
@@ -26,12 +26,16 @@ jobs:
             sahne
             img/b
             kaynak/net
+      - name: PlayStation ve Switch listeleri
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 -I kaynak/net/konsol_al.py "$RUNNER_TEMP/konsol.json"
       - name: Oyun veritabanı
         run: |
           python3 -m venv "$RUNNER_TEMP/py"
           "$RUNNER_TEMP/py/bin/pip" install -q pillow==11.3.0
           "$RUNNER_TEMP/py/bin/python" -I kaynak/net/steam_al.py "$RUNNER_TEMP/steam.jsonl"
-          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/veri_yaz.py "$RUNNER_TEMP/steam.jsonl"
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/veri_yaz.py "$RUNNER_TEMP/steam.jsonl" $(ls "$RUNNER_TEMP/konsol.json" 2>/dev/null)
       - name: Game Pass ve EA Play
         continue-on-error: true
         run: |
