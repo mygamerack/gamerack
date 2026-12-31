@@ -1,0 +1,41 @@
+# Her pazartesi Xbox Game Pass ve EA Play listesini Microsoft'un kataloğundan yeniler ve siteyi yayınlatır.
+# Elle çalıştırmak için: Actions > Game Pass ve EA Play listesi > Run workflow
+name: Game Pass ve EA Play listesi
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uyelik.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: uyelik
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            hepsi
+            kaynak/net
+      - name: Listeyi yenile
+        run: |
+          python3 -I kaynak/net/uyelik.py
+          python3 -I kaynak/net/uyelik_yaz.py
+      - name: Kaydet ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- uyelik.json; then echo "Değişiklik yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uyelik.json kaynak/net/uyelik.json
+          git commit -qm "Game Pass ve EA Play listesi yenilendi"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

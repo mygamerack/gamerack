@@ -1,6 +1,7 @@
 # net/uyelik.json -> sitedeki uyelik.json: {"t":tarih,"o":{oyun kimliği:[Microsoft ürünü,"TR işaretleri","US işaretleri"]}}. İşaretler: k,p Game Pass konsol/PC; e,f EA Play konsol/PC
-import json,re,unicodedata,sys,datetime
-K='/home/user/oyun-kaynak/';O='/home/user/oyun-sitesi/'
+import json,re,unicodedata,sys,datetime,os
+# Bilgisayarda oyun-kaynak + oyun-sitesi, GitHub deposunda kaynak/ + deponun kendisi
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';O=K+('../' if os.path.exists(K+'../hepsi') else '../oyun-sitesi/')
 P=json.load(open(K+'net/uyelik.json'));EL=json.load(open(K+'net/uyelik-el.json'))
 RO={'ii':'2','iii':'3','iv':'4','v':'5','vi':'6','vii':'7','viii':'8','ix':'9','xi':'11','xii':'12','xiii':'13','xv':'15','xvi':'16'}
 def yal(s):
@@ -26,6 +27,8 @@ def esle(p):
         y=p['d'][:4];y=int(y) if y.isdigit() and 1980<int(y)<2030 else None
         def uz(a):
             z=a[2];return abs(int(z)-y) if y and z.isdigit() else 3
+        c=[a for a in c if not(y and a[2].isdigit() and int(a[2])>datetime.date.today().year+1 and int(a[2])<9000 and int(a[2])-y>2)] # aynı adlı, henüz çıkmamış yeni oyun
+        if not c:continue
         c=sorted(c,key=lambda a:(uz(a),not a[0].startswith('e')));return c,uz(c[0])
     return None,0
 if __name__=='__main__':
@@ -48,6 +51,9 @@ if __name__=='__main__':
         t,u=f('TR'),f('US');C[g]=[L[0][0],t]+([u] if u!=t else [])
     for a,b in json.load(open(O+'hepsi/ozet.json'))['es'].items():
         if a in C or b in C:C.setdefault(a,C.get(b));C.setdefault(b,C[a])
+    try:eski=len(json.load(open(O+'uyelik.json'))['o'])
+    except FileNotFoundError:eski=0
+    assert len(C)>eski*.6,('liste beklenmedik biçimde küçüldü',eski,len(C))
     json.dump({'t':datetime.date.today().isoformat(),'o':C},open(O+'uyelik.json','w'),separators=(',',':'),ensure_ascii=False)
     print('eşleşen ürün',sum(map(len,R.values())),'oyun',len(C),'yok',len(yok),'şüpheli',len(sup))
     if len(sys.argv)>1:

@@ -102,7 +102,7 @@ u=d(u,('@HUKUK@',HUKUK),('@DESTEK@',DESTEK),
  ('''Bu yorumu kaldır</button>`:''}</div>`''','''Bu yorumu kaldır</button>`:''}${x.u?`<p class="bil"><a href="${bildir(0,'Yorum: '+x.ad+', '+(bulG(id)?.n||id))}">Bu yorumu bildir</a></p>`:''}</div>`'''),
  ('''${bnz.length>1?`<div class="onz">''','''${g.own?'':`<p class="bil"><a href="${bildir(1,'Oyun: '+g.n)}">Telif ya da hata bildir</a></p>`}${bnz.length>1?`<div class="onz">'''))
 # Xbox Game Pass ve EA Play düğmeleri: liste (uyelik.json, net/uyelik*.py) yalnız bir oyun açılınca iner. Türkçe sayfa Türkiye'nin, İngilizce sayfa ABD'nin listesini gösterir
-u=d(u,('rel="noopener">Steam</a>`:\'\'}</div>`','rel="noopener">Steam</a>`:\'\'}<span id="upl">${upas(id)}</span></div>`'),
+u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb" href="https://store.steampowered.com/app/'),('rel="noopener">Steam</a>`:\'\'}</div>`','rel="noopener">Steam</a>`:\'\'}<span id="upl">${upas(id)}</span></div>`'),
  ("const detay=(id,el)=>{",'''let UP=null,upIs=0;const upas=id=>{if(!UP){upIs||=js('uyelik.json').then(j=>{UP=j;if(acik&&$('upl'))$('upl').innerHTML=upas(acik)}).catch(()=>{upIs=0});return''}
  const o=Object.hasOwn(UP.o,id)?UP.o[id]:0,en=document.documentElement.lang==='en',f=o?en?o[2]??o[1]:o[1]:'';if(!f||!/^[A-Z0-9]{12}$/.test(o[0]))return'';
  const dg=(k,ad,c,p)=>c||p?`<a class="b upb ${k}" href="https://www.xbox.com/${en?'en-US':'tr-TR'}/games/store/x/${o[0]}" target="_blank" rel="noopener"><b>${ad}</b><small>${c&&p?'Konsol ve PC’de var':c?'Konsolda var':'PC’de var'}</small></a>`:'';
@@ -154,7 +154,7 @@ for x in('games.json','hepsi','img','profil'):
     if not os.path.lexists(SITE+x):os.symlink('/home/user/oyun-takip/'+x,SITE+x)
 import hashlib,glob
 H=hashlib.sha256()
-for f in['games.json']+sorted(glob.glob('hepsi/*',root_dir=SITE)+['uyelik.json']+glob.glob('profil/*',root_dir=SITE)):H.update(open(SITE+f,'rb').read())
+for f in['games.json']+sorted(glob.glob('hepsi/*',root_dir=SITE)+glob.glob('profil/*',root_dir=SITE)):H.update(open(SITE+f,'rb').read())
 D=H.hexdigest()[:10];w=d(w,('<script src="ayar.js"></script>','<script>'+open('surum.js').read().replace('@D@',D)+'</script><script src="ayar.js"></script>'))
 
 # Yazı tipi: başlıklar Gabarito, geri kalan her yer Onest. Dosyalar sitenin kendisinde (yazi/)
