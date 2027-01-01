@@ -3,12 +3,12 @@ let YENI=null,YASAK=null,DURUM=null,okunmamis=0;
 const RZR={kirmizi:'Kırmızı',altin:'Altın',mavi:'Mavi',yesil:'Yeşil',mor:'Mor',pembe:'Pembe',gri:'Gri'},FOTO=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
 const KALKAN='<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg>';
 const rz=(ad,renk,i='')=>`<span class="rz ${RZR[renk]?renk:'gri'}">${i}${esc(String(ad).slice(0,20))}</span>`;
-const ekRz=e=>e?(e.yonetici?rz('Yönetim','kirmizi',KALKAN):'')+(Array.isArray(e.rozet)?e.rozet.slice(0,8).map(x=>rz(x.ad,x.renk)).join(''):''):'';
+const ekRz=e=>e?(e.yonetici?rz('Yönetim','kirmizi',KALKAN):'')+(Array.isArray(e.rozet)?e.rozet.slice(0,8).map(x=>rz(x.ad,x.renk)).join(''):'')+bsSv(e.sv):'';
 // Resim ve rozetler: data-u (avatar) ve data-rz (rozet yeri) taşıyan her yer, üyenin bilgisi gelince dolar
 const EK=new Map(),ekIs=new Set();let ekZ=0;
-const ekBas=()=>{for(const a of document.querySelectorAll('[data-u]:not([data-ok]),[data-rz]:not([data-ok])')){const id=a.dataset.u||a.dataset.rz,e=EK.get(id);if(e===undefined){if(YENI!==false&&sb&&/^[\da-f-]{36}$/.test(id))ekIs.add(id);continue}
-  a.dataset.ok=1;if(a.dataset.u){if(e?.foto&&FOTO.test(e.foto)){const i=new Image;i.alt='';i.src=e.foto;a.textContent='';a.append(i)}}else a.innerHTML=ekRz(e)}
- if(ekIs.size&&!ekZ)ekZ=setTimeout(async()=>{const l=[...ekIs].slice(0,60);l.forEach(i=>ekIs.delete(i));try{const d=await iyi(sb.rpc('uye_ek',{kimler:l}));for(const i of l)EK.set(i,null);for(const x of d)EK.set(x.id,x)}catch(e){if(e?.code==='PGRST202')YENI=false}ekZ=0;if(l.some(i=>EK.has(i)))ekBas()},30)};
+const ekBas=()=>{for(const a of document.querySelectorAll('[data-u]:not([data-ok]),[data-rz]:not([data-ok]),[data-bs]:not([data-ok])')){const id=a.dataset.u||a.dataset.rz||a.dataset.bs,e=EK.get(id);if(e===undefined){if(YENI!==false&&sb&&/^[\da-f-]{36}$/.test(id))ekIs.add(id);continue}
+  a.dataset.ok=1;if(a.dataset.u){if(e?.foto&&FOTO.test(e.foto)){const i=new Image;i.alt='';i.src=e.foto;a.textContent='';a.append(i)}}else a.innerHTML=a.dataset.bs?bsHtml(e?.sv,id===ben):ekRz(e)}
+ if(ekIs.size&&!ekZ)ekZ=setTimeout(async()=>{const l=[...ekIs].slice(0,60);l.forEach(i=>ekIs.delete(i));try{const[d,sv]=await Promise.all([iyi(sb.rpc('uye_ek',{kimler:l})),bsCek(l)]);for(const i of l)EK.set(i,null);for(const x of d)EK.set(x.id,{...x,sv:sv.get(x.id)})}catch(e){if(e?.code==='PGRST202')YENI=false}ekZ=0;if(l.some(i=>EK.has(i)))ekBas()},30)};
 const ekSil=id=>{EK.delete(id);for(const a of document.querySelectorAll(`[data-u="${id}"],[data-rz="${id}"]`))delete a.dataset.ok;ekBas()};
 new MutationObserver(ekBas).observe(document.body,{childList:true,subtree:true});
 // Kütüphaneden kazanılan rozetler

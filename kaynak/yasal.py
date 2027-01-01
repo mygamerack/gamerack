@@ -29,8 +29,8 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <div class="tb"><table><thead><tr><th>Veri</th><th>Neden</th><th>Kim görür</th></tr></thead><tbody>
 <tr><td>E-posta ve şifre</td><td>Hesabını açmak, giriş yapman</td><td>E-postanı yalnız yönetici görür. Şifren okunamayacak biçimde (özetlenerek) saklanır, kimse göremez.</td></tr>
 <tr><td>İki adımlı giriş anahtarı (açarsan)</td><td>Girişte kodunu doğrulamak</td><td>Sitede kimse; altyapı sağlayıcısında saklanır</td></tr>
-<tr><td>Kullanıcı adı, üyelik tarihi, profil resmi, rozetler</td><td>Üye sayfan</td><td>Herkes</td></tr>
-<tr><td>Kütüphanen: oyunlar, durum, saat, puan</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
+<tr><td>Kullanıcı adı, üyelik tarihi, profil resmi, rozetler, seviye</td><td>Üye sayfan</td><td>Herkes. Seviyen ve rozetlerin konu, yanıt, yorum, aldığın beğeni ve verdiğin anket oyu sayılarından çıkar; kütüphanen açıksa oyun ve saat sayıların da eklenir.</td></tr>
+<tr><td>Kütüphanen: oyunlar, durum, saat, puan, oynadığın yıllar</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
@@ -96,8 +96,8 @@ EN=[('terms','Terms of use',f'''
 <div class="tb"><table><thead><tr><th>Data</th><th>Why</th><th>Who sees it</th></tr></thead><tbody>
 <tr><td>Email and password</td><td>To open your account and sign you in</td><td>Only the administrator sees your email. Your password is stored hashed, so nobody can read it.</td></tr>
 <tr><td>Two-step login key (if you turn it on)</td><td>To check your code when you log in</td><td>Nobody on the site; stored by the infrastructure provider</td></tr>
-<tr><td>Username, join date, profile picture, badges</td><td>Your member page</td><td>Everyone</td></tr>
-<tr><td>Your library: games, status, hours, score</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
+<tr><td>Username, join date, profile picture, badges, level</td><td>Your member page</td><td>Everyone. Your level and badges come from your number of topics, replies, reviews, likes received and poll votes cast; if your library is public, your game and hour counts are added.</td></tr>
+<tr><td>Your library: games, status, hours, score, years played</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
 <tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
