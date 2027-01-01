@@ -1,4 +1,4 @@
-# Haftalık veritabanı güncellemesi: steam_al.py çıktısını sitenin dosyalarına işler. Kullanım: veri_yaz.py steam.jsonl [konsol.json] [--dene klasör]
+# Haftalık veritabanı güncellemesi: steam_al.py çıktısını sitenin dosyalarına işler. Kullanım: veri_yaz.py steam.jsonl [konsol.json] [--dene klasör] [--takvim: yalnız çıkış tarihleri]
 # Kimlikler hiç değişmez: üyelerin kütüphanesi, takibi ve yorumları kimliğe bağlıdır. Eldeki kayıt silinmez.
 # Çıkanların tarihi kesinleşir, ertelenenler düzelir, yeni oyunlar bilinirlik sırasındaki yerine eklenir, en çok beklenenler takvime girer.
 import json,re,sys,os,unicodedata,datetime,collections,subprocess,statistics,io,colorsys,bisect
@@ -103,7 +103,7 @@ def yaz(p,s):
         os.remove(p)
     open(p,'w').write(s)
 kisa=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-def ana(dosya,konsol=None):
+def ana(dosya,konsol=None,takvim=0):
     say=collections.Counter()
     with open(dosya) as f:P=json.loads(f.readline());S={x['i']:x for x in map(json.loads,f)}
     Z=json.load(open(O+'hepsi/ozet.json'));R=[(x.split('|')+['']*9)[:9] for z in range(Z['k']) for x in json.load(open(f'{O}hepsi/{z}.json'))]
@@ -135,7 +135,7 @@ def ana(dosya,konsol=None):
         k=''.join(HF[i] for i in y);h=next((M[k[:n]] for n in(3,2,1) if k[:n] in M),3);return'~'+f'{min([.5,1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100],key=lambda a:abs(a-h)):g}'
     prof=lambda x,t='':'|'.join(['',ad(', '.join(x['gl'])),ad(', '.join(x['yy'])),t]).rstrip('|')
     # 3) Takvim: ertelenen, çıkan, tarihi kesinleşen oyunlar
-    ist=istek_listesi();sira={i:n+1 for n,i in enumerate(ist)};assert len(ist)>1000,len(ist)
+    ist=[] if takvim else istek_listesi();sira={i:n+1 for n,i in enumerate(ist)};assert takvim or len(ist)>1000,len(ist)
     cn=collections.defaultdict(list)
     for x in S.values():
         if x['cs']:cn[nz(x['n'])].append(x)
@@ -160,8 +160,9 @@ def ana(dosya,konsol=None):
         if i in sira:
             g['r']=sira[i]
             if sira[i]<=100 and x and uygun(x):g['h']=1
-        elif i and 'r' in g:g['r']=max(g['r'],len(ist))
+        elif i and 'r' in g and not takvim:g['r']=max(g['r'],len(ist))
     say['takvimde değişen']=len(DG)
+    if takvim:yaz('games.json','[\n'+',\n'.join(kisa(g) for g in G)+'\n]');print('yalnız takvim:',len(DG),DG[:20]);return
     # 4) Takvime yeni girenler: en çok beklenen 1000 oyundan bizde olmayanlar. Arşivdeki satırı varsa kimliğiyle taşınır
     var={sid(g['id']) for g in G};gad={nz(g['n']) for g in G};yer={int(q[0]):q for q in R if q[0].isdigit()};YG=[];cik=set()
     for i in ist[:1000]:
@@ -261,4 +262,4 @@ def ana(dosya,konsol=None):
     print(dict(say));print('arşiv',n0,'→',len(R),'takvim',g0,'→',len(G),'toplam',len(R)+len(G))
     print('takvim örnekleri',DG[:12]);print('takvime girenler',[g['n'] for g in YG[:15]]);print('yeni ünlüler',[q[1] for q,x in sorted(YN,key=lambda a:-a[1]['r'])[:15]])
 if __name__=='__main__':
-    C=os.path.join(sys.argv[sys.argv.index('--dene')+1],'') if '--dene' in sys.argv else O;ana(sys.argv[1],next((a for a in sys.argv[2:] if a.endswith('.json')),None))
+    C=os.path.join(sys.argv[sys.argv.index('--dene')+1],'') if '--dene' in sys.argv else O;ana(sys.argv[1],next((a for a in sys.argv[2:] if a.endswith('.json')),None),'--takvim' in sys.argv)

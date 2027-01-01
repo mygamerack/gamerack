@@ -26,6 +26,8 @@ jobs:
             sahne
             img/b
             kaynak/net
+      - name: Eski veriyi sakla (haberler farktan çıkar)
+        run: mkdir -p "$RUNNER_TEMP/eski" && cp games.json uyelik.json "$RUNNER_TEMP/eski/"
       - name: PlayStation ve Switch listeleri
         continue-on-error: true
         timeout-minutes: 12
@@ -41,11 +43,14 @@ jobs:
         run: |
           python3 -I kaynak/net/uyelik.py
           python3 -I kaynak/net/uyelik_yaz.py
+      - name: Haberler ve günün anketi
+        continue-on-error: true
+        run: python3 -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl" "$RUNNER_TEMP/eski"
       - name: Kaydet ve yayınla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A hepsi profil sahne games.json uyelik.json img/b/adres.json kaynak/net/uyelik.json
+          git add -A hepsi profil sahne games.json uyelik.json haber.json img/b/adres.json kaynak/net/uyelik.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           python3 -I kaynak/net/surum_yaz.py
           git config user.name "github-actions[bot]"

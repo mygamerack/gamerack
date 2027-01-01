@@ -82,5 +82,13 @@
  [
   "'Oyun: '+g.n",
   "'Game: '+g.n"
+ ],
+ [
+  "`${say3(top)} oy`",
+  "`${say3(top)} vote${top===1?'':'s'}`"
+ ],
+ [
+  "hTar=s=>tamT(s)?fmt(s):s;",
+  "hTar=s=>tamT(s)?fmt(s):DIL.w(s||'');"
  ]
 ]

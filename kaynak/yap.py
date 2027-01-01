@@ -57,7 +57,7 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('meydan.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
@@ -122,6 +122,9 @@ const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.
  # Çıkan oyun Yaklaşanlar'dan düşer; arşivde ve takip listesinde kalır
  ("all.filter(g=>(!mine||S[g.id])&&","all.filter(g=>(mine?S[g.id]:gelecek(g))&&"),
  ("y>'2027'?y:","y>YS?y:"),("const head=g=>","const YS=''+Math.max(2027,new Date().getFullYear()),YS1=''+(+YS+1);const head=g=>"),("(g.k>'2028'&&","(g.k>YS1&&"))
+# Topluluk sayfası (meydan.*): menünün beşinci bölümü; eski bölümlerin sırası değişmez
+u=d(u,("['tum','yakinda','takip','kutuphane'][Kabuk1.aktif]","['tum','yakinda','takip','kutuphane','topluluk'][Kabuk1.aktif]"),("'Takipte ara','Bende ara']","'Takipte ara','Bende ara','Haber ara']"),("'Takip ettiklerinde ara','Kütüphanende ara']","'Takip ettiklerinde ara','Kütüphanende ara','Haberlerde ara']"),
+ ("if(!i)arsivCiz();else if(i===3)","if(i===4){if(q.trim()&&tpG!=='haber')tpGit('haber');else tpCiz();return}if(!i)arsivCiz();else if(i===3)"),("for(let i=0;i<4;i++)kirli.add(i)","for(let i=0;i<5;i++)kirli.add(i)"))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -129,7 +132,7 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
  (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
- ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
+ ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Topluluğa git</button></div><div id="bgi"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
 import hashlib
 AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))
@@ -138,6 +141,7 @@ KNET+=open('sahne.js').read().replace('@N@',SV).replace('/*DEPOLAR*/',json.dumps
 KNET='const HVO={};'+d(KNET,("odak=u=>(ODK[","odak=u=>(HVO[u]||ODK["),("if(k.startsWith('img/'))return indir(k);","if(/^(img\\/|https:)/.test(k))return indir(k);if(k.startsWith('kap:s')){const u=await Net.yol(k.slice(4));if(!u)throw 0;const b=await indir(u),c=document.createElement('canvas');c.width=96;c.height=54;const x=c.getContext('2d');x.filter='blur(2px)';x.drawImage(b,0,0,96,54);b.close();return createImageBitmap(c)}"),
  # Kodu s ile başlayan kapaklar (sonradan eklenen oyunlar) doğrudan Steam'den gelir
  ("const ciz=c=>{c.iste=1;if(c.dolu)return;","const ciz=c=>{c.iste=1;if(c.dolu)return;if(c.dataset.kap[0]==='s'){Net.tek(c);return}"))
+KNET=d(KNET,('.onz button,.uyb em>span','.onz button,.uyb em>span,.hbr,.sck,.gno'))
 KNET=d(KNET,("return{async yol(k)",'''let tn=0;const tb=[];const tek=async c=>{if(c.bek)return;c.bek=1;if(tn>3)await new Promise(r=>tb.push(r));tn++;let b;try{if(c.isConnected&&c.iste&&!c.dolu){await(A||adres());b=await getir(c.dataset.kap)}}catch{}tn--;tb.shift()?.();c.bek=0;if(!b)return;
  if(c.isConnected&&c.iste&&!c.dolu){const w=Math.min(hedef(c),b.width);c.width=w;c.height=Math.round(w*187/400);const x=c.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);c.dolu=c.net=1;if(!document.documentElement.classList.contains('still'))c.animate([{opacity:0},{opacity:1}],260)}b.close()};
 return{tek,async yol(k)'''))
@@ -145,6 +149,11 @@ KBK=d(open('kabuk.js').read(),("{if(g.h.startsWith('img/')){$('yedek')","{if(/^(
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
 KBK=d(KBK,(' onload="this.style.opacity=1"',''),("</div>`;const c=kap.querySelector('canvas');","</div>`;kap.querySelector('img')?.addEventListener('load',e=>{e.target.style.opacity=1});const c=kap.querySelector('canvas');"),("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
+KBK=d(KBK,("'Takip','Kütüphanem'],ADR=['tum','yakinda','takip','kutuphane']",'''"Takip","Kütüphanem","Topluluk"],SKS=["Oyunlar","Yakında","Takip","Kitaplık","Topluluk"],SEY=i=>`<b class="gu">${SEK[i]}</b><b class="dk">${SKS[i]}</b><sup hidden></sup>`,ADR=['tum','yakinda','takip','kutuphane','topluluk']'''),
+ ('SEK.map((s,i)=>`<button data-i="${i}">${s}<sup hidden></sup></button>`)','SEK.map((s,i)=>`<button data-i="${i}">${SEY(i)}</button>`)'),("SEK.map(s=>`<span>${s}<sup hidden></sup></span>`)","SEK.map((s,i)=>`<span>${SEY(i)}</span>`)"),
+ ("for(let i=0;i<3;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 3+(x-T[3].x)/T[3].w}","for(let i=0;i<4;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 4+(x-T[4].x)/T[4].w}"),
+ ("const i=kis(Math.floor(p),0,2);","const i=kis(Math.floor(p),0,3);"),("aktif=kis(i,0,3);","aktif=kis(i,0,4);"),("b=T[3].x;if(x<a)","b=T[4].x;if(x<a)"),("kis(pozu(x),0,3),i=Math.min(2,p|0)","kis(pozu(x),0,4),i=Math.min(3,p|0)"),
+ ("p>3?3+(p-3)*.3:p","p>4?4+(p-4)*.3:p"),("const i=kis(p|0,0,2);","const i=kis(p|0,0,3);"),("SY[kis(Math.round(poz),0,3)]","SY[kis(Math.round(poz),0,4)]"))
 # Büyütülen pencerede fare ve ekran ölçüleri pencerenin kendi ölçüsüne çevrilir
 CAM=d(open('cam.js').read(),("const r=pf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;","const r=pf.getBoundingClientRect(),z=r.width/pf.offsetWidth||1,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;"),
  ("const r=s.getBoundingClientRect(),w=","const r0=s.getBoundingClientRect(),z=r0.width/s.offsetWidth||1,innerWidth=self.innerWidth/z,innerHeight=self.innerHeight/z,r={left:r0.left/z,top:r0.top/z,bottom:r0.bottom/z,width:r0.width/z},w="))
@@ -158,7 +167,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
  ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
@@ -190,7 +199,7 @@ w=d(w,('<style>','<link rel="preload" href="yazi/gabarito-latin.woff2" as="font"
 # Dil: Türkçe sayfa index.html, ondan üretilen İngilizce sayfa en.html. Yeni bir yazı dil/en.json'da yoksa üretim durur
 import subprocess
 DB=lambda k:'<nav class="dil'+k+'" aria-label="Dil / Language"><a href="./" lang="tr" hreflang="tr" data-dil="tr" title="Türkçe" aria-current="true">TR</a><a href="en.html" lang="en" hreflang="en" data-dil="en" title="English">EN</a></nav>'
-w=d(w,('<div id="sag">','<div id="sag">'+DB(' ust')),('<div id="sahne">','<div id="sahne">'+DB(' orta')),('<div class="ic"><h2 id="lb">','<div class="ic">'+DB(' liste')+'<h2 id="lb">'),('<button class="b" id="play">',DB('')+'<button class="b" id="play">'),
+w=d(w,('<div id="sag">','<div id="sag">'+DB(' ust')),('<div id="sahne">','<div id="sahne">'+DB(' orta')),('<div class="ic"><div id="bugun"','<div class="ic">'+DB(' liste')+'<div id="bugun"'),('<button class="b" id="play">',DB('')+'<button class="b" id="play">'),
  ('<title>Gamerack</title>','<title>Gamerack</title><link rel="alternate" hreflang="tr" href="https://gamerack.org/"><link rel="alternate" hreflang="en" href="https://gamerack.org/en.html">'),
  ('/*DILJS*/',"document.addEventListener('click',e=>{const a=e.target.closest('[data-dil]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();try{localStorage['oyun.dil']=a.dataset.dil}catch{}if(!a.hasAttribute('aria-current'))location.href=a.getAttribute('href')+location.hash});"))
 tr=w;yl=json.load(open('dil/yamalar-en.json'));en=w

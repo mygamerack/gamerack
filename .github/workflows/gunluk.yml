@@ -1,0 +1,57 @@
+# Her gece Türkiye saatiyle 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, siteyi yayınlatır.
+# Oyun veritabanının tamamını haftalik.yml yeniler. Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Günlük haberler > Run workflow
+name: Günlük haberler
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gunluk.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: haftalik
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            hepsi
+            profil
+            sahne
+            img/b
+            kaynak/net
+      - name: Çıkış tarihleri
+        run: |
+          mkdir -p "$RUNNER_TEMP/eski" && cp games.json uyelik.json "$RUNNER_TEMP/eski/"
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q pillow==11.3.0
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/steam_al.py "$RUNNER_TEMP/steam.jsonl"
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/veri_yaz.py "$RUNNER_TEMP/steam.jsonl" --takvim
+      - name: Game Pass ve EA Play
+        continue-on-error: true
+        run: |
+          python3 -I kaynak/net/uyelik.py
+          python3 -I kaynak/net/uyelik_yaz.py
+      - name: Haberler ve günün anketi
+        run: |
+          "$RUNNER_TEMP/py/bin/python" -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl" "$RUNNER_TEMP/eski"
+      - name: Kaydet ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A games.json uyelik.json haber.json kaynak/net/uyelik.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          python3 -I kaynak/net/surum_yaz.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html en.html surum.txt
+          git commit -qm "Günlük haberler"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

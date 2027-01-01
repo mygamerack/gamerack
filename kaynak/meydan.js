@@ -1,0 +1,84 @@
+// ---- Topluluk sayfası (akış, haberler, anketler) ve ana sayfadaki Bugün bölümü. Haber ve anket soruları haber.json'dan (net/haber.py), gönderi ve oylar Supabase'den (meydan.sql) gelir
+let HB=null,MYD=null,tpG='akis',TP=[],tpSon=true,tpHat='',tpN=24,tpKim,tpNo=0,AO={},SKY=[],tpAcik=false,tpOyun=null,tpOyuyor=0;const YN={},tpBuyuk=new Set;
+// Üye girişliyse kitaplıkla, değilse doğrudan çağrılır: gezen birine üyelik kitaplığı indirilmez
+const mrpc=async(ad,g={})=>{if(ben&&sb)return iyi(sb.rpc(ad,g));const r=await fetch(UA.url+'/rest/v1/rpc/'+ad,{method:'POST',headers:{apikey:UA.anahtar,'content-type':'application/json'},body:JSON.stringify(g)});if(!r.ok)throw await r.json().catch(()=>({}));return r.json()};
+const tamT=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),hTar=s=>tamT(s)?fmt(s):s;
+const tpOy=(id,n)=>bulG(id)||{id,n,yz:1,...(/^[se]\d+$/.test(id)&&{sk:id.slice(1)})};
+const yzd=n=>document.documentElement.lang==='en'?n+'%':'%'+n;
+const yerelGun=()=>{const d=new Date;return'g'+new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const bugunkuA=()=>HB?.a.find(a=>a.id<=yerelGun()),ankAcik=a=>Date.now()-Date.parse(a.id.slice(1))<7*864e5;
+const DIS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 6H6v12h12v-4"/></svg>',KLP='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21 4 13.300A5.200 5.200 0 0 1 12 6.500a5.200 5.200 0 0 1 8 6.800z"/></svg>',BLN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/></svg>';
+// --- haberler
+const hYaz=h=>{const t=h.k==='t'?tamT(h.y)&&!tamT(h.e)?['Tarihi belli oldu',`${hTar(h.y)} günü çıkacak.`]:/^\d{4}$/.test(h.y)&&tamT(h.e)&&h.e.startsWith(h.y)?['Kesin tarih kaldırıldı',`${hTar(h.e)} tarihi geri çekildi. Yeni hedef: ${hTar(h.y)}`]:h.r?['Ertelendi',`Yeni tarih: ${hTar(h.y)}. Eskisi: ${hTar(h.e)}`]:tamT(h.y)&&tamT(h.e)?['Öne alındı',`Yeni tarih: ${hTar(h.y)}. Eskisi: ${hTar(h.e)}`]:['Çıkış dönemi değişti',`Yeni hedef: ${hTar(h.y)}`]:h.k==='d'?['Takvime eklendi',`Çıkış: ${hTar(h.y)}`]:h.k==='c'?['Çıktı',h.pc?`Steam yorumlarının ${yzd(h.pc)} kadarı olumlu.`:'Artık oynanabilir.']:h.k==='p'?['Game Pass’e geldi','Abonelikle oynanabilir.']:['Resmî duyuru',h.n];return t};
+const hBas=h=>h.k==='s'?document.documentElement.lang==='en'&&h.be||h.b:h.n;
+const hUrl=u=>/^https:\/\/store\.steampowered\.com\/news\/app\/\d+\/view\/\d+$/.test(u||'')?u:'';
+const hKart=h=>{const[e,a]=hYaz(h),g=tpOy(h.g,h.n),u=h.k==='s'&&hUrl(h.u),ic=`<span class="hbk">${box(g)}</span><span class="hbt"><em class="ht-${esc(h.k)}">${e}</em><b>${esc(hBas(h))}</b><small>${esc(a)}</small><small class="hbz">${yonZ(h.t*1e3,1)}${u?`<span class="hbd">Steam’de oku${DIS}</span>`:''}</small></span>`;return u?`<a class="hbr" href="${u}" target="_blank" rel="noopener">${ic}</a>`:`<button class="hbr" data-tpo="${esc(h.g)}">${ic}</button>`};
+const hSuz=()=>{const s=duz(q);return(HB?.h||[]).filter(h=>!s||duz(h.n+' '+hBas(h)).includes(s))};
+// Yan sütun ve ana sayfa: aynı türden haberler arka arkaya yığılmasın diye türler sırayla alınır
+const hSec=n=>{const l=HB?.h||[],o=[],t={s:3,t:2,c:2,d:1,p:1},s={};for(const h of l)if((s[h.k]=(s[h.k]||0)+1)<=(t[h.k]||1))o.push([s[h.k],'stcpd'.indexOf(h.k),h]);return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,n).map(x=>x[2])};
+// --- anketler
+const ankTop=o=>(o||[]).reduce((t,x)=>t+x,0);
+const secHtml=(l,o,oyum,kapali,nit)=>{const top=ankTop(o),gor=oyum!=null||kapali,enc=Math.max(...(o||[0]));return`<div class="ska${l.some(x=>x.g)?' gor':''}" role="group">${l.map((x,i)=>{const n=o?.[i]||0,y=top?Math.round(n/top*100):0;return`<button type="button" class="sck${gor&&n&&n===enc?' bir':''}" ${nit(i)} aria-pressed="${oyum===i}"${kapali?' disabled':''} style="--o:${gor?y/100:0}">${x.g?box(tpOy(x.g,x.tr)):''}<span>${esc(x.ad)}</span>${gor?`<b>${yzd(y)}</b>`:''}</button>`}).join('')}</div><p class="m">${[top?`${say3(top)} oy`:kapali?'Oy verilmedi':'İlk oyu sen ver',kapali?'Oylama bitti':oyum!=null?'Oyunu değiştirebilirsin':''].filter(Boolean).join(' · ')}</p>`};
+const ankAd=(a,s)=>document.documentElement.lang==='en'?s.en:s.tr;
+const ankHtml=(a,ust)=>{const s=AO[a.id];return`<section class="ank1"><em>${ust}</em><h3>${esc(ankAd(a,a))}</h3>${MYD===false?'<p class="m">Oylama çok yakında açılıyor.</p>':secHtml(a.s.map(x=>({ad:ankAd(a,x),g:x.g,tr:x.tr})),s?.oylar,s?.oyum,!ankAcik(a),i=>`data-tpa="${a.id}" data-i="${i}"`)}</section>`};
+const ankCek=async l=>{try{const d=await mrpc('anket_sonuc',{hangiler:l.map(a=>a.id)});MYD=true;for(const x of d)AO[x.anket]=x}catch(e){if(e?.code==='PGRST202')MYD=false}};
+// --- gönderiler
+const yazan=(x,k='')=>`<button type="button" class="yok" data-tpu="${esc(x.ad)}">${av(x.ad,k,x.uye)}<b>${esc(x.ad)}</b></button><span data-rz="${x.uye}"></span><small>${yonZ(x.t,1)}</small>`;
+const altlik=x=>x.uye===ben||sahip?`<button type="button" data-tps="${x.id}">Sil</button>`:'';
+const sikD=x=>x.uye===ben?'':`<button type="button" data-tpb="${x.id}">Bildir</button>`;
+const gonHtml=x=>{const y=YN[x.id],uz=x.metin.length>420&&!tpBuyuk.has(x.id);return`<article class="gon" id="gn-${x.id}"><div class="gnu">${yazan(x)}</div><p class="gnm">${esc(uz?x.metin.slice(0,380).trimEnd()+'…':x.metin)}</p>${uz?`<button type="button" class="dvm" data-tpv="${x.id}">Devamını oku</button>`:''}${x.oyun?(g=>`<button type="button" class="gno" data-tpo="${esc(x.oyun)}">${box(g)}<b>${esc(g.n)}</b></button>`)(tpOy(x.oyun,x.oyun_ad||'')):''}${x.secenek?secHtml(x.secenek.map(a=>({ad:a})),x.oylar,x.oyum,false,i=>`data-tpy="${x.id}" data-i="${i}"`):''}
+<div class="gna"><button type="button" data-tpl="${x.id}" aria-pressed="${!!x.begendim}" aria-label="Beğen">${KLP}<span>${+x.begeni||''}</span></button><button type="button" data-tpc="${x.id}" aria-expanded="${!!y}">${BLN}<span>Yanıtla${+x.yanit?` (${+x.yanit})`:''}</span></button><span></span>${sikD(x)}${altlik(x)}</div>
+${y?`<div class="ynt">${y.l?y.l.map(r=>`<div class="yn1"><div class="gnu">${yazan(r)}</div><p class="gnm">${esc(r.metin)}</p><div class="gna"><button type="button" data-tpl="${r.id}" data-kok="${x.id}" aria-pressed="${!!r.begendim}" aria-label="Beğen">${KLP}<span>${+r.begeni||''}</span></button><span></span>${sikD(r)}${altlik(r)}</div></div>`).join(''):'<p class="m">Yükleniyor…</p>'}<form class="ynf" data-kok="${x.id}"><textarea id="ynt-${x.id}" maxlength="1000" rows="1" placeholder="Yanıt yaz" aria-label="Yanıt yaz"></textarea><button class="b ana">Gönder</button></form></div>`:''}</article>`};
+const akisHtml=()=>MYD===false?'<p class="bos">Akış çok yakında açılıyor. O zamana kadar haberlere göz at.</p>':tpHat?`<p class="bos">${tpHat}</p>`:!tpAcik?'<p class="bos">Yükleniyor…</p>':(TP.length?TP.map(gonHtml).join(''):'<p class="bos">Burası henüz boş. İlk gönderiyi sen yaz.</p>')+(tpSon?'':'<button type="button" class="b more" data-tpd="1">Daha eski gönderiler</button>');
+const akisCek=async bas=>{const no=++tpNo;try{const d=await mrpc('akis',bas?{}:{once:TP.at(-1)?.id});if(no!==tpNo)return;MYD=true;tpHat='';TP=bas?d:TP.concat(d);tpSon=d.length<20}catch(e){if(no!==tpNo)return;if(e?.code==='PGRST202')MYD=false;else if(!TP.length)tpHat=hata(e)}tpAcik=true;tpYaz();bugunCiz()};
+const tekCek=async id=>{const[x]=await mrpc('akis',{tek:id}),i=TP.findIndex(y=>y.id===id);if(i<0)return;if(x)TP[i]=x;else TP.splice(i,1)};
+const yntCek=async id=>{const d=await mrpc('akis',{kok:id});if(YN[id])YN[id].l=d;tpYaz()};
+const skyCek=async()=>{if(!sahip){SKY=[];return}try{SKY=await iyi(sb.rpc('yonetim_sikayet'))}catch{SKY=[]}tpYaz()};
+// --- çizim
+const tpYaz=()=>{if(Kabuk1.aktif!==4)return;const Yz=Kabuk1.yaz,b=bugunkuA();$('tpa').hidden=tpG!=='akis';$('tpn').hidden=tpG!=='haber';$('tpr').hidden=tpG!=='anket';
+ if(tpG==='akis'){$('tpf').hidden=!BEN||MYD===false;Yz($('tpd'),BEN||MYD===false?'':'<div class="uyc"><p>Yazmak, yanıtlamak ve oy vermek için üye ol.</p><button type="button" class="b ana" data-tpuye="uye">Üye ol</button><button type="button" class="b" data-tpuye="gir">Giriş yap</button></div>');
+  Yz($('tpk2'),SKY.length?`<section class="sky"><h3>Bildirilen gönderiler</h3>${SKY.map(s=>`<div><b>${esc(s.ad)}</b><p class="gnm">${esc(s.metin)}</p><p class="m">${+s.sayi} bildirim${s.nedenler?.length?': '+s.nedenler.map(esc).join(', '):''}</p><button type="button" class="b" data-tps="${s.id}">Sil</button><button type="button" class="b" data-tpt="${s.id}">Sorun yok</button></div>`).join('')}</section>`:'');
+  Yz($('tpl'),akisHtml());Yz($('tpg'),b?ankHtml(b,'Günün anketi'):'');Yz($('tph'),HB?.h.length?`<h3>Son haberler</h3>${hSec(6).map(hKart).join('')}<button type="button" class="b more" data-tpg="haber">Bütün haberler</button>`:'')}
+ else if(tpG==='haber'){const l=hSuz();Yz($('tpn'),l.length?`<div class="hbg">${l.slice(0,tpN).map(hKart).join('')}</div>${l.length>tpN?`<button type="button" class="b more" data-tpdh="1">Daha fazla haber</button>`:''}`:`<p class="bos">${!HB?'Haberler yükleniyor…':q.trim()?'Bu aramaya uyan haber yok.':'Şu an haber yok.'}</p>`)}
+ else Yz($('tpr'),HB?`<div class="akg">${HB.a.filter(a=>a.id<=yerelGun()).slice(0,30).map((a,i)=>ankHtml(a,i?fmt(a.id.slice(1)):'Günün anketi')).join('')}</div>`:'<p class="bos">Anketler yükleniyor…</p>');
+ Kapak.bakan(Kabuk1.SY[4],$('l4'));Cam.kutu($('tps'))};
+const bugunCiz=()=>{if(!HB)return;const b=bugunkuA(),p=MYD?TP.slice(0,3):[];Kabuk1.yaz($('bgi'),`${b?`<div>${ankHtml(b,'Günün anketi')}</div>`:''}<div class="bgh"><h3>Haberler</h3>${hSec(p.length?4:5).map(hKart).join('')}</div>${p.length?`<div class="bgp"><h3>Topluluktan</h3>${p.map(x=>`<button type="button" class="bgy" data-tpgn="${x.id}">${av(x.ad,'',x.uye)}<span><b>${esc(x.ad)}</b><span>${esc(x.metin.slice(0,140))}</span><small>${yonZ(x.t,1)}</small></span></button>`).join('')}</div>`:''}`);$('bugun').hidden=false;$('bgi').classList.toggle('uc',!!p.length);Kapak.bakan(Kabuk1.SY[0],$('bugun'))};
+const hbCek=async()=>{try{const r=await fetch('haber.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();HB={h:Array.isArray(j.h)?j.h.filter(h=>h&&typeof h.g==='string'&&typeof h.n==='string'):[],a:Array.isArray(j.a)?j.a.filter(a=>/^g\d{4}-\d\d-\d\d$/.test(a?.id)&&Array.isArray(a.s)):[]}}catch{HB??={h:[],a:[]}}};
+// Giriş ya da çıkışta oylar ve beğeniler yeniden sorulur
+const tpTaze=async()=>{for(const k in YN)delete YN[k];const b=bugunkuA();await Promise.all([akisCek(1),b&&ankCek(tpG==='anket'?HB.a:[b])]);tpYaz();bugunCiz();if(Kabuk1.aktif===4)skyCek()};
+const tpDug=()=>{const k=BEN?.id||'';if(tpKim===undefined||tpKim===k)return;tpKim=k;tpTaze()};
+const tpGit=g=>{tpG=g;for(const x of $('tps').children)x.setAttribute('aria-pressed',x.dataset.tp===g);if(Kabuk1.aktif!==4)Kabuk1.git(4);tpYaz();if(g==='anket'&&MYD!==false&&HB)ankCek(HB.a).then(tpYaz)};
+let tpIlk=true;const tpCiz=()=>{tpYaz();if(tpIlk&&UA.url){tpIlk=false;sbAl().then(ekBas).catch(()=>{});skyCek()}};
+const tpGir=()=>{if(BEN)return true;if(YASAK)yasakAc();else girisAc();return false};
+// --- yazma kutusu
+const tpKur=()=>{$('tpo').hidden=$('tpq').hidden=true;tpOyun=null;$('tpf').reset();$('tpok').innerHTML='';$('tpsc').innerHTML='';$('tph2').textContent='';$('tpt').style.height='';for(const i of['tpbo','tpba'])$(i).setAttribute('aria-pressed',false)};
+$('tpbo').onclick=()=>{const v=$('tpo').hidden;$('tpo').hidden=!v;$('tpbo').setAttribute('aria-pressed',v);if(v){hepsini();$('tpoi').focus()}else{tpOyun=null;$('tpoi').value='';$('tpok').innerHTML=$('tpsc').innerHTML=''}};
+$('tpba').onclick=()=>{const v=$('tpq').hidden;$('tpq').hidden=!v;$('tpba').setAttribute('aria-pressed',v);if(v)$('tpq').querySelector('input').focus()};
+$('tpoi').oninput=()=>{const v=$('tpoi').value;$('tpok').innerHTML=duz(v).length<2?'':ara(v,5).filter(g=>!g.own).map(g=>`<button type="button" data-id="${esc(g.id)}">${esc(g.n)}<small>${g.k<'9'?g.k.slice(0,4):''}</small></button>`).join('')+(bekle()?'<p class="m">Arşivin tamamı yükleniyor…</p>':'')};
+$('tpok').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=bulG(b.dataset.id);tpOyun={id:g.id,n:g.n};$('tpoi').value='';$('tpok').innerHTML='';$('tpsc').innerHTML=`<div class="gno">${box(g)}<b>${esc(g.n)}</b></div>`;Kapak.bakan(Kabuk1.SY[4],$('tpf'));$('tpt').focus()};
+$('tpf').addEventListener('input',e=>{if(e.target.id==='tpt')boyla(e.target)});
+$('tpf').onsubmit=async e=>{e.preventDefault();if(!tpGir())return;const m=$('tpt').value.trim(),h=t=>{$('tph2').textContent=t};if(!m){h('Önce bir şeyler yaz.');return $('tpt').focus()}let s=null;if(!$('tpq').hidden){s=[...$('tpq').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);if(s.length<2)return h('Anket için en az 2 seçenek yaz.');if(new Set(s.map(x=>x.toLocaleLowerCase('tr'))).size<s.length)return h('Seçenekler birbirinden farklı olmalı.')}
+ h('');mesgul($('tpp'),true);try{await iyi(sb.rpc('gonder',{yazi:m,hangi:tpOyun?.id??null,hangi_ad:tpOyun?.n??null,sec:s}));tpKur();await akisCek(1);Kabuk1.dalga(90)}catch(x){h(hata(x))}finally{mesgul($('tpp'),false)}};
+// --- tıklamalar
+const emin=(b,y)=>{if(b.dataset.e)return true;b.dataset.e=1;const t=b.textContent;b.textContent=y;setTimeout(()=>{if(b.isConnected){delete b.dataset.e;b.textContent=t}},3500);return false};
+const tpTik=async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;const o=Object.keys(d).some(k=>k.startsWith('tp'));if(!o)return;e.stopPropagation();
+ if(d.tp)return tpGit(d.tp);if(d.tpg)return tpGit(d.tpg);if(d.tpuye)return girisAc(d.tpuye);if(d.tpu)return uyeGit(d.tpu);if(d.tpdh){tpN+=48;return tpYaz()}if(d.tpd)return akisCek(0);if(d.tpv){tpBuyuk.add(+d.tpv);return tpYaz()}
+ if(d.tpo){if(!bulG(d.tpo)){mesgul(b,true);await hepsini();mesgul(b,false)}return bulG(d.tpo)?detay(d.tpo,b.querySelector('.box')):say('Bu oyun arşivde bulunamadı.')}
+ if(d.tpgn){tpGit('akis');const g=$('gn-'+d.tpgn);if(g)setTimeout(()=>glide(g),300);return}
+ if(d.tpc){const i=+d.tpc;if(YN[i]){delete YN[i];return tpYaz()}YN[i]={};tpYaz();try{await yntCek(i)}catch(x){delete YN[i];tpYaz();say(hata(x))}return}
+ if(!tpGir())return;
+ try{
+  if(d.tpa){if(tpOyuyor)return;tpOyuyor=1;const a=HB.a.find(x=>x.id===d.tpa);await iyi(sb.rpc('anket_oyla',{hangi:d.tpa,sira:+d.i}));await ankCek([a]);Kabuk1.dalga(50);bugunCiz()}
+  else if(d.tpy){if(tpOyuyor)return;tpOyuyor=1;await iyi(sb.rpc('gonderi_oyla',{hangi:+d.tpy,sira:+d.i}));await tekCek(+d.tpy)}
+  else if(d.tpl){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);if(v&&!stop)b.firstElementChild.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-10deg)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.5,.4,1)'});await iyi(sb.rpc('gonderi_begen',{no:+d.tpl,durum:v}));if(d.kok)await yntCek(+d.kok);else await tekCek(+d.tpl)}
+  else if(d.tps){if(!emin(b,'Emin misin? Sil'))return;const i=+d.tps;await iyi(sb.rpc('gonderi_sil',{no:i}));TP=TP.filter(x=>x.id!==i);SKY=SKY.filter(x=>x.id!==i);for(const k in YN)if(YN[k].l?.some(r=>r.id===i)){await yntCek(+k);await tekCek(+k)}say('Gönderi silindi.');bugunCiz()}
+  else if(d.tpt){await iyi(sb.rpc('yonetim_onayla',{hangi:+d.tpt}));SKY=SKY.filter(x=>x.id!==+d.tpt)}
+  else if(d.tpb){$('skf').dataset.no=d.tpb;$('skf').reset();$('skh').textContent='';$('skd').showModal();return}
+ }catch(x){say(hata(x))}finally{tpOyuyor=0}tpYaz()};
+for(const i of['l4','bugun','tpk'])$(i).addEventListener('click',tpTik);$('tps').tek=(_,b)=>b.click();
+$('l4').addEventListener('input',e=>{if(e.target.id.startsWith('ynt-'))boyla(e.target)});
+$('l4').addEventListener('submit',async e=>{const f=e.target;if(!f.classList.contains('ynf'))return;e.preventDefault();if(!tpGir())return;const k=+f.dataset.kok,t=f.querySelector('textarea'),b=f.querySelector('button'),m=t.value.trim();if(!m)return t.focus();mesgul(b,true);try{await iyi(sb.rpc('gonder',{yazi:m,kok:k}));t.value='';t.style.height='';await tekCek(k);await yntCek(k)}catch(x){say(hata(x))}finally{mesgul(b,false)}});
+$('skx').onclick=()=>$('skd').close();$('skf').onsubmit=async e=>{e.preventDefault();try{await iyi(sb.rpc('gonderi_sikayet',{hangi:+$('skf').dataset.no,yazi:$('skn').value.trim()}));$('skd').close();say('Bildirimin yönetime ulaştı. Teşekkürler.')}catch(x){$('skh').textContent=hata(x)}};
+// Akış açıkken dakikada bir tazelenir; yazan birinin önündeki liste oynatılmaz
+setInterval(()=>{if(document.hidden||Kabuk1.aktif!==4||tpG!=='akis'||MYD!==true||TP.length>20||Object.keys(YN).length||Kabuk1.SY[4].scrollTop>500||document.querySelector('dialog[open]')||$('l4').contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))return;akisCek(1)},6e4);
+const tpBasla=()=>{if(!UA.url){MYD=false}hbCek().then(async()=>{await ilk.catch(()=>{});tpYaz();bugunCiz();tpKim=BEN?.id||'';if(UA.url)tpTaze()})};
