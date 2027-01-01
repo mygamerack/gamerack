@@ -3,7 +3,8 @@ let YENI=null,YASAK=null,DURUM=null,okunmamis=0;
 const RZR={kirmizi:'Kırmızı',altin:'Altın',mavi:'Mavi',yesil:'Yeşil',mor:'Mor',pembe:'Pembe',gri:'Gri'},FOTO=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
 const KALKAN='<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg>';
 const rz=(ad,renk,i='')=>`<span class="rz ${RZR[renk]?renk:'gri'}">${i}${esc(String(ad).slice(0,20))}</span>`;
-const ekRz=e=>e?(e.yonetici?rz('Yönetim','kirmizi',KALKAN):'')+(Array.isArray(e.rozet)?e.rozet.slice(0,8).map(x=>rz(x.ad,x.renk)).join(''):'')+bsSv(e.sv):'';
+// Otomatik "Kurucu üye" varken elle verilmiş aynı anlamdaki rozet ikinci kez yazılmaz
+const ekRz=e=>e?(e.yonetici?rz('Yönetim','kirmizi',KALKAN):'')+(e.sv&&bsKur(e.sv)?rz('Kurucu üye','mavi'):'')+(Array.isArray(e.rozet)?e.rozet.slice(0,8).filter(x=>!(e.sv&&bsKur(e.sv)&&/^founding member$/i.test(x.ad))).map(x=>rz(x.ad,x.renk)).join(''):'')+bsSv(e.sv):'';
 // Resim ve rozetler: data-u (avatar) ve data-rz (rozet yeri) taşıyan her yer, üyenin bilgisi gelince dolar
 const EK=new Map(),ekIs=new Set();let ekZ=0;
 const ekBas=()=>{for(const a of document.querySelectorAll('[data-u]:not([data-ok]),[data-rz]:not([data-ok]),[data-bs]:not([data-ok])')){const id=a.dataset.u||a.dataset.rz||a.dataset.bs,e=EK.get(id);if(e===undefined){if(YENI!==false&&sb&&/^[\da-f-]{36}$/.test(id))ekIs.add(id);continue}
