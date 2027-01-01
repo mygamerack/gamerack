@@ -1790,5 +1790,7 @@
  "Arka plan resmin kaldırıldı.": "Your background image is removed.",
  "Arka planın değişti. Üye kartında ve sayfanda görünür.": "Your background is changed. It shows on your card and page.",
  "Arka plan resmin değişti. Üye kartında ve sayfanda görünür.": "Your background image is changed. It shows on your card and page.",
- "{0} oyun eklemiş": "{0} games added"
+ "{0} oyun eklemiş": "{0} games added",
+ "Lanetli tapınak": "Cursed shrine",
+ "Resim alınamadı. Biraz sonra yeniden dene.": "Couldn’t load the image. Try again shortly."
 }
