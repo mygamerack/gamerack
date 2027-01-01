@@ -57,7 +57,7 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('kart.js').read()+open('meydan.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('kart.js').read()+open('meydan.js').read()+open('zil.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
@@ -121,6 +121,12 @@ const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.
  ("up=all.filter(g=>g.d&&days(g.d)>=0&&(S[g.id]||g.h)).slice(0,12);const v=vitrin()","{const c=all.filter(g=>g.d&&days(g.d)>=0&&(S[g.id]||buyuk(g))),f=c.filter(g=>S[g.id]).slice(0,6),s=new Set([...f,...gunluk(c.filter(g=>!S[g.id]),12-f.length)]);up=c.filter(g=>s.has(g))}const v=vitrin()"),
  ("Kabuk1.kur(0,o.map(bic))","Kabuk1.kur(0,o.map(bicB))"),("all.filter(g=>g.b&&g.h&&g.d&&days(g.d)>0)","all.filter(g=>buyuk(g)&&g.d&&days(g.d)>0)"),(".slice(0,24).map(bic));",".slice(0,24).map(bicB));"),
  # Çıkan oyun Yaklaşanlar'dan düşer; arşivde ve takip listesinde kalır
+ # Çıkmış oyun da takip edilir: indirime girince haber verilir
+ ("const YT=innerWidth<800?","const YT=innerWidth<800||innerWidth>1240&&innerWidth<1641?"),
+ ("for(const g of r){const h=head(g);","const ck=g=>mine&&g.kat&&!g.u;for(const g of mine?[...r.filter(g=>!ck(g)),...r.filter(ck)]:r){const h=ck(g)?'Çıkmış oyunlar':head(g);"),
+ ("${frag(g,PB.get(id)?.[0]||OZ?.yt[id])}${g.own||cik?'':follow(g)}","${frag(g,PB.get(id)?.[0]||OZ?.yt[id])}${g.own?'':follow(g)}"),("${cik?'':`<div class=\"act\">${g.own","${cik&&p!==2?'':`<div class=\"act\">${g.own"),
+ ("Henüz takip ettiğin oyun yok. Yaklaşanlar bölümünden bir oyunu takip et, geri sayımı burada görünsün.","Henüz takip ettiğin oyun yok. Bir oyunun sayfasındaki “Takip et” düğmesine bas; çıkışına kalan süreyi burada gör, indirime girince haberin olsun."),
+ ("const draw=()=>{if(!ready)return;gms=null;","const draw=()=>{if(!ready)return;gms=null;inBak();"),("if(o)S[id]=o;else delete S[id];dirty[id]","if(o){S[id]=o;inYeni.add(id)}else delete S[id];dirty[id]"),
  ("all.filter(g=>(!mine||S[g.id])&&","all.filter(g=>(mine?S[g.id]:gelecek(g))&&"),
  ("y>'2027'?y:","y>YS?y:"),("const head=g=>","const YS=''+Math.max(2027,new Date().getFullYear()),YS1=''+(+YS+1);const head=g=>"),("(g.k>'2028'&&","(g.k>YS1&&"))
 # Topluluk sayfası (meydan.*): menünün beşinci bölümü; eski bölümlerin sırası değişmez
@@ -131,7 +137,7 @@ open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
- (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
+ (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','<svg class="arb" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></label><button id="zl" type="button" aria-label="Bildirimler" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10z"/><path d="M10 20a2.300 2.300 0 0 0 4 0"/></svg><em hidden></em></button><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header><div id="zlp" role="dialog" aria-label="Bildirimler" hidden></div>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
  ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Hepsini gör</button></div><div id="bgi"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
@@ -169,7 +175,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
  ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()+open('zil.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()

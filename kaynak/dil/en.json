@@ -182,7 +182,6 @@
  "ve {0} tür daha": "and {0} more",
  "içinde": "",
  "Daha fazla göster ({0})": "Show more ({0})",
- "Henüz takip ettiğin oyun yok. Yaklaşanlar bölümünden bir oyunu takip et, geri sayımı burada görünsün.": "You aren't following any games yet. Follow one from Upcoming and its countdown will appear here.",
  "Bu aramaya uyan oyun yok. Aramayı, platformu veya türleri değiştir.": "No games match. Change your search, platform or genres.",
  "Geri al": "Undo",
  "Bitirdim": "Finished",
@@ -761,5 +760,18 @@
  "{0} dakika önce": "{0} min ago",
  "Bu üye artık yok.": "This member no longer exists.",
  "Çevrimiçi olduğun artık görünüyor.": "Others can now see when you are online.",
- "Artık çevrimiçi görünmüyorsun. Son görülme zamanın da silindi.": "You no longer appear online. Your last seen time was deleted too."
+ "Artık çevrimiçi görünmüyorsun. Son görülme zamanın da silindi.": "You no longer appear online. Your last seen time was deleted too.",
+ "Bildirimler": "Notifications",
+ "Takip ettiğin {0} indirimde.": "{0} from your watchlist is on sale.",
+ "Takip ettiğin {0} oyun indirimde.": "{0} games from your watchlist are on sale.",
+ "Bildirimler, {0} yeni": "Notifications, {0} new",
+ "Xbox mağazası": "Xbox store",
+ ", son gün {0}": ", ends {0}",
+ "Takip ettiğin oyunlarda şu an indirim yok. Biri indirime girince burada göreceksin.": "None of the games you follow are on sale right now. You will see it here when one is.",
+ "Henüz bir oyun takip etmiyorsun. Oyunlardaki “Takip et” düğmesine bas, indirime girince burada göresin.": "You are not following any games yet. Press “Follow” on a game to see it here when it goes on sale.",
+ "Bütün yanıtlar": "All replies",
+ "Konularına yanıt gelince burada göreceksin.": "Replies to your topics will show up here.",
+ "Forumdan yanıtlar": "Forum replies",
+ "Takip ettiğin oyunlarda indirim": "Price drops on your watchlist",
+ "Henüz takip ettiğin oyun yok. Bir oyunun sayfasındaki “Takip et” düğmesine bas; çıkışına kalan süreyi burada gör, indirime girince haberin olsun.": "You are not following any games yet. Press “Follow” on a game page to see its countdown here and get told when it goes on sale."
 }
