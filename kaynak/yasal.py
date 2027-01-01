@@ -11,7 +11,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Yasak olanlar</h3>
 <ul><li>Hakaret, tehdit, taciz, nefret söylemi, müstehcen içerik ve yasa dışı paylaşımlar</li><li>Başkasının kişisel bilgilerini izinsiz paylaşmak</li><li>Hakkı sana ait olmayan bir resmi profil resmi yapmak ya da izinsiz içerik paylaşmak</li><li>Korsan oyun, hile ya da zararlı yazılım bağlantısı vermek</li><li>İstenmeyen toplu mesaj göndermek, siteyi otomatik araçlarla zorlamak, güvenliğini aşmaya çalışmak</li></ul>
 <h3>Yazdıkların</h3>
-<p>Yorumların, puanların, forum konuların, yanıtların, anketlerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir.</p>
+<p>Yorumların, puanların, forum konuların, yanıtların, anketlerin, oyun listelerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir.</p>
 <h3>Hukuka aykırı içerik bildirimi</h3>
 <p>Üye sayfalarında, yorumlarda ve forum yazılarında “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, üç ayrı üyenin bildirdiği yazı inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
 <h3>Uyarı ve engelleme</h3>
@@ -33,6 +33,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Kütüphanen: oyunlar, durum, saat, puan, oynadığın yıllar</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
+<tr><td>Yaptığın oyun listeleri</td><td>Listeler sayfasında göstermek</td><td>Herkes, kütüphanen gizli olsa bile. Listeni istediğin zaman silebilirsin.</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
 <tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez</td></tr>
@@ -78,7 +79,7 @@ EN=[('terms','Terms of use',f'''
 <h3>What is not allowed</h3>
 <ul><li>Insults, threats, harassment, hate speech, obscene content and illegal posts</li><li>Sharing someone else’s personal information without permission</li><li>Using a profile picture or posting content you have no right to use</li><li>Links to pirated games, cheats or malware</li><li>Spam, overloading the site with automated tools, or trying to break its security</li></ul>
 <h3>What you write</h3>
-<p>Your reviews, ratings, forum topics, replies, polls and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it.</p>
+<p>Your reviews, ratings, forum topics, replies, polls, game lists and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it.</p>
 <h3>Reporting unlawful content</h3>
 <p>Member pages, reviews and forum posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
 <h3>Warnings and bans</h3>
@@ -100,6 +101,7 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Your library: games, status, hours, score, years played</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
 <tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
+<tr><td>Game lists you make</td><td>To show on the lists page</td><td>Everyone, even if your library is private. You can delete a list at any time.</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
 <tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted</td></tr>
