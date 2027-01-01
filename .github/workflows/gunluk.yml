@@ -72,11 +72,12 @@ jobs:
         run: |
           git add -A fiyat games.json uyelik.json haber.json gundem.json kaynak/net/uyelik.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
-          python3 -I kaynak/net/surum_yaz.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html en.html surum.txt
           git commit -qm "Günlük haberler"
           git pull -q --rebase origin main
+          python3 -I kaynak/net/surum_yaz.py # sayfalar en son hâlleri alındıktan sonra yenilenir; o sırada site yayınlandıysa çakışmaz
+          git add index.html en.html surum.txt
+          git commit -q --amend --no-edit
           git push origin HEAD:main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
