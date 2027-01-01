@@ -1,7 +1,7 @@
 # Her gün haber.json'u üretir: sitenin kendi verisinden çıkan haberler (tarih değişti, çıktı, takvime eklendi, Game Pass'e geldi),
-# yapımcıların resmî Steam duyurularının başlığı ve bağlantısı (metni alınmaz) ve günün anketi.
+# PlayStation Blog ve Xbox Wire'ın kendi haber akışı ile yapımcıların resmî Steam duyurularının başlığı ve bağlantısı (metni ve görseli alınmaz) ve günün anketi.
 # Kullanım: haber.py steam.jsonl [eski dosyaların klasörü]
-import json,os,re,sys,subprocess,datetime,random,time
+import json,os,re,sys,subprocess,datetime,random,time,html,unicodedata,email.utils
 from concurrent.futures import ThreadPoolExecutor as T
 N=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,N)
 from veri_yaz import O,gun,tire,uygun,cikis,ad
@@ -35,6 +35,38 @@ def duyurular(L):
         if tip in(10,14):y['o']=1
         Y.append(y)
     return Y
+# Platformların kendi yayımladığı haber akışı: yalnız başlık, tarih ve bağlantı okunur. Akış vermeyen ya da izin vermeyen site buraya eklenmez
+BLOG=dict(ps=('https://blog.playstation.com/feed/',r'https://blog\.playstation\.com/20\d\d/[\w/%.-]+'),xb=('https://news.xbox.com/en-us/feed/',r'https://news\.xbox\.com/en-us/20\d\d/[\w/%.-]+'))
+BIST=re.compile(r'podcast|\bsale\b|savings|\bdeals?\b|share of the week|\bonly\)|greetings|gift guide|accessor|giveaway|sweepstake|wallpaper|available for pre|next week on xbox|free play days|controller|^\[|\bhow to\b|trivia|holiday|strangest job',re.I)
+duz=lambda s:re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s.replace('’','').replace("'",'')).encode('ascii','ignore').decode().lower()).strip()
+def bloglar(AD,S,tk):
+    K={} # aynı adı taşıyan kayıtlardan en tanınanı
+    for i,n in AD.items():
+        x=S.get(sayi(i));r=x['r'] if x else 0
+        if i in tk or r>=200:
+            d=duz(n);v=(i in tk,r)
+            if len(d)>3 and(d not in K or K[d][0]<v):K[d]=(v,i)
+    def tam(c,b): # "God of War Laufey", "God of War" değildir: adın ardından sayı ya da (başlık düz yazılmışsa) başka bir özel ad geliyorsa o oyun sayılmaz
+        b=unicodedata.normalize('NFKD',b).encode('ascii','ignore').decode();m=re.search('[^a-zA-Z0-9]*'.join(map(re.escape,c.split()))+r"(?:['’]?s)?( [A-Z0-9][\w.]*)",b);k=re.findall(r'\b[a-zA-Z]{4,}',b)
+        m=m or re.search('(?i:'+'[^a-zA-Z0-9]*'.join(map(re.escape,c.split()))+r")(?:s)?( [A-Z0-9][\w.]*)",b)
+        return not(m and(re.fullmatch(r' ([0-9]+|[IVX]+)\.?',m[1]) or sum(w[0].isupper() for w in k)<.75*len(k)))
+    def bul(b,kat):
+        for c in sorted({duz(c) for c in kat},key=len,reverse=True): # yazının etiketi oyunun adıysa kesin eşleşir
+            if c in K and c not in DEGIL and tam(c,b) and(' '.join(duz(b).split()).find(c)>=0 or len(c)>9):return K[c][1]
+        l=[' '.join(w[i:j]) for w in(duz(b).split(),duz(re.sub(r"['’]s\b",'',b)).split()) for i in range(len(w)) for j in range(i+2,min(len(w),i+9)+1)]
+        return next((K[x][1] for x in sorted(l,key=len,reverse=True) if len(x)>8 and x in K and x not in DEGIL and tam(x,b)),'')
+    Y=[]
+    for f,(u,iz) in BLOG.items():
+        for s in(1,2,3):
+            r=subprocess.run(['curl','-sL','--compressed','-m','25','-A','Mozilla/5.0 (compatible; rss-reader/1.0)',u+(f'?paged={s}' if s>1 else '')],capture_output=True).stdout.decode('utf8','replace')
+            for x in re.findall(r'<item[ >].*?</item>',r,re.S):
+                al=lambda t:[html.unescape(re.sub(r'<!\[CDATA\[|\]\]>','',a)).strip() for a in re.findall(f'<{t}>(.*?)</{t}>',x,re.S)]
+                try:b=sade(html.unescape(al('title')[0]));l=al('link')[0].split('?')[0];t=int(email.utils.parsedate_to_datetime(al('pubDate')[0]).timestamp())
+                except Exception:continue
+                if not re.fullmatch(iz,l) or not SIM-30*86400<t<=SIM+3600 or not 8<len(b)<160 or BIST.search(b) or CJK.search(b):continue
+                g=bul(b,al('category'));Y.append(dict(k='b',f=f,g=g,n=AD[g] if g and duz(AD[g]) in duz(b) else '',t=min(t,SIM),b=b,u=l))
+    return Y
+DEGIL={'playstation plus','game of the year','great games','holiday sale','state of play','game pass','xbox game pass','playstation 5','the winners','dualsense','playstation store'}
 # --- günün anketi
 GENEL=[
  ('Oyunlarını en çok nerede oynuyorsun?','Where do you play most?',[('PC','PC'),('PlayStation','PlayStation'),('Xbox','Xbox'),('Switch','Switch')]),
@@ -52,7 +84,7 @@ GENEL=[
 ]
 TUR=[(0,'Aksiyon','action'),(2,'RPG','RPG'),(6,'Açık dünya','open-world'),(7,'Nişancı','shooter'),(8,'Korku','horror'),(9,'Hayatta kalma','survival'),(10,'Roguelike','roguelike'),(13,'Strateji','strategy'),(17,'Bulmaca','puzzle'),(12,'Platform','platformer'),(21,'Yarış','racing'),(15,'İnşa ve yönetim','building and management')]
 HF='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL'
-sayi=lambda i:int(i[1:]) if i[0] in'se' and i[1:].isdigit() else 0
+sayi=lambda i:int(i[1:]) if i[:1] and i[0] in'se' and i[1:].isdigit() else 0
 def gorsel(S,id): # geniş sahne görselinin yolu; yoksa ekran görüntüsü
     x=S.get(sayi(id));g=x and x['g'];y=g and (g[0] or (g[2][0] if g[2] else ''));return f"{x['i']}/{y}" if y and re.fullmatch(r'[\w./-]+',y) else ''
 def anket(d,R,G,S):
@@ -74,7 +106,7 @@ def ana(dosya,eski):
     with open(dosya) as f:P=json.loads(f.readline());S={x['i']:x for x in map(json.loads,f)}
     G=json.load(open(O+'games.json'));R=[x.split('|') for x in json.load(open(O+'hepsi/0.json'))];Z=json.load(open(O+'hepsi/ozet.json'));UY=json.load(open(O+'uyelik.json'))['o'];H=oku(O+'haber.json',dict(h=[],a=[]))
     G0={g['id']:g for g in oku(eski+'/games.json',G)};U0=oku(eski+'/uyelik.json',dict(o=UY))['o'];tk={g['id']:g for g in G};AD={('e'+q[0] if q[0].isdigit() else q[0]):q[1] for q in R};AD|={g['id']:g['n'] for g in G};Y=[]
-    sid=lambda i:int(i[1:]) if i[0] in'se' and i[1:].isdigit() else 0;onem=lambda g:0 if g.get('b') else g.get('r',9999) if not g.get('h') else min(g.get('r',50),100);iyi=lambda g:not sid(g['id']) or sid(g['id']) in S and uygun(S[sid(g['id'])])
+    sid=lambda i:int(i[1:]) if i[:1] and i[0] in'se' and i[1:].isdigit() else 0;onem=lambda g:0 if g.get('b') else g.get('r',9999) if not g.get('h') else min(g.get('r',50),100);iyi=lambda g:not sid(g['id']) or sid(g['id']) in S and uygun(S[sid(g['id'])])
     ta=[];yn=[]
     for g in G:
         e=G0.get(g['id'])
@@ -94,6 +126,10 @@ def ana(dosya,eski):
         if not sid(g['id']) and g['d'] and 0<=(B-datetime.date.fromisoformat(g['d'])).days<=2 and g.get('h'):Y.append(dict(k='c',g=g['id'],n=g['n'],t=int(datetime.datetime.fromisoformat(g['d']+'T09:00+03:00').timestamp())))
     gp=[(i,v) for i,v in UY.items() if i in AD and set(v[1])&set('kp') and not(i in U0 and set(U0[i][1])&set('kp'))];sira={k:n for n,k in enumerate(AD)}
     Y+=[dict(k='p',g=i,n=AD[i],t=SIM) for i,v in sorted(gp,key=lambda a:sira[a[0]])[:10]]
+    # bir haftaya kadar çıkacak, beklenen oyunlar
+    yk=[g for g in G if g['d'] and 1<=(datetime.date.fromisoformat(g['d'])-B).days<=7 and iyi(g) and(onem(g)<=300 or g.get('h'))]
+    Y+=[dict(k='y',g=g['id'],n=g['n'],t=SIM,y=g['d']) for g in sorted(yk,key=onem)[:12]]
+    Y+=bloglar(AD,S,tk)
     # resmî duyurular
     L=[];gor=set()
     for i in P['pop'][:110]+[sid(k) for k in Z.get('hv',{})]+[sid(g['id']) for g in sorted(G,key=onem)[:90]]:
@@ -104,7 +140,7 @@ def ana(dosya,eski):
     # birleştir: aynı haber ikinci kez girmez; gün başına en çok 9 duyuru; 45 gün ve 150 haber tutulur
     an=lambda x:(x['k'],x['g'],x.get('u') or x.get('y',''));v={an(x) for x in H['h']};y=[x for x in Y if an(x) not in v];H['h']=sorted(H['h']+y,key=lambda x:-x['t']);say={};o=[]
     for x in H['h']:
-        if x['t']<SIM-45*86400 or x['g'] not in AD:continue
+        if x['t']<SIM-45*86400 or x['g'] not in AD and x['k']!='b' or x['k']=='y' and(x['y']<=B.isoformat() or tk.get(x['g'],{}).get('d')!=x['y']):continue
         d=(x['k'],x['t']//86400);say[d]=say.get(d,0)+1
         if x['k']!='s' or say[d]<=9:o.append(x)
     H['h']=o[:150];A={a['id']:a for a in H['a']}
@@ -113,7 +149,7 @@ def ana(dosya,eski):
         if 'g'+d.isoformat() not in A:A['g'+d.isoformat()]=anket(d,R,G,S)
     # her çalışmada: görsel yolu (m) ve önem (p: Steam yorum sayısı, çıkmamış oyunda beklenme sırasından)
     for h in H['h']:
-        x=S.get(sid(h['g']));g=tk.get(h['g'],{});h['m']=gorsel(S,h['g']);h['p']=max(x['r'] if x else 0,600000//(g['r']+3) if 'r' in g else 0,20000 if g.get('h') else 0,sid(h['g'])==0 and h['k']=='p' and 3000 or 0)
+        x=S.get(sid(h['g']));g=tk.get(h['g'],{});h['m']=gorsel(S,h['g']) if h['g'] else '';h['p']=15000 if not h['g'] else max(x['r'] if x else 0,600000//(g['r']+3) if 'r' in g else 0,20000 if g.get('h') else 0,sid(h['g'])==0 and h['k']=='p' and 3000 or 0)
     for a in A.values():
         for o in a['s']:
             if o.get('g'):o['m']=gorsel(S,o['g'])

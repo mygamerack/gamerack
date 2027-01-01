@@ -614,7 +614,6 @@
  "Artık oynanabilir.": "Available to play now.",
  "Game Pass’e geldi": "Now on Game Pass",
  "Abonelikle oynanabilir.": "Playable with the subscription.",
- "Resmî duyuru": "Official news",
  "Oy verilmedi": "No votes",
  "İlk oyu sen ver": "Be the first to vote",
  "Oylama bitti": "Poll closed",
@@ -648,6 +647,9 @@
  "Bildirimin yönetime ulaştı. Teşekkürler.": "Your report reached the administrator. Thank you.",
  ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno": ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno",
  "Hepsini gör": "See all",
- "Steam’de oku": "Read on Steam",
- "Önceki anketler": "Previous polls"
+ "Önceki anketler": "Previous polls",
+ "Steam duyurusu": "Steam post",
+ "Kaynağında oku": "Read at the source",
+ "Yakında çıkıyor": "Coming soon",
+ "Xbox Wire": "Xbox Wire"
 }
