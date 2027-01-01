@@ -64,6 +64,6 @@ do $$ declare f regprocedure; begin
     execute format('revoke all on function %s from public', f); execute format('grant execute on function %s to anon, authenticated', f); end loop; end $$;
 notify pgrst, 'reload schema';
 
--- Denetim: iki sayı da 0 olmalı
-select (select count(*) from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity) as korumasiz_tablo,
+-- Denetim: durum sütununda PROFIL KURULDU yazmalı, iki sayı da 0 olmalı
+select case when to_regprocedure('public.uye_sus(uuid[])') is not null and to_regclass('public.ozel_resim') is not null then 'PROFIL KURULDU' else 'EKSIK' end as durum, (select count(*) from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity) as korumasiz_tablo,
   (select count(*) from pg_proc where pronamespace = 'public'::regnamespace and prosecdef and proconfig is null) as acik_islev;
