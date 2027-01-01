@@ -732,5 +732,11 @@
  "Satışta değil": "Not available",
  "Bu oyunun fiyatını {0} gününden beri kaydediyoruz. Fiyat değişince grafiği burada çıkar.": "We have been recording this game’s price since {0}. Once it changes, a chart appears here.",
  "Steam ABD mağazası, dolar. Günde üç kez alınır.": "Steam US store, US dollars. Updated three times a day.",
- "Steam Türkiye mağazası, dolar. Günde üç kez alınır.": "Steam Türkiye store, US dollars. Updated three times a day."
+ "Steam Türkiye mağazası, dolar. Günde üç kez alınır.": "Steam Türkiye store, US dollars. Updated three times a day.",
+ "Xbox fiyatı": "Xbox price",
+ "Şu an Xbox mağazasında satılmıyor.": "Not sold in the Xbox store right now.",
+ "Xbox ABD mağazası, dolar. Game Pass indirimi dahil değil.": "Xbox US store, US dollars. Game Pass discounts not included.",
+ "Xbox Türkiye mağazası. Game Pass indirimi dahil değil.": "Xbox Türkiye store. Game Pass discounts not included.",
+ "Xbox mağazasında aç": "Open in Xbox store",
+ "PlayStation Store’da bak": "Check on PlayStation Store"
 }

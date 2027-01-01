@@ -1,4 +1,4 @@
-# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, Steam fiyatlarını kaydeder (fiyat/), siteyi yayınlatır.
+# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, Steam ve Xbox fiyatlarını kaydeder (fiyat/), siteyi yayınlatır.
 # Oyun veritabanının tamamını haftalik.yml yeniler. Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Günlük haberler > Run workflow
 name: Günlük haberler
 on:
@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python3 -I kaynak/net/fiyat.py
+      - name: Xbox fiyat geçmişi
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 -I kaynak/net/xfiyat.py
       - name: Haberler ve günün anketi
         run: |
           "$RUNNER_TEMP/py/bin/python" -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl" "$RUNNER_TEMP/eski"
