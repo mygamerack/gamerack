@@ -55,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A hepsi profil sahne games.json uyelik.json haber.json img/b/adres.json kaynak/net/uyelik.json kaynak/net/xbox.json
+          git add -A hepsi profil sahne games.json uyelik.json haber.json gundem.json img/b/adres.json kaynak/net/uyelik.json kaynak/net/xbox.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           python3 -I kaynak/net/surum_yaz.py
           git config user.name "github-actions[bot]"

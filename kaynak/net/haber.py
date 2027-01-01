@@ -155,5 +155,6 @@ def ana(dosya,eski):
             if o.get('g'):o['m']=gorsel(S,o['g'])
     H['a']=sorted(A.values(),key=lambda a:a['id'],reverse=True)[:40];H['t']=SIM
     with open(O+'haber.json','w') as f:f.write('{"t":%d,"h":[\n'%SIM+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in H['h'])+'\n],"a":[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in H['a'])+'\n]}')
+    open(O+'gundem.json','w').write(open(O+'haber.json').read()) # aynı dosyanın öbür adresi: haber.json açılmayan tarayıcı bunu okur
     import collections;print('yeni',len(y),collections.Counter(x['k'] for x in H['h']));[print(x) for x in H['h'][:400:max(1,len(H['h'])//30)]];[print(a) for a in H['a'][:4]]
 if __name__=='__main__':ana(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else '/yok')
