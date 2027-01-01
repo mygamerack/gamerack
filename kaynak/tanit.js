@@ -6,7 +6,7 @@ const tnS=i=>`#taban button:nth-child(${i})`;
 const TNB={
 ana:()=>[['','Gamerack’e hoş geldin','Oyunları bulup takip edebileceğin, oynadıklarını saklayabileceğin bir yer. Nerede ne var, kısaca göstereyim mi?'],
  ['#ara','Oyun ara','Aklındaki oyunu buradan bul. Oyuna dokununca fiyatını, fragmanını ve ne kadar sürdüğünü görürsün.'],
- ['.kes','Ne oynasam diyorsan','Sana oyun önereyim, günün bulmacasını çöz ya da bir serinin bütün oyunlarına bak. Hepsi ana sayfada.'],
+ ['#bukac+#onac','Ne oynasam diyorsan','Sana oyun önereyim, günün bulmacasını çöz ya da bir serinin bütün oyunlarına bak. Hepsi ana sayfada.'],
  [tnS(2)+'+'+tnS(3),'Çıkacak oyunlar ve takip','Yakında çıkacakları burada görürsün. Bir oyunu takip edersen çıkışına kaç gün kaldığı takip listende durur.'],
  [tnS(4),'Kütüphanen','Oynadıklarını ve oynayacaklarını ekle, puan ver, not yaz. Steam kütüphaneni de buradan aktarabilirsin.'],
  [tnS(5),'Topluluk','Haberler, forum, üye listeleri ve oyun arkadaşı ilanları burada.'],
@@ -44,6 +44,10 @@ liste:()=>[['#lsg .srs','Üye listeleri','Üyelerin hazırladığı oyun listele
 ark:()=>[['#aku','Arkadaş akışı','Takip ettiğin üyelerin oynadıkları, bitirdikleri ve puanladıkları burada akar.'],
  ['#aky .cvk','Kimi takip ediyorsun?','Yeni birini takip etmek için Üyeler bölümünden sayfasını aç.']],
 odul:()=>[['.odk','Oy ver','Her dalda bir oyun seçersin, oylama bitene kadar da değiştirebilirsin. Sıralama 5 oydan sonra görünür.']],
+lig:()=>[['#yng .blo,#yng .srs','Bulmaca ligi','Her gün bulmacayı çöz, puanın kendiliğinden eklensin. Hafta pazartesi yeniden başlar.']],
+tablo:()=>[['.ttg','Sıralama tablosu','En iyiler S sırasına, beğenmediklerin D sırasına. Oyunu sürükle ya da önce oyuna, sonra sıraya dokun.'],
+ ['#tti [data-tt=res]','Resim olarak paylaş','Tablon bitince resmini indir ya da arkadaşlarına gönder.']],
+kiyas:()=>[['.kgk','Yan yana gör','İki oyun seç; fiyat, süre ve puanlarını karşılaştır.']],
 kulup:()=>[['.klb','Ayın oyunu','Bütün üyeler bu ay aynı oyunu oynuyor. Katıl, bitirince “Bitirdim” düğmesine bas.'],
  ['.klg,.kls .b.ana','Gelecek ayı sen seç','Oynamak istediğin oyuna oy ver. Ay başında en çok oy alan oyun kazanır.']],
 gunluk:()=>[['.glt','Oyun günlüğün','Hangi gün ne oynadığın takvimde görünür. Bir güne dokununca o günün kayıtları açılır.'],
@@ -57,12 +61,13 @@ seri:()=>[['#yng .lsk','Seriyi aç','Oyunlar çıkış sırasıyla gelir. Kütü
  ['#ara','Seri ara','Aradığın serinin adını buraya yaz.']],
 seri1:()=>[['.srz','Ne kadarı bitti?','Kütüphanende bitirdiğin oyunlar burada sayılır.'],['.lsl li','Sırayla oyna','Oyunlar çıkış sırasıyla dizili. Dokununca oyunun sayfası açılır.']],
 oyun:()=>[['#kim .sr','Takip et ya da ekle','Takip edersen çıkışını ve indirimini kaçırmazsın. Oynadıysan kütüphanene ekle, puan ver.'],
- ['#sek','Oyunun bölümleri','Fiyatları karşılaştır, kaç saatte bittiğine bak, yorumları oku, benzer oyunları bul.']],
+ ['#fab','Fiyat alarmı kur','İstediğin fiyatı yaz, oyun o fiyata inince zilde görürsün.'],
+ ['#sek','Oyunun bölümleri','Fiyatları karşılaştır, kaç saatte bittiğine bak, ipuçlarını ve yorumları oku, benzer oyunları bul.']],
 bul:()=>[['#bug','Tahmin et','Bir oyun adı yaz ve seç. Renkler cevaba ne kadar yaklaştığını gösterir, sekiz hakkın var.']],
 sira:()=>[['.grg','Hangisi daha eski?','Önce çıkan oyuna dokun. Yanlış yapana kadar sürer, günün turu herkese aynı gelir.']],
 oner:()=>[['#ons','Ne istediğini söyle','Vaktini ve canının ne çektiğini seç, sana uyan üç oyun gelsin.']]};
 // Şu an hangi bölüm ekranda? Boşsa ipucu yok
-const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner',gld:'gunluk',sqd:'sirala',hrd:'harca'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
+const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner',gld:'gunluk',sqd:'sirala',hrd:'harca',ttd:TT.res?'':'tablo',kgd:'kiyas'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
  return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj'}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
 const tnEl=s=>{if(!s)return[];const l=[],p=s.split('+');for(const x of p){const e=[...document.querySelectorAll(x)].find(e=>{const r=e.getBoundingClientRect();return r.width>20&&r.height>10&&getComputedStyle(e).visibility!=='hidden'});if(e)l.push(e)}return l};
 const tnKayan=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(p.scrollHeight>p.clientHeight+4&&/auto|scroll/.test(getComputedStyle(p).overflowY))return p};
