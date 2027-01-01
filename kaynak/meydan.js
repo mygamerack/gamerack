@@ -16,10 +16,12 @@ const hUrl=u=>/^https:\/\/(store\.steampowered\.com\/news\/app\/\d+\/view\/\d+|(
 const SNT='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/';
 const sanat=(m,id,n,r)=>/^\d+\/[\w./-]+$/.test(m||'')?`<img src="${SNT+m}" alt="" loading="lazy" decoding="async" style="object-position:${+OZ?.hv?.[id]?.[2]||50}% 25%">`:`<i class="psr" style="--c:${r||renkG(tpOy(id,n))}" aria-hidden="true"></i>`;
 const hKart=(h,k='')=>{const[e,a]=hYaz(h),u=(h.k==='s'||h.k==='b')&&hUrl(h.u),ic=`${sanat(h.m,h.g,h.n,BLG[h.f]?.[1])}<em>${e}</em><b>${esc(hBas(h).replace(/\s+\|\s+/g,': '))}</b><small>${a?esc(a):''}<span>${yonZ(h.t*1e3,1)}${u?DIS:''}</span></small>`;return u?`<a class="pos${k}" href="${u}" target="_blank" rel="noopener" title="Kaynağında oku">${ic}</a>`:`<button type="button" class="pos${k}" data-tpo="${esc(h.g)}">${ic}</button>`};
-const hSuz=()=>{const s=duz(q);return(HB?.h||[]).filter(h=>!s||duz(h.n+' '+hBas(h)).includes(s)).map(h=>[hPuan(h),h]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
+const hSuz=()=>{const s=duz(q);return(HB?.h||[]).filter(h=>!s||duz(h.n+' '+hBas(h)).includes(s)).map(h=>[hPuan(h),h,new Date(h.t*1e3).setHours(0,0,0,0)]).sort((a,b)=>b[2]-a[2]||b[0]-a[0]).map(x=>x[1])};
 // Sıralama: resmî bloglar önde, Steam duyuruları arkada. Tanınan oyunun yeni haberi öne geçer; her gün eskidikçe geriler. Bir oyundan tek haber girer, en az iki haber kendi takvimimizden olur
-const hPuan=h=>Math.log10((+h.p||0)+30)*1.6-(Date.now()/1e3-h.t)/86400*(h.k==='b'?.14:.25)+(OZ?.hv?.[h.g]?1:0)-(/new year|holiday|greeting|christmas|xmas|drops|contest|giveaway|bundle|hotfix|patch notes|year.in.review|week \d|\bevent|account|dev blog|newsletter|maintenance|playstation plus|game pass/i.test(h.b||'')?1.2:0)+(h.o?.5:0)+(h.m?.8:0)+({s:-2.4,b:1.2,y:.9}[h.k]??.35);
-const hSec=n=>{const g=new Set,l=(HB?.h||[]).map(h=>[hPuan(h),h]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(h=>!g.has(h.g||h.u)&&g.add(h.g||h.u)),o=l.slice(0,n),biz=l.filter(h=>!h.u&&h.m&&!o.includes(h));for(let i=o.length-1,k=o.filter(h=>!h.u).length;i>2&&k<Math.floor(n/3)&&biz.length;i--)if(o[i].u){o[i]=biz.shift();k++}const i=o.findIndex(h=>h.m);if(i>0)o.unshift(...o.splice(i,1));return o};
+// Haberin puanı: yeni olan öne geçer; hKar ile yakın puanlılar üç saatte bir yer değiştirir, büyük haber hep aynı kalmaz
+const hKar=h=>{let z=Math.floor(Date.now()/108e5)*2654435761>>>0;for(const c of h.u||h.g+h.k)z=Math.imul(z^c.charCodeAt(0),16777619)>>>0;return z%1000/625};
+const hPuan=h=>Math.log10((+h.p||0)+30)*1.6-(Date.now()/1e3-h.t)/86400*(h.k==='b'?.5:.6)+(OZ?.hv?.[h.g]?1:0)-(/new year|holiday|greeting|christmas|xmas|drops|contest|giveaway|bundle|hotfix|patch notes|year.in.review|week \d|\bevent|account|dev blog|newsletter|maintenance|playstation plus|game pass/i.test(h.b||'')?1.2:0)+(h.o?.5:0)+(h.m?1.8:0)+({s:-2.4,b:1.2,y:.9}[h.k]??.35);
+const hSec=n=>{const g=new Set,l=(HB?.h||[]).map(h=>[hPuan(h)+hKar(h),h]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(h=>!g.has(h.g||h.u)&&g.add(h.g||h.u)),o=l.slice(0,n),biz=l.filter(h=>!h.u&&h.m&&!o.includes(h));for(let i=o.length-1,k=o.filter(h=>!h.u).length;i>2&&k<Math.floor(n/3)&&biz.length;i--)if(o[i].u){o[i]=biz.shift();k++}const i=o.findIndex(h=>h.m);if(i>0)o.unshift(...o.splice(i,1));return o};
 const manset=n=>{const l=hSec(n);return`<div class="man">${l.map((h,i)=>hKart(h,i?'':' dev')).join('')}</div>`};
 // --- anketler
 const ankTop=o=>(o||[]).reduce((t,x)=>t+x,0);
@@ -62,7 +64,7 @@ const BAS={akis:'Haberler',haber:'Bütün haberler',anket:'Anketler',forum:'Foru
 const tpAdr=()=>tpG==='konu'&&KO?'konu/'+KO.id:tpG==='forum'||tpG==='yaz'||tpG==='bil'?'forum'+(FR.b?'/'+FR.b:''):'topluluk';
 const tpYaz=()=>{if(Kabuk1.aktif!==4)return;const Yz=Kabuk1.yaz,b=bugunkuA(),g=tpG,say=g==='haber'||g==='akis';for(const[i,v]of[['tpa','akis'],['tpfo','forum'],['tpko','konu'],['tpf','yaz'],['tpbi','bil'],['tpn','haber'],['tpr','anket']])$(i).hidden=g!==v;
  $('tpgr').hidden=g==='akis';const h=$('tpbs');h.textContent=g==='konu'?KO?.baslik||'Konu':g==='yaz'&&duzen?'Konuyu düzenle':g==='forum'&&FR.b?BOL[FR.b][0]:BAS[g];h.classList.toggle('uzn',g==='konu');Yz($('tpus'),g==='akis'?'<button type="button" class="b" data-tpg="forum">Foruma git</button>':g==='forum'?ustD():'');
- $('q').placeholder=innerWidth<800?say?'Haber ara':'Konu ara':say?'Haberlerde ara':'Forumda ara';
+ $('q').placeholder=innerWidth<800||innerWidth>1240&&innerWidth<1641?say?'Haber ara':'Konu ara':say?'Haberlerde ara':'Forumda ara';
  if(g==='akis'){Yz($('tpd'),uyeH());Yz($('tpfd'),ustD());
   Yz($('tpk2'),SKY.length?`<section class="sky"><h3>Bildirilen yazılar</h3>${SKY.map(s=>`<div><b>${esc(s.ad)}</b><p class="gnm">${esc(s.metin.slice(0,900))}</p><p class="m">${+s.sayi} bildirim${s.nedenler?.length?': '+s.nedenler.map(esc).join(', '):''}</p><button type="button" class="b" data-tps="${s.id}">Sil</button><button type="button" class="b" data-tpt="${s.id}">Sorun yok</button></div>`).join('')}</section>`:'');
   Yz($('tpl'),listeH(IL)?listeH({...IL,l:IL.l.slice(0,10)})+(IL.l.length?'<button type="button" class="b more" data-tpg="forum">Bütün konular</button>':''):`<p class="bos">Forum yeni açıldı. İlk konuyu sen aç, istersen bunlardan biriyle başla:</p>${fikir('')}`);
@@ -83,7 +85,9 @@ const hbYol=async()=>{hbNe=[];const t='?'+Date.now();for(const[u,c]of[['haber.js
 const hbOku=j=>{return{h:j.h.filter(h=>h&&typeof h.g==='string'&&typeof h.n==='string'),a:Array.isArray(j.a)?j.a.filter(a=>/^g\d{4}-\d\d-\d\d$/.test(a?.id)&&Array.isArray(a.s)):[]}};
 const hbCek=async()=>{clearTimeout(hbZ);try{HB=await hbYol();hbNo=0}catch{HB??={h:[],a:[],yok:1};if(HB.yok)hbZ=setTimeout(hbYine,Math.min(6e4,2e3*2**hbNo++))}};
 const hbYine=async()=>{if(!HB?.yok)return;await hbCek();if(HB.yok)return;tpYaz();bugunCiz();const b=bugunkuA();if(MYD&&b)ankCek([b]).then(()=>{tpYaz();bugunCiz()}).catch(()=>{})};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)hbYine()});addEventListener('online',()=>hbYine());
+// Açık kalan sayfa haberleri on dakikada bir yeniler
+let hbAn=Date.now();const hbTaze=async()=>{if(document.hidden||!HB||HB.yok||Date.now()-hbAn<6e5)return;hbAn=Date.now();await hbCek();bugunCiz();if(!$('l4').contains(document.activeElement)||!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))tpYaz()};setInterval(hbTaze,6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){hbYine();hbTaze()}});addEventListener('online',()=>hbYine());
 const hbYok=()=>HB?.yok?`<p class="bos">Haberler yüklenemedi, yeniden deneniyor…</p><p class="m">Nedeni: ${esc(hbNe.join('-'))}</p><button type="button" class="b" data-tphb="1">Şimdi dene</button>`:`<p class="bos">${HB?'Şu an haber yok.':'Haberler yükleniyor…'}</p>`;
 // Giriş ya da çıkışta oylar, beğeniler ve bildirimler yeniden sorulur
 const tpTaze=async()=>{const b=bugunkuA();await Promise.all([ilkCek(),b&&ankCek(tpG==='anket'?HB.a:[b]),tpG==='forum'&&frCek(),KO&&konTaze().catch(()=>{})]);tpYaz();bugunCiz();bilCek();if(Kabuk1.aktif===4)skyCek()};

@@ -48,6 +48,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python3 -I kaynak/net/xbox.py "$RUNNER_TEMP/steam.jsonl"
+      - name: Steam bilgisini saatlik haberler için sakla
+        continue-on-error: true
+        run: cp "$RUNNER_TEMP/steam.jsonl" steam.jsonl
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        with:
+          path: steam.jsonl
+          key: steam-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Bu sırada yazılan haberleri al
+        run: |
+          rm -f steam.jsonl
+          git pull -q --rebase --autostash origin main
       - name: Haberler ve günün anketi
         continue-on-error: true
         run: python3 -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl" "$RUNNER_TEMP/eski"

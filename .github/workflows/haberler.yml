@@ -1,0 +1,61 @@
+# Her saat yeni haberlere bakar (PlayStation Blog, Xbox Wire, resmî Steam duyuruları) ve yalnız yeni haber varsa haber.json'u kaydeder.
+# Steam bilgisi son günlük çalışmanın sakladığı kopyadan okunur; kopya yoksa ya da günlük/haftalık yenileme sürüyorsa bu saat atlanır (onlar haberleri de yeniler).
+# Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Saatlik haberler > Run workflow
+name: Saatlik haberler
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/haberler.yml']
+permissions:
+  contents: write
+  pages: write
+  actions: read
+concurrency: haberler
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Büyük yenileme sürüyor mu
+        id: bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=0; for w in gunluk haftalik; do n=$((n + $(gh run list -R "$GITHUB_REPOSITORY" --workflow "$w.yml" --status in_progress --json databaseId --jq length))); done
+          echo "Süren büyük yenileme: $n"; [ "$n" = 0 ] && echo "gec=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.bak.outputs.gec
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            hepsi
+            kaynak/net
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.bak.outputs.gec
+        id: steam
+        with:
+          path: steam.jsonl
+          key: steam-yok
+          restore-keys: steam-
+      - name: Haberler
+        if: steps.steam.outputs.cache-matched-key
+        run: |
+          mv steam.jsonl "$RUNNER_TEMP/"
+          python3 -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl"
+      - name: Kaydet ve yayınla
+        if: steps.steam.outputs.cache-matched-key
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -I -c "import json,subprocess as s;a=json.loads(s.check_output(['git','show','HEAD:haber.json']));b=json.load(open('haber.json'));raise SystemExit(any(a[k]!=b[k] for k in 'ha'))"; then echo "Yeni haber yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add haber.json gundem.json
+          git commit -qm "Saatlik haberler"
+          git pull -q --rebase origin main || { git rebase --abort; echo "Bu sırada başka bir yenileme yazdı, gelecek saat bakılacak"; exit 0; }
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
