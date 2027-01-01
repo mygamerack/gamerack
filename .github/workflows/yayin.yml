@@ -1,4 +1,5 @@
-# Siteyi yayınlar. Depodaki dosyalara ek olarak forumdaki herkese açık konuları arama motorlarının okuyabileceği sayfalara çevirir (kaynak/net/konu_yaz.py).
+# Siteyi yayınlar. Depodaki dosyalara ek olarak forumdaki herkese açık konuları arama motorlarının okuyabileceği sayfalara çevirir (kaynak/net/konu_yaz.py),
+# yaklaşan ve en bilinen oyunlara da aynı türden birer sayfa yapar (kaynak/net/oyun_yaz.py).
 # Bu sayfalar depoya kaydedilmez: silinen bir yazı bir sonraki yayında siteden de kalkar, git geçmişinde iz bırakmaz.
 # main dalına her kayıtta, yarım saatte bir ve öbür iş akışları çağırınca çalışır; değişen bir şey yoksa yayımlamaz.
 # Settings > Pages > Source "GitHub Actions" değilse hiçbir şey yapmaz. Elle çalıştırmak için: Actions > Yayın > Run workflow
@@ -47,6 +48,8 @@ jobs:
         run: |
           git sparse-checkout disable
           test -f index.html && test -f konu/index.html && test "$(find img -type f | wc -l)" -gt 100
+          python3 -I kaynak/net/oyun_yaz.py . https://gamerack.org "$(git rev-parse HEAD)" # yaklaşan ve en bilinen oyunların sayfaları
+          test "$(find oyun -name index.html | wc -l)" -gt 1000
           du -sh --exclude=.git .
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.konu.outputs.degisti == '1'
