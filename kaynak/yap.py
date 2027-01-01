@@ -135,6 +135,10 @@ const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.
 u=d(u,("['tum','yakinda','takip','kutuphane'][Kabuk1.aktif]","['tum','yakinda','takip','kutuphane',tpAdr()][Kabuk1.aktif]"),("'Takipte ara','Bende ara']","'Takipte ara','Bende ara','Haber ara']"),("'Takip ettiklerinde ara','Kütüphanende ara']","'Takip ettiklerinde ara','Kütüphanende ara','Haberlerde ara']"),
  ("if(!i)arsivCiz();else if(i===3)","if(i===4){tpCiz();return}if(!i)arsivCiz();else if(i===3)"),("for(let i=0;i<4;i++)kirli.add(i)","for(let i=0;i<5;i++)kirli.add(i)"))
 u=d(u,('OZ&&innerWidth>799?','OZ&&(innerWidth>1640||innerWidth>799&&innerWidth<1241)?'))
+# Kütüphanem sayfası: kart ve üst kısım kitaplik.js'ten gelir
+u=d(u,('/*DILJS*/',open('kitaplik.js').read()+'/*DILJS*/'))
+i=u.index('const kkart=([id,o])=>{');j=u.index('\n',i);u=u[:i]+'const kkart=x=>ktKart(x);'+u[j:]
+i=u.index(' return`<div id="oz"><div id="sayi"><div><b>${say3(hep.length)}');j=u.index("${q.trim()?'':`<div class=\"ay\" id=\"oneri\">",i);u=u[:i]+' return`${ktUst({hep,oyn,h,p,en,B,sn,op})}\n'+u[j:]
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -182,7 +186,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
 u=d(u,('<h4>Yorumlar ve puanlar</h4>','<div id="icb"></div><h4>Yorumlar ve puanlar</h4>'),('<section aria-label="Bilgi">','<section aria-label="Bilgi"><div id="ipb"></div>'),('yorumCek?.(id);\n','yorumCek?.(id);if(!g.own)icCek(id);\n'),
  ('>Forumda konuş</button>','>Forumda konuş</button>${fySek(g)?`<button type="button" class="b" data-fa="1" id="fab">${faYazi(id)}</button>`:\'\'}${g.own?\'\':\'<button type="button" class="b" data-kg="oyun">Karşılaştır</button>\'}'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()+open('zil.css').read()+open('indirim.css').read()+open('ozet.css').read()+open('oner.css').read()+open('liste.css').read()+open('steam.css').read()+open('aktar.css').read()+open('arkadas.css').read()+open('bulmaca.css').read()+open('ekler.css').read()+open('kulup.css').read()+open('vitrin.css').read()+open('forum.css').read()+open('tanit.css').read()+open('yedek.css').read()+open('profil.css').read()+open('forum3.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()+open('zil.css').read()+open('indirim.css').read()+open('ozet.css').read()+open('oner.css').read()+open('liste.css').read()+open('steam.css').read()+open('aktar.css').read()+open('arkadas.css').read()+open('bulmaca.css').read()+open('ekler.css').read()+open('kulup.css').read()+open('vitrin.css').read()+open('forum.css').read()+open('tanit.css').read()+open('yedek.css').read()+open('profil.css').read()+open('forum3.css').read()+open('kitaplik.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
