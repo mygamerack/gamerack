@@ -1,5 +1,5 @@
 # Her saat yeni haberlere bakar (PlayStation Blog, Xbox Wire, resmî Steam duyuruları) ve yalnız yeni haber varsa haber.json'u kaydeder.
-# Steam bilgisi son günlük çalışmanın sakladığı kopyadan okunur; kopya yoksa ya da günlük/haftalık yenileme sürüyorsa bu saat atlanır (onlar haberleri de yeniler).
+# Steam bilgisi son günlük çalışmanın sakladığı kopyadan okunur; kopya yoksa ya da günlük/haftalık yenileme sürüyorsa bu saat atlanır (onlar haberleri de yeniler). Bir tur bir dakikadan kısa sürer.
 # Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Saatlik haberler > Run workflow
 name: Saatlik haberler
 on:
