@@ -57,7 +57,7 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('kart.js').read()+open('meydan.js').read()+open('zil.js').read()+open('indirim.js').read()+open('basari.js').read()+open('ozet.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('kart.js').read()+open('meydan.js').read()+open('zil.js').read()+open('indirim.js').read()+open('basari.js').read()+open('ozet.js').read()+open('oner.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
@@ -144,7 +144,7 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
  ('<div id="l2"></div>','<div id="l2"></div><div id="ind" hidden><div class="bas" id="idz" role="group" aria-label="Süz ve sırala"></div><p class="m" id="idn" role="status"></p><div id="idl"></div></div>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
- ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Hepsini gör</button></div><div id="bgi"></div></div><div id="indm" hidden><div class="bas"><h2>Günün indirimleri</h2><button type="button" class="b" data-idg="1">Bütün indirimler</button></div><div id="indg"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+open('ozet.html').read()+'<dialog id="dlg"'))
+ ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Hepsini gör</button></div><div id="bgi"></div></div><button type="button" class="cam1 oyb" id="onac" data-onac="1"><b>Bana oyun öner</b><span>Vaktini ve ne istediğini söyle, sana üç oyun seçeyim.</span><i class="b ana">Oyun öner</i></button><div id="indm" hidden><div class="bas"><h2>Günün indirimleri</h2><button type="button" class="b" data-idg="1">Bütün indirimler</button></div><div id="indg"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+open('ozet.html').read()+open('oner.html').read()+'<dialog id="dlg"'))
 import hashlib
 AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))
@@ -179,7 +179,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
  ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()+open('zil.css').read()+open('indirim.css').read()+open('ozet.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()+open('zil.css').read()+open('indirim.css').read()+open('ozet.css').read()+open('oner.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
