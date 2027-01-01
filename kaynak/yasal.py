@@ -34,6 +34,8 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
 <tr><td>Steam’den aktarırsan: oyunların ve oynama saatlerin</td><td>Seçtiğin oyunları kütüphanene eklemek</td><td>Yalnız sen “Steam’den aktar”a bastığında alınır. Seçtiğin oyunlar kütüphanenin parçası olur ve Supabase’de, İrlanda’da tutulur. Steam şifreni görmeyiz; Steam numaran ve seçmediklerin saklanmaz.</td></tr>
+<tr><td>Takip ettiğin üyeler</td><td>Arkadaş akışını göstermek</td><td>Listenin tamamını yalnız sen görürsün. Takip ettiğin üyeye onu takip ettiğin bildirilir.</td></tr>
+<tr><td>Başladığın ve bitirdiğin oyunlar, eklediğin oyun sayısı ve zamanları</td><td>Arkadaş akışında göstermek</td><td>Kütüphanen herkese açıksa herkes, gizliyse kimse. Açtığın konular, yorumların ve listelerin de akışta çıkar. Hesap ayarlarından kapatırsan hiçbiri akışta görünmez ve oyun hareketlerin silinir.</td></tr>
 <tr><td>Yaptığın oyun listeleri</td><td>Listeler sayfasında göstermek</td><td>Herkes, kütüphanen gizli olsa bile. Listeni istediğin zaman silebilirsin.</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
@@ -103,6 +105,8 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
 <tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
 <tr><td>If you import from Steam: your games and hours played</td><td>To add the games you choose to your library</td><td>Taken only when you press “Import from Steam”. The games you choose become part of your library and are stored with Supabase in Ireland. We never see your Steam password; your Steam ID and the games you leave out are not stored.</td></tr>
+<tr><td>Members you follow</td><td>To show the friend feed</td><td>Only you see the full list. A member you follow is told that you follow them.</td></tr>
+<tr><td>Games you start and finish, how many games you add, and when</td><td>To show in the friend feed</td><td>Everyone if your library is public, nobody if it is private. Topics you open, your reviews and your lists also appear in the feed. If you turn it off in your account settings, none of it is shown and your game activity is deleted.</td></tr>
 <tr><td>Game lists you make</td><td>To show on the lists page</td><td>Everyone, even if your library is private. You can delete a list at any time.</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
