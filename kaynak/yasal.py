@@ -34,6 +34,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
+<tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
 <tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez</td></tr>
 <tr><td>Bildirdiğin yazılar ve yazdığın neden</td><td>Kurallara aykırı içeriği incelemek</td><td>Yönetici bildirim sayısını ve nedenini görür, kimin bildirdiğini sitede görmez</td></tr>
 <tr><td>Kişisel notların ve takip listen</td><td>Sana göstermek</td><td>Sitede yalnız sen</td></tr>
@@ -51,7 +52,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Ne kadar saklanır</h3>
 <p>Verilerin hesabın açık kaldığı sürece saklanır. Hesabını sildiğinde kütüphanen, notların, takip listen, yorumların, forum konuların (altındaki yanıtlarla birlikte), yanıtların, oyların, beğenilerin, profil resmin, gönderdiğin ve aldığın mesajlar veritabanından silinir. Altyapı sağlayıcılarının yedekleri ve bağlantı kayıtları kendi süreleri dolunca silinir.</p>
 <h3>Hakların</h3>
-<p>KVKK’nın 11. maddesi ve GDPR’a göre verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopya isteme, düzeltme, silme, aktarıldığı yerleri öğrenme, işlemeye itiraz etme ve zarar gördüysen giderilmesini isteme hakkın var. Kütüphane görünürlüğünü, profil resmini ve mesaj iznini hesap pencerenden değiştirebilir, hesabını oradan silebilirsin. Diğer istekler için {IL(HUKUK)} adresine, hesabının e-postasından yaz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na ya da ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.</p>
+<p>KVKK’nın 11. maddesi ve GDPR’a göre verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopya isteme, düzeltme, silme, aktarıldığı yerleri öğrenme, işlemeye itiraz etme ve zarar gördüysen giderilmesini isteme hakkın var. Kütüphane görünürlüğünü, çevrimiçi görünmeyi, profil resmini ve mesaj iznini hesap pencerenden değiştirebilir, hesabını oradan silebilirsin. Diğer istekler için {IL(HUKUK)} adresine, hesabının e-postasından yaz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na ya da ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.</p>
 <h3 id="cerez">Çerezler ve tarayıcı deposu</h3>
 <p>Gamerack reklam ya da izleme çerezi kullanmaz. Tarayıcının yerel deposunda yalnız sitenin çalışması için gerekenler durur: oturumun, dil seçimin, süzme ayarların, kütüphanenin ve notlarının kopyası. Bunları tarayıcı ayarlarından silebilirsin; silersen oturumun kapanır, üye değilsen eklediğin oyunlar da gider.</p>'''),
 ('telif','Telif hakkı ve marka bildirimi',f'''
@@ -100,6 +101,7 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
 <tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
+<tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
 <tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted</td></tr>
 <tr><td>Posts you report and the reason you write</td><td>To review content that breaks the rules</td><td>The administrator sees the number of reports and the reasons, and the site does not show who reported</td></tr>
 <tr><td>Your personal notes and watchlist</td><td>To show them to you</td><td>Only you on the site</td></tr>
@@ -117,7 +119,7 @@ EN=[('terms','Terms of use',f'''
 <h3>How long it is kept</h3>
 <p>Your data is kept while your account is open. When you delete your account, your library, notes, watchlist, reviews, forum topics (with the replies under them), replies, votes, likes, profile picture and the messages you sent and received are deleted from the database. Infrastructure providers’ backups and connection logs are deleted when their own retention periods end.</p>
 <h3>Your rights</h3>
-<p>Under KVKK art. 11 and the GDPR you can ask whether your data is processed, request information and a copy, have it corrected or deleted, learn where it was transferred, object to processing, and seek compensation for damage. You can change your library’s visibility, your profile picture and message permission in your account window, and delete your account there. For other requests, write to {IL(HUKUK)} from your account’s email address. Requests are answered free of charge within 30 days at the latest. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or the data protection authority in your country.</p>
+<p>Under KVKK art. 11 and the GDPR you can ask whether your data is processed, request information and a copy, have it corrected or deleted, learn where it was transferred, object to processing, and seek compensation for damage. You can change your library’s visibility, whether you appear online, your profile picture and message permission in your account window, and delete your account there. For other requests, write to {IL(HUKUK)} from your account’s email address. Requests are answered free of charge within 30 days at the latest. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or the data protection authority in your country.</p>
 <h3 id="cookies">Cookies and browser storage</h3>
 <p>Gamerack uses no advertising or tracking cookies. Your browser’s local storage holds only what the site needs to work: your session, language choice, filter settings, and a copy of your library and notes. You can clear it in your browser settings; you will then be signed out, and if you are not a member the games you added will be lost.</p>'''),
 ('copyright','Copyright and trademark notice',f'''

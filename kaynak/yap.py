@@ -57,7 +57,7 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('meydan.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+open('kart.js').read()+open('meydan.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
@@ -169,7 +169,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
  ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()+open('kart.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()

@@ -86,7 +86,7 @@ $('ho').onchange=async e=>{const v=e.target.checked;try{await iyi(sb.from('uyele
 $('hp').onclick=()=>{$('hd').close();uyeGit(BEN.ad)};
 $('hf').onsubmit=async e=>{e.preventDefault();const s=$('hs').value;if(!SIFRE(s)){$('hh').textContent='Şifre en az 8 karakter olmalı, harf ve rakam içermeli.';return}try{await iyi(sb.auth.updateUser({password:s}));$('hs').value='';$('hh').textContent='Şifren değişti.'}catch(x){$('hh').textContent=hata(x)}};
 $('hc').onclick=async()=>{const b=()=>Object.keys({...kdirty,...dirty,...ydirty}).length;if(b()&&!cikUyar){kflush();flush();yflush();await Promise.all([kchain,chain,ychain]);if(b()){cikUyar=1;$('hh').textContent='Bazı değişikliklerin hesabına yazılamadı. Şimdi çıkarsan silinirler. Yine de çıkmak için bir daha bas.';return}}
- $('hd').close();bosalt();await sb.auth.signOut({scope:'local'});ciktim();say('Çıkış yaptın.')};
+ $('hd').close();bosalt();await varGit();await sb.auth.signOut({scope:'local'});ciktim();say('Çıkış yaptın.')};
 $('hsb').onclick=async()=>{if($('hsa').value.trim()!==BEN.ad){$('hh').textContent='Silmek için kullanıcı adını aynen yaz.';return}try{await iyi(sb.rpc('hesabimi_sil'));$('hd').close();bosalt();await sb.auth.signOut({scope:'local'});ciktim();say('Hesabın ve bütün verilerin silindi.')}catch(x){$('hh').textContent=hata(x)}};
 
 // Kütüphane bölümü: Benim kütüphanem / Üyeler. UG: 'ben', 'uye' (liste) ya da 'kisi'

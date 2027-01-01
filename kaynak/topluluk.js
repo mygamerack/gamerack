@@ -37,7 +37,7 @@ $('hfi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
  let u,k=.86;do{u=c.toDataURL('image/jpeg',k);k-=.12}while(u.length>=59000&&k>.2);await iyi(sb.rpc('foto_koy',{foto:u}));ekSil(ben);$('hfs').hidden=false;$('hh').textContent='Profil resmin değişti.'}catch(x){$('hh').textContent=x.message==='resim'?'Bu dosya açılamadı. JPG, PNG veya WebP seç.':hata(x)}};
 $('hfs').onclick=async()=>{try{await iyi(sb.rpc('foto_koy',{foto:null}));ekSil(ben);avYenile();$('hfs').hidden=true;$('hh').textContent='Profil resmin kaldırıldı.'}catch(x){$('hh').textContent=hata(x)}};
 const avYenile=()=>{uyDug();$('hav').innerHTML=av(BEN.ad,' orta',ben)};
-const hesapEk=yeni=>{const v=YENI&&BEN&&!yeni;$('hek').hidden=$('hml').hidden=!v;if(!v)return;$('hav').innerHTML=av(BEN.ad,' orta',ben);$('hrz').innerHTML=`<span data-rz="${ben}"></span>`;$('hfs').hidden=!EK.get(ben)?.foto;$('hma').checked=DURUM?.mesaj!==false};
+const hesapEk=yeni=>{const v=YENI&&BEN&&!yeni;$('hek').hidden=$('hml').hidden=!v;if(!v)return;$('hav').innerHTML=av(BEN.ad,' orta',ben);$('hrz').innerHTML=`<span data-rz="${ben}"></span>`;$('hfs').hidden=!EK.get(ben)?.foto;$('hma').checked=DURUM?.mesaj!==false;$('hcl').hidden=GOR===undefined;$('hca').checked=!!GOR};
 $('hma').onchange=async e=>{const v=e.target.checked;try{await iyi(sb.rpc('mesaj_ayar',{acik:v}));if(DURUM)DURUM.mesaj=v;$('hh').textContent=v?'Üyeler artık sana mesaj yazabilir.':'Artık yalnız site yönetimi sana mesaj yazabilir.'}catch(x){e.target.checked=!v;$('hh').textContent=hata(x)}};
 $('hmb').onclick=()=>{$('hd').close();msjGit()};
 
