@@ -19,7 +19,7 @@ tak:()=>[['#l2','Takip listen','Takip ettiğin oyunlar çıkış tarihine göre 
  ['#tks','İndirimler de burada','Yandaki bölümde şu an indirimde olan oyunlar var.']],
 ind:()=>[['#idz','İndirimleri süz','Steam ve Xbox indirimleri bir arada. Mağazayı seç, sıralamayı değiştir.'],
  ['#idl','Fiyatın ayrıntısı','Bir oyuna dokun, Fiyat bölümünde eski fiyatlarını ve öbür mağazaları karşılaştır.']],
-kut:()=>[['#bas3 .stq','Oyunlarını ekle','Tek tek ekleyebilir ya da Steam kütüphaneni bir kerede aktarabilirsin.'],
+kut:()=>[['#bas3 .stq','Oyunlarını ekle','Tek tek ekleyebilir, Steam kütüphaneni ya da başka mağazalardaki oyun listeni bir kerede aktarabilirsin.'],
  ['.hdk','Yıllık hedefin','Bu yıl kaç oyun bitireceğini seç, ilerlemeni gör. Bekleyen oyunların varsa sıradakini de önerir.'],
  ['#uys','Üyeler ve mesajlar','Başkalarının kütüphanelerine buradan bakar, mesajlarını buradan okursun.']],
 uye:()=>[['.uya','Üye ara','Arkadaşının üye adını yaz, kütüphanesini bul.'],
