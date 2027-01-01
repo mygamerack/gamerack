@@ -1763,9 +1763,6 @@
  "Hareketli profil resmin hazır.": "Your animated profile picture is ready.",
  "Tepki": "Reactions",
  "Puan": "Points",
- "Son görülme": "Last seen",
- "Oynama süresi": "Playtime",
- "Kütüphane": "Library",
  "Arka planın": "Your background",
  "Acemi": "Newcomer",
  "Gezgin": "Wanderer",
@@ -1961,5 +1958,6 @@
  "Nereye": "Where to",
  "Yeni bir konuya": "A new topic",
  "Var olan bir konuya": "An existing topic",
- ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno,.lsl li,.lsr>i,.akh,.knm,.gmk": ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno,.lsl li,.lsr>i,.akh,.knm,.gmk"
+ ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno,.lsl li,.lsr>i,.akh,.knm,.gmk": ".card,.bz button,.onz button,.uyb em>span,.hbr,.sck,.gno,.lsl li,.lsr>i,.akh,.knm,.gmk",
+ "{0} katıldı": "Joined {0}"
 }
