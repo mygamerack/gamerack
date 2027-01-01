@@ -21,6 +21,7 @@ ind:()=>[['#idz','İndirimleri süz','Steam ve Xbox indirimleri bir arada. Mağa
  ['#idl','Fiyatın ayrıntısı','Bir oyuna dokun, Fiyat bölümünde eski fiyatlarını ve öbür mağazaları karşılaştır.']],
 kut:()=>[['#bas3 .stq','Oyunlarını ekle','Tek tek ekleyebilir, Steam kütüphaneni ya da başka mağazalardaki oyun listeni bir kerede aktarabilirsin.'],
  ['.hdk','Yıllık hedefin','Bu yıl kaç oyun bitireceğini seç, ilerlemeni gör. Bekleyen oyunların varsa sıradakini de önerir.'],
+ ['.dfk','Günlük ve harcama','Hangi gün ne oynadığını ve oyunlara ne kadar verdiğini burada tutarsın.'],
  ['#uys','Üyeler ve mesajlar','Başkalarının kütüphanelerine buradan bakar, mesajlarını buradan okursun.']],
 uye:()=>[['.uya','Üye ara','Arkadaşının üye adını yaz, kütüphanesini bul.'],
  ['#uyl .uyb','Üyenin sayfasını aç','Bir üyeye dokununca oynadıkları, puanları ve ortak oyunlarınız açılır.']],
@@ -43,6 +44,13 @@ liste:()=>[['#lsg .srs','Üye listeleri','Üyelerin hazırladığı oyun listele
 ark:()=>[['#aku','Arkadaş akışı','Takip ettiğin üyelerin oynadıkları, bitirdikleri ve puanladıkları burada akar.'],
  ['#aky .cvk','Kimi takip ediyorsun?','Yeni birini takip etmek için Üyeler bölümünden sayfasını aç.']],
 odul:()=>[['.odk','Oy ver','Her dalda bir oyun seçersin, oylama bitene kadar da değiştirebilirsin. Sıralama 5 oydan sonra görünür.']],
+kulup:()=>[['.klb','Ayın oyunu','Bütün üyeler bu ay aynı oyunu oynuyor. Katıl, bitirince “Bitirdim” düğmesine bas.'],
+ ['.klg,.kls .b.ana','Gelecek ayı sen seç','Oynamak istediğin oyuna oy ver. Ay başında en çok oy alan oyun kazanır.']],
+gunluk:()=>[['.glt','Oyun günlüğün','Hangi gün ne oynadığın takvimde görünür. Bir güne dokununca o günün kayıtları açılır.'],
+ ['#glf .sr','Kayıt ekle','Oyunu ve süreyi yaz, kaydet. İşaretlemediğin sürece yalnız sen görürsün.']],
+sirala:()=>[['.sql,#sqi .bz','Sıranı kur','Bekleyen oyununa dokun, sıraya girsin. Oklarla yerini değiştirirsin.'],
+ ['#sqi [data-df=cark]','Karar veremediysen çarkı çevir','Çark bekleyen oyunlarından birini senin yerine seçer.']],
+harca:()=>[['#hri .hrg,#hri .hrs','Ne kadar harcadın?','Oyunlara ödediğin tutarı yaz, saatinin kaça geldiğini gör. Bunu yalnız sen görürsün.']],
 ilan:()=>[['#yng .srs','İlanlara bak','Oynadığın platformu seç, sana uyan ilana katıl.'],
  ['#tpus','İlan aç','Oyunu ve kaç kişi aradığını yaz. Biri katılınca zilde görürsün.']],
 seri:()=>[['#yng .lsk','Seriyi aç','Oyunlar çıkış sırasıyla gelir. Kütüphanende olanlar işaretli görünür.'],
@@ -54,7 +62,7 @@ bul:()=>[['#bug','Tahmin et','Bir oyun adı yaz ve seç. Renkler cevaba ne kadar
 sira:()=>[['.grg','Hangisi daha eski?','Önce çıkan oyuna dokun. Yanlış yapana kadar sürer, günün turu herkese aynı gelir.']],
 oner:()=>[['#ons','Ne istediğini söyle','Vaktini ve canının ne çektiğini seç, sana uyan üç oyun gelsin.']]};
 // Şu an hangi bölüm ekranda? Boşsa ipucu yok
-const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
+const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner',gld:'gunluk',sqd:'sirala',hrd:'harca'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
  return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj'}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
 const tnEl=s=>{if(!s)return[];const l=[],p=s.split('+');for(const x of p){const e=[...document.querySelectorAll(x)].find(e=>{const r=e.getBoundingClientRect();return r.width>20&&r.height>10&&getComputedStyle(e).visibility!=='hidden'});if(e)l.push(e)}return l};
 const tnKayan=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(p.scrollHeight>p.clientHeight+4&&/auto|scroll/.test(getComputedStyle(p).overflowY))return p};
