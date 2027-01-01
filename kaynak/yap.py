@@ -125,6 +125,7 @@ const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.
 # Topluluk sayfası (meydan.*): menünün beşinci bölümü; eski bölümlerin sırası değişmez
 u=d(u,("['tum','yakinda','takip','kutuphane'][Kabuk1.aktif]","['tum','yakinda','takip','kutuphane','topluluk'][Kabuk1.aktif]"),("'Takipte ara','Bende ara']","'Takipte ara','Bende ara','Haber ara']"),("'Takip ettiklerinde ara','Kütüphanende ara']","'Takip ettiklerinde ara','Kütüphanende ara','Haberlerde ara']"),
  ("if(!i)arsivCiz();else if(i===3)","if(i===4){if(q.trim()&&tpG!=='haber')tpGit('haber');else tpCiz();return}if(!i)arsivCiz();else if(i===3)"),("for(let i=0;i<4;i++)kirli.add(i)","for(let i=0;i<5;i++)kirli.add(i)"))
+u=d(u,('OZ&&innerWidth>799?','OZ&&(innerWidth>1640||innerWidth>799&&innerWidth<1241)?'))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -132,7 +133,7 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
  (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
- ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Topluluğa git</button></div><div id="bgi"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
+ ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Hepsini gör</button></div><div id="bgi"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
 import hashlib
 AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))

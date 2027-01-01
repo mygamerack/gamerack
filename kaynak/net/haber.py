@@ -11,7 +11,7 @@ def olay(i,dil):
     r=subprocess.run(['curl','-s','--compressed','-m','25',f'https://store.steampowered.com/events/ajaxgetadjacentpartnerevents/?appid={i}&count_before=0&count_after=5&l={dil}'],capture_output=True).stdout
     try:return json.loads(r).get('events')or[]
     except Exception:return[]
-ISTEMEZ=re.compile(r'hot ?fix|patch ?note|\bsales?\b|\bbundle\b|discount|% off|livestream|live stream|broadcast|known issue|maintenance|server status|weekly|\bv?\d+\.\d+\.\d+|steam award|nominat|indirim|merch|playtest sign',re.I)
+ISTEMEZ=re.compile(r'hot ?fix|patch ?note|\bsales?\b|\bbundle\b|discount|% off|livestream|live stream|broadcast|known issue|maintenance|server status|weekly|\bv?\d+\.\d+\.\d+|steam award|nominat|indirim|merch|account restriction|emergency|playtest sign',re.I)
 EMO=re.compile('[\U0001F000-\U0001FAFF\u2190-\u21ff\u2300-\u27bf\u2b00-\u2bff\ufe0f\u200d\U000E0020-\U000E007F]')
 sade=lambda s:re.sub(r'\s+',' ',EMO.sub(' ',s)).strip(' |-–:')
 CJK=re.compile('[\u0400-\u04ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]')
@@ -52,12 +52,16 @@ GENEL=[
 ]
 TUR=[(0,'Aksiyon','action'),(2,'RPG','RPG'),(6,'Açık dünya','open-world'),(7,'Nişancı','shooter'),(8,'Korku','horror'),(9,'Hayatta kalma','survival'),(10,'Roguelike','roguelike'),(13,'Strateji','strategy'),(17,'Bulmaca','puzzle'),(12,'Platform','platformer'),(21,'Yarış','racing'),(15,'İnşa ve yönetim','building and management')]
 HF='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL'
+sayi=lambda i:int(i[1:]) if i[0] in'se' and i[1:].isdigit() else 0
+def gorsel(S,id): # geniş sahne görselinin yolu; yoksa ekran görüntüsü
+    x=S.get(sayi(id));g=x and x['g'];y=g and (g[0] or (g[2][0] if g[2] else ''));return f"{x['i']}/{y}" if y and re.fullmatch(r'[\w./-]+',y) else ''
 def anket(d,R,G,S):
     z=random.Random('gamerack'+d.isoformat());n=(d-datetime.date(2027,1,1)).days;c=lambda l:[dict(g=i,tr=a,en=a) for i,a in l];kim='g'+d.isoformat();unlu=[q for q in R[:1200] if q[0].isdigit() and int(q[0]) in S and uygun(S[int(q[0])]) and 1 not in S[int(q[0])]['ds']]
     bek=sorted((g for g in G if g.get('r',9999)<=300 and g['k']>=d.isoformat()),key=lambda g:g['r'])
     def yakin():
         l=sorted((g for g in G if g['d'] and d.isoformat()<=g['d']<=(d+datetime.timedelta(40)).isoformat()),key=lambda g:(not g.get('h'),g.get('r',9999)))[:10]
         return dict(id=kim,tr='Yakında çıkacaklardan hangisini oynayacaksın?',en='Which of these upcoming games will you play?',s=c([(g['id'],g['n']) for g in z.sample(l,4)])) if len(l)>=4 else genel()
+    bek=[g for g in bek if gorsel(S,g['id'])]
     def bekle():return dict(id=kim,tr='Hangisini daha çok bekliyorsun?',en='Which one are you waiting for most?',s=c([(g['id'],g['n']) for g in z.sample(bek[:60],4)])) if len(bek)>20 else genel()
     def tur():
         i,a,b=TUR[n//5%len(TUR)];l=[q for q in unlu if HF[i] in q[4][:3]][:24]
@@ -107,6 +111,12 @@ def ana(dosya,eski):
     for k in range(-1,2): # yarının anketi de hazır durur: saat farkı ya da bir günlük aksama siteyi anketsiz bırakmaz
         d=B+datetime.timedelta(k)
         if 'g'+d.isoformat() not in A:A['g'+d.isoformat()]=anket(d,R,G,S)
+    # her çalışmada: görsel yolu (m) ve önem (p: Steam yorum sayısı, çıkmamış oyunda beklenme sırasından)
+    for h in H['h']:
+        x=S.get(sid(h['g']));g=tk.get(h['g'],{});h['m']=gorsel(S,h['g']);h['p']=max(x['r'] if x else 0,600000//(g['r']+3) if 'r' in g else 0,20000 if g.get('h') else 0,sid(h['g'])==0 and h['k']=='p' and 3000 or 0)
+    for a in A.values():
+        for o in a['s']:
+            if o.get('g'):o['m']=gorsel(S,o['g'])
     H['a']=sorted(A.values(),key=lambda a:a['id'],reverse=True)[:40];H['t']=SIM
     with open(O+'haber.json','w') as f:f.write('{"t":%d,"h":[\n'%SIM+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in H['h'])+'\n],"a":[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in H['a'])+'\n]}')
     import collections;print('yeni',len(y),collections.Counter(x['k'] for x in H['h']));[print(x) for x in H['h'][:400:max(1,len(H['h'])//30)]];[print(a) for a in H['a'][:4]]
