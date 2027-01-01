@@ -139,6 +139,13 @@ u=d(u,('OZ&&innerWidth>799?','OZ&&(innerWidth>1640||innerWidth>799&&innerWidth<1
 u=d(u,('/*DILJS*/',open('kitaplik.js').read()+'/*DILJS*/'))
 i=u.index('const kkart=([id,o])=>{');j=u.index('\n',i);u=u[:i]+'const kkart=x=>ktKart(x);'+u[j:]
 i=u.index(' return`<div id="oz"><div id="sayi"><div><b>${say3(hep.length)}');j=u.index("${q.trim()?'':`<div class=\"ay\" id=\"oneri\">",i);u=u[:i]+' return`${ktUst({hep,oyn,h,p,en,B,sn,op})}\n'+u[j:]
+u=d(u,("$('l3'),kutup());","$('l3'),kutup()),ktCiz();"),("const Kabuk1=Kabuk({dur:()=>stop,","const Kabuk1=Kabuk({gir:()=>ktHaz&&ktGir(),dur:()=>stop,"),
+ ("if(!b)uyCiz()};","if(!b)uyCiz();ktGir()};"),("const uyYaz=h=>{const e=$('l3u');e.innerHTML=h;Kapak.bakan(Kabuk1.SY[3],e)};","const uyYaz=h=>{const e=$('l3u');e.innerHTML=h;Kapak.bakan(Kabuk1.SY[3],e);ktYaz()};"),
+ ("const e=$('uyl');if(!e)return;e.innerHTML=(uyL","const e=$('uyl');if(!e)return;const yz=(uyL"),("Daha fazla üye göster</button>');Kapak.bakan(Kabuk1.SY[3],e)};","Daha fazla üye göster</button>');if(e.yz===yz)return;e.innerHTML=e.yz=yz;Kapak.bakan(Kabuk1.SY[3],e);ktCiz()};"),
+ ("""`${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen""","""`<div class="uyar cam1"><label class="uya"><span>Üye ara</span>${svg4(KTI.ara)}<input id="uq" type="search" maxlength="20" autocomplete="off" placeholder="Üye ara" value="${esc(uyQ)}"></label>${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen"""),
+ ("""Yönetim</button>':''}<label class="uya">Üye ara<input id="uq" type="search" maxlength="20" autocomplete="off" value="${esc(uyQ)}"></label><div id="uyl">""","""Yönetim</button>':''}</div><div id="uyl">"""))
+for ad,yeni in(('const uyKart=u=>','ktUyeK(u)'),('const ukart=([id,o],ortak)=>','ktUyeO([id,o],ortak)')):
+ i=u.index(ad);j=u.index('\n',i);u=u[:i]+ad+yeni+';'+u[j:]
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
@@ -162,7 +169,7 @@ KNET=d(KNET,('.onz button,.uyb em>span','.onz button,.uyb em>span,.hbr,.sck,.gno
 KNET=d(KNET,("return{async yol(k)",'''let tn=0;const tb=[];const tek=async c=>{if(c.bek)return;c.bek=1;if(tn>3)await new Promise(r=>tb.push(r));tn++;let b;try{if(c.isConnected&&c.iste&&!c.dolu){await(A||adres());b=await getir(c.dataset.kap)}}catch{}tn--;tb.shift()?.();c.bek=0;if(!b)return;
  if(c.isConnected&&c.iste&&!c.dolu){const w=Math.min(hedef(c),b.width);c.width=w;c.height=Math.round(w*187/400);const x=c.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);c.dolu=c.net=1;if(!document.documentElement.classList.contains('still'))c.animate([{opacity:0},{opacity:1}],260)}b.close()};
 return{tek,async yol(k)'''))
-KBK=d(open('kabuk.js').read(),("{if(g.h.startsWith('img/')){$('yedek')","{if(/^(img\\/|https:)/.test(g.h)){$('yedek')"),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
+KBK=d(open('kabuk.js').read(),('const s=SY[i];if(Math.abs(i-poz)<.6)return;','if(i===3&&is.gir?.())return;const s=SY[i];if(Math.abs(i-poz)<.6)return;'),("{if(g.h.startsWith('img/')){$('yedek')","{if(/^(img\\/|https:)/.test(g.h)){$('yedek')"),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
 KBK=d(KBK,(' onload="this.style.opacity=1"',''),("</div>`;const c=kap.querySelector('canvas');","</div>`;kap.querySelector('img')?.addEventListener('load',e=>{e.target.style.opacity=1});const c=kap.querySelector('canvas');"),("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))

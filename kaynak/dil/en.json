@@ -193,7 +193,6 @@
  "Kütüphanen hesabına kaydedildi.": "Your library is saved to your account.",
  "Hesabına kaydedilemedi; kütüphanen bu tarayıcıda duruyor.": "Couldn't save to your account; your library is kept in this browser.",
  "{0} ile benzer{1}": "Similar to {0}{1}",
- "puan": "score",
  "Son eklenen": "Recently added",
  "Puana göre": "By score",
  "Saate göre": "By hours",
@@ -303,7 +302,6 @@
  "Hesabın ve bütün verilerin silindi.": "Your account and all your data were deleted.",
  "Adsız oyun": "Unnamed game",
  "Yönetim": "Admin",
- ", {0} saat": ", {0} h",
  "Kütüphanesi henüz boş": "Library is still empty",
  "Kütüphanesi gizli": "Library is private",
  "Bu adla bir üye yok.": "There is no member with this name.",
@@ -1966,5 +1964,6 @@
  "{0}: Ayrıntılar": "{0}: Details",
  "Hepsini göster ({0})": "Show all ({0})",
  "Kütüphanende bu ada uyan oyun yok.": "No games in your library match that name.",
- "Kütüphane bölümleri": "Library sections"
+ "Kütüphane bölümleri": "Library sections",
+ "{0}Kütüphanesi gizli": "{0}Library is private"
 }
