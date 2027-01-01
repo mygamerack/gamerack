@@ -102,7 +102,7 @@ u=d(u,('@HUKUK@',HUKUK),('@DESTEK@',DESTEK),
  ('''Bu yorumu kaldır</button>`:''}</div>`''','''Bu yorumu kaldır</button>`:''}${x.u?`<p class="bil"><a href="${bildir(0,'Yorum: '+x.ad+', '+(bulG(id)?.n||id))}">Bu yorumu bildir</a></p>`:''}</div>`'''),
  ('''${bnz.length>1?`<div class="onz">''','''${g.own?'':`<p class="bil"><a href="${bildir(1,'Oyun: '+g.n)}">Telif ya da hata bildir</a></p>`}${bnz.length>1?`<div class="onz">'''))
 # Xbox Game Pass ve EA Play düğmeleri: liste (uyelik.json, net/uyelik*.py) yalnız bir oyun açılınca iner. Türkçe sayfa Türkiye'nin, İngilizce sayfa ABD'nin listesini gösterir
-u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb" href="https://store.steampowered.com/app/'),('rel="noopener">Steam</a>`:\'\'}</div>`','rel="noopener">Steam</a>`:\'\'}<span id="upl">${upas(id)}</span></div>`'),
+u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb" href="https://store.steampowered.com/app/'),('rel="noopener">Steam</a>`:\'\'}</div>`','rel="noopener">Steam</a>`:\'\'}<span id="upl">${upas(id)}</span><button type="button" class="b" data-frm="${esc(id)}">Forumda konuş</button></div>`'),
  ("const detay=(id,el)=>{",'''let UP=null,upIs=0;const upas=id=>{if(!UP){upIs||=js('uyelik.json').then(j=>{UP=j;if(acik&&$('upl'))$('upl').innerHTML=upas(acik)}).catch(()=>{upIs=0});return''}
  const o=Object.hasOwn(UP.o,id)?UP.o[id]:0,en=document.documentElement.lang==='en',f=o?en?o[2]??o[1]:o[1]:'';if(!f||!/^[A-Z0-9]{12}$/.test(o[0]))return'';
  const dg=(k,ad,c,p)=>c||p?`<a class="b upb ${k}" href="https://www.xbox.com/${en?'en-US':'tr-TR'}/games/store/x/${o[0]}" target="_blank" rel="noopener"><b>${ad}</b><small>${c&&p?'Konsol ve PC’de var':c?'Konsolda var':'PC’de var'}</small></a>`:'';
@@ -123,8 +123,8 @@ const bicB=g=>{const b=bic(g),v=!g.b&&OZ?.hv?.[g.id];if(v&&/^\\d+\\/[\\w./-]+$/.
  ("all.filter(g=>(!mine||S[g.id])&&","all.filter(g=>(mine?S[g.id]:gelecek(g))&&"),
  ("y>'2027'?y:","y>YS?y:"),("const head=g=>","const YS=''+Math.max(2027,new Date().getFullYear()),YS1=''+(+YS+1);const head=g=>"),("(g.k>'2028'&&","(g.k>YS1&&"))
 # Topluluk sayfası (meydan.*): menünün beşinci bölümü; eski bölümlerin sırası değişmez
-u=d(u,("['tum','yakinda','takip','kutuphane'][Kabuk1.aktif]","['tum','yakinda','takip','kutuphane','topluluk'][Kabuk1.aktif]"),("'Takipte ara','Bende ara']","'Takipte ara','Bende ara','Haber ara']"),("'Takip ettiklerinde ara','Kütüphanende ara']","'Takip ettiklerinde ara','Kütüphanende ara','Haberlerde ara']"),
- ("if(!i)arsivCiz();else if(i===3)","if(i===4){if(q.trim()&&tpG!=='haber')tpGit('haber');else tpCiz();return}if(!i)arsivCiz();else if(i===3)"),("for(let i=0;i<4;i++)kirli.add(i)","for(let i=0;i<5;i++)kirli.add(i)"))
+u=d(u,("['tum','yakinda','takip','kutuphane'][Kabuk1.aktif]","['tum','yakinda','takip','kutuphane',tpAdr()][Kabuk1.aktif]"),("'Takipte ara','Bende ara']","'Takipte ara','Bende ara','Haber ara']"),("'Takip ettiklerinde ara','Kütüphanende ara']","'Takip ettiklerinde ara','Kütüphanende ara','Haberlerde ara']"),
+ ("if(!i)arsivCiz();else if(i===3)","if(i===4){tpCiz();return}if(!i)arsivCiz();else if(i===3)"),("for(let i=0;i<4;i++)kirli.add(i)","for(let i=0;i<5;i++)kirli.add(i)"))
 u=d(u,('OZ&&innerWidth>799?','OZ&&(innerWidth>1640||innerWidth>799&&innerWidth<1241)?'))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()

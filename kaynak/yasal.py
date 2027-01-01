@@ -11,9 +11,9 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Yasak olanlar</h3>
 <ul><li>Hakaret, tehdit, taciz, nefret söylemi, müstehcen içerik ve yasa dışı paylaşımlar</li><li>Başkasının kişisel bilgilerini izinsiz paylaşmak</li><li>Hakkı sana ait olmayan bir resmi profil resmi yapmak ya da izinsiz içerik paylaşmak</li><li>Korsan oyun, hile ya da zararlı yazılım bağlantısı vermek</li><li>İstenmeyen toplu mesaj göndermek, siteyi otomatik araçlarla zorlamak, güvenliğini aşmaya çalışmak</li></ul>
 <h3>Yazdıkların</h3>
-<p>Yorumların, puanların, topluluk gönderilerin, yanıtların, anketlerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer.</p>
+<p>Yorumların, puanların, forum konuların, yanıtların, anketlerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir.</p>
 <h3>Hukuka aykırı içerik bildirimi</h3>
-<p>Üye sayfalarında, yorumlarda ve topluluk gönderilerinde “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, üç ayrı üyenin bildirdiği gönderi inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
+<p>Üye sayfalarında, yorumlarda ve forum yazılarında “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, üç ayrı üyenin bildirdiği yazı inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
 <h3>Uyarı ve engelleme</h3>
 <p>Yönetici, bu koşullara aykırı içeriği kaldırabilir, üyeyi uyarabilir, hesabı süreli ya da süresiz kapatabilir. Haksız olduğunu düşünüyorsan <a href="#iletisim">iletişim</a> bölümünden itiraz edebilirsin.</p>
 <h3>Bilgilerin doğruluğu</h3>
@@ -32,9 +32,10 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Kullanıcı adı, üyelik tarihi, profil resmi, rozetler</td><td>Üye sayfan</td><td>Herkes</td></tr>
 <tr><td>Kütüphanen: oyunlar, durum, saat, puan</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
-<tr><td>Topluluk gönderilerin, yanıtların ve hazırladığın anketler</td><td>Topluluk sayfasında göstermek</td><td>Herkes</td></tr>
+<tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
+<tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez</td></tr>
-<tr><td>Bildirdiğin gönderiler ve yazdığın neden</td><td>Kurallara aykırı içeriği incelemek</td><td>Yönetici bildirim sayısını ve nedenini görür, kimin bildirdiğini sitede görmez</td></tr>
+<tr><td>Bildirdiğin yazılar ve yazdığın neden</td><td>Kurallara aykırı içeriği incelemek</td><td>Yönetici bildirim sayısını ve nedenini görür, kimin bildirdiğini sitede görmez</td></tr>
 <tr><td>Kişisel notların ve takip listen</td><td>Sana göstermek</td><td>Sitede yalnız sen</td></tr>
 <tr><td>Mesajların ve engellediklerin</td><td>Üyeler arası mesajlaşma</td><td>Mesajı sitede gönderen ve alan görür</td></tr>
 <tr><td>Uyarı ve engelleme kayıtları</td><td>Kuralları uygulamak</td><td>Sen ve yönetici</td></tr>
@@ -48,7 +49,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Güvenlik</h3>
 <p>Bağlantılar şifrelidir, her üyenin verisine erişim veritabanında ayrı ayrı denetlenir ve isteyen üye iki adımlı girişi açabilir. Verilerini etkileyen bir ihlal olursa sana ve yasanın gerektirdiği kurumlara gecikmeden bildirilir.</p>
 <h3>Ne kadar saklanır</h3>
-<p>Verilerin hesabın açık kaldığı sürece saklanır. Hesabını sildiğinde kütüphanen, notların, takip listen, yorumların, topluluk gönderilerin, oyların, beğenilerin, profil resmin, gönderdiğin ve aldığın mesajlar veritabanından silinir. Altyapı sağlayıcılarının yedekleri ve bağlantı kayıtları kendi süreleri dolunca silinir.</p>
+<p>Verilerin hesabın açık kaldığı sürece saklanır. Hesabını sildiğinde kütüphanen, notların, takip listen, yorumların, forum konuların (altındaki yanıtlarla birlikte), yanıtların, oyların, beğenilerin, profil resmin, gönderdiğin ve aldığın mesajlar veritabanından silinir. Altyapı sağlayıcılarının yedekleri ve bağlantı kayıtları kendi süreleri dolunca silinir.</p>
 <h3>Hakların</h3>
 <p>KVKK’nın 11. maddesi ve GDPR’a göre verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopya isteme, düzeltme, silme, aktarıldığı yerleri öğrenme, işlemeye itiraz etme ve zarar gördüysen giderilmesini isteme hakkın var. Kütüphane görünürlüğünü, profil resmini ve mesaj iznini hesap pencerenden değiştirebilir, hesabını oradan silebilirsin. Diğer istekler için {IL(HUKUK)} adresine, hesabının e-postasından yaz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na ya da ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.</p>
 <h3 id="cerez">Çerezler ve tarayıcı deposu</h3>
@@ -76,9 +77,9 @@ EN=[('terms','Terms of use',f'''
 <h3>What is not allowed</h3>
 <ul><li>Insults, threats, harassment, hate speech, obscene content and illegal posts</li><li>Sharing someone else’s personal information without permission</li><li>Using a profile picture or posting content you have no right to use</li><li>Links to pirated games, cheats or malware</li><li>Spam, overloading the site with automated tools, or trying to break its security</li></ul>
 <h3>What you write</h3>
-<p>Your reviews, ratings, community posts, replies, polls and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account.</p>
+<p>Your reviews, ratings, forum topics, replies, polls and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it.</p>
 <h3>Reporting unlawful content</h3>
-<p>Member pages, reviews and community posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
+<p>Member pages, reviews and forum posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
 <h3>Warnings and bans</h3>
 <p>The administrator may remove content that breaks these terms, warn a member, or close an account for a time or permanently. If you think this was a mistake, you can object through the <a href="#contact">contact</a> section.</p>
 <h3>Accuracy</h3>
@@ -97,7 +98,8 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Username, join date, profile picture, badges</td><td>Your member page</td><td>Everyone</td></tr>
 <tr><td>Your library: games, status, hours, score</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
-<tr><td>Your community posts, replies and the polls you create</td><td>To show on the community page</td><td>Everyone</td></tr>
+<tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
+<tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted</td></tr>
 <tr><td>Posts you report and the reason you write</td><td>To review content that breaks the rules</td><td>The administrator sees the number of reports and the reasons, and the site does not show who reported</td></tr>
 <tr><td>Your personal notes and watchlist</td><td>To show them to you</td><td>Only you on the site</td></tr>
@@ -113,7 +115,7 @@ EN=[('terms','Terms of use',f'''
 <h3>Security</h3>
 <p>Connections are encrypted, access to each member’s data is checked separately in the database, and members can turn on two-step login. If a breach affects your data, you and the authorities required by law will be told without delay.</p>
 <h3>How long it is kept</h3>
-<p>Your data is kept while your account is open. When you delete your account, your library, notes, watchlist, reviews, community posts, votes, likes, profile picture and the messages you sent and received are deleted from the database. Infrastructure providers’ backups and connection logs are deleted when their own retention periods end.</p>
+<p>Your data is kept while your account is open. When you delete your account, your library, notes, watchlist, reviews, forum topics (with the replies under them), replies, votes, likes, profile picture and the messages you sent and received are deleted from the database. Infrastructure providers’ backups and connection logs are deleted when their own retention periods end.</p>
 <h3>Your rights</h3>
 <p>Under KVKK art. 11 and the GDPR you can ask whether your data is processed, request information and a copy, have it corrected or deleted, learn where it was transferred, object to processing, and seek compensation for damage. You can change your library’s visibility, your profile picture and message permission in your account window, and delete your account there. For other requests, write to {IL(HUKUK)} from your account’s email address. Requests are answered free of charge within 30 days at the latest. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or the data protection authority in your country.</p>
 <h3 id="cookies">Cookies and browser storage</h3>
