@@ -108,7 +108,8 @@ u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb
  const dg=(k,ad,c,p)=>c||p?`<a class="b upb ${k}" href="https://www.xbox.com/${en?'en-US':'tr-TR'}/games/store/x/${o[0]}" target="_blank" rel="noopener"><b>${ad}</b><small>${c&&p?'Konsol ve PC’de var':c?'Konsolda var':'PC’de var'}</small></a>`:'';
  return dg('gp','Xbox Game Pass',f.includes('k'),f.includes('p'))+dg('ea','EA Play',f.includes('e'),f.includes('f'))};
 '''+open('fiyat.js').read()+'''const detay=(id,el)=>{'''),
- ('${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>','${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>${g.own?\'\':`<div id="fyt">${fyat(id)}</div>`}'))
+ ('<section aria-label="Süre">','<section aria-label="Fiyat">${fySek(g)}</section>\n<section aria-label="Süre">'),('S.forEach((x,i)=>x.hidden=i!==n);','S.forEach((x,i)=>x.hidden=i!==n);fkSek();'),
+ ('${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>','${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>${g.own||fySek(g)?\'\':`<div id="fyt">${fyat(id)}</div>`}'))
 # Ana sayfanın büyük oyunları: havuz (ozet.json: vit ve hv) her hafta yenilenir (net/veri_yaz.py), sayfa bu havuzdan her gün başka bir takım gösterir
 u=d(u,("const kod=g=>g.own?'':","const kod=g=>g.own?'':g.c?'s'+g.id.slice(1):g.sk?'s'+g.sk:"),("if(k[0]==='n')g.nk=kn;else if(k[0]==='e')","if(k[0]==='s')g.sk=kn;else if(k[0]==='n')g.nk=kn;else if(k[0]==='e')"),
  ("const renkK=g=>RK[g.id]||(kod(g)?Kapak.renk(kod(g)):","const renkK=g=>RK[g.id]||OZ?.hv?.[g.id]?.[1]||(kod(g)&&!/^s/.test(kod(g))?Kapak.renk(kod(g)):"),
@@ -138,6 +139,7 @@ w=open('kabuk.html').read()
 i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
  (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','<svg class="arb" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></label><button id="zl" type="button" aria-label="Bildirimler" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10z"/><path d="M10 20a2.300 2.300 0 0 0 4 0"/></svg><em hidden></em></button><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header><div id="zlp" role="dialog" aria-label="Bildirimler" hidden></div>'),
+ ('<button data-sek="1">Süre</button><button data-sek="2">Yorumlar</button><button data-sek="3">','<button data-sek="1">Fiyat</button><button data-sek="2">Süre</button><button data-sek="3">Yorumlar</button><button data-sek="4">'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
  ('</main>',open('meydan.html').read()+'</main>'),('<h2 id="lb">','<div id="bugun" hidden><div class="bas"><h2>Bugün</h2><button class="b" data-tpg="akis">Hepsini gör</button></div><div id="bgi"></div></div><h2 id="lb">'),('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
@@ -232,7 +234,7 @@ def csp(h):
     assert not re.search(r'<[a-z][^<>]*\son[a-z]+="',h),re.search(r'<[a-z][^<>]*\son[a-z]+="[^"]*"',h)[0][-120:]
     h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><script>'+KORU+'</script>',1)
     o=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',h,re.S))
-    return h.replace('<meta charset="utf-8">',f'''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' {o}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: {GOR}; connect-src 'self' {SU} {GOR}; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="robots" content="noimageindex">''',1)
+    return h.replace('<meta charset="utf-8">',f'''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' {o}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: {GOR}; connect-src 'self' {SU} {GOR} https://www.cheapshark.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="robots" content="noimageindex">''',1)
 AC=open('dil/acik-en.json').read()
 assert '@IMZA@' not in w+en and open('imza.txt').read() not in w+en
 V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=csp(w.replace('@S@',V));en=csp(en.replace('@S@',V))
