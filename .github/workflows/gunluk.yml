@@ -1,4 +1,4 @@
-# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, siteyi yayınlatır.
+# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, Steam fiyatlarını kaydeder (fiyat/), siteyi yayınlatır.
 # Oyun veritabanının tamamını haftalik.yml yeniler. Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Günlük haberler > Run workflow
 name: Günlük haberler
 on:
@@ -23,6 +23,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             hepsi
+            fiyat
             profil
             sahne
             img/b
@@ -39,6 +40,10 @@ jobs:
         run: |
           python3 -I kaynak/net/uyelik.py
           python3 -I kaynak/net/uyelik_yaz.py
+      - name: Steam fiyat geçmişi
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 -I kaynak/net/fiyat.py
       - name: Haberler ve günün anketi
         run: |
           "$RUNNER_TEMP/py/bin/python" -I kaynak/net/haber.py "$RUNNER_TEMP/steam.jsonl" "$RUNNER_TEMP/eski"
@@ -46,7 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A games.json uyelik.json haber.json kaynak/net/uyelik.json
+          git add -A fiyat games.json uyelik.json haber.json kaynak/net/uyelik.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           python3 -I kaynak/net/surum_yaz.py
           git config user.name "github-actions[bot]"

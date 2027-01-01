@@ -720,5 +720,17 @@
  "Bu yazı aşağıda ya da silinmiş.": "This post is further down or was deleted.",
  "Konu silindi.": "Topic deleted.",
  "Yazı silindi.": "Post deleted.",
- "Konu taşındı.": "Topic moved."
+ "Konu taşındı.": "Topic moved.",
+ "Daha eski fiyatlar SteamDB’de": "Older prices on SteamDB",
+ "Steam fiyatı": "Steam price",
+ "Şu an Steam’de satılmıyor.": "Not sold on Steam right now.",
+ "%{0} indirim": "{0}% off",
+ "İndirimin son günü: {0}": "Last day of the sale: {0}",
+ "Kaydettiğimiz en düşük fiyat:": "Lowest price we have recorded:",
+ "Fiyat grafiği. Bütün değişiklikler altındaki listede.": "Price chart. Every change is in the list below it.",
+ "Bütün değişiklikler": "All changes",
+ "Satışta değil": "Not available",
+ "Bu oyunun fiyatını {0} gününden beri kaydediyoruz. Fiyat değişince grafiği burada çıkar.": "We have been recording this game’s price since {0}. Once it changes, a chart appears here.",
+ "Steam ABD mağazası, dolar. Günde üç kez alınır.": "Steam US store, US dollars. Updated three times a day.",
+ "Steam Türkiye mağazası, dolar. Günde üç kez alınır.": "Steam Türkiye store, US dollars. Updated three times a day."
 }

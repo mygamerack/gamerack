@@ -107,7 +107,8 @@ u=d(u,('<a class="b" href="https://store.steampowered.com/app/','<a class="b stb
  const o=Object.hasOwn(UP.o,id)?UP.o[id]:0,en=document.documentElement.lang==='en',f=o?en?o[2]??o[1]:o[1]:'';if(!f||!/^[A-Z0-9]{12}$/.test(o[0]))return'';
  const dg=(k,ad,c,p)=>c||p?`<a class="b upb ${k}" href="https://www.xbox.com/${en?'en-US':'tr-TR'}/games/store/x/${o[0]}" target="_blank" rel="noopener"><b>${ad}</b><small>${c&&p?'Konsol ve PC’de var':c?'Konsolda var':'PC’de var'}</small></a>`:'';
  return dg('gp','Xbox Game Pass',f.includes('k'),f.includes('p'))+dg('ea','EA Play',f.includes('e'),f.includes('f'))};
-const detay=(id,el)=>{'''))
+'''+open('fiyat.js').read()+'''const detay=(id,el)=>{'''),
+ ('${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>','${g.x?`<p>${esc(g.x)}</p>`:\'\'}<div id="tnt"></div>${stm?`<div id="fyt">${fyat(id,cik)}</div>`:\'\'}'))
 # Ana sayfanın büyük oyunları: havuz (ozet.json: vit ve hv) her hafta yenilenir (net/veri_yaz.py), sayfa bu havuzdan her gün başka bir takım gösterir
 u=d(u,("const kod=g=>g.own?'':","const kod=g=>g.own?'':g.c?'s'+g.id.slice(1):g.sk?'s'+g.sk:"),("if(k[0]==='n')g.nk=kn;else if(k[0]==='e')","if(k[0]==='s')g.sk=kn;else if(k[0]==='n')g.nk=kn;else if(k[0]==='e')"),
  ("const renkK=g=>RK[g.id]||(kod(g)?Kapak.renk(kod(g)):","const renkK=g=>RK[g.id]||OZ?.hv?.[g.id]?.[1]||(kod(g)&&!/^s/.test(kod(g))?Kapak.renk(kod(g)):"),
@@ -168,7 +169,7 @@ SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
  ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
  ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
  ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()+open('meydan.css').read()+open('fiyat.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
 w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
