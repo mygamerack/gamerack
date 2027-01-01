@@ -49,7 +49,10 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Yaptığın oyun listeleri</td><td>Listeler sayfasında göstermek</td><td>Herkes, kütüphanen gizli olsa bile. Listeni istediğin zaman silebilirsin.</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
-<tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez</td></tr>
+<tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez. Forum yazılarına verdiğin tepkiler bunun dışındadır.</td></tr>
+<tr><td>Forum yazılarına verdiğin tepkiler ve zamanı</td><td>Yazının altında göstermek, yazana haber vermek</td><td>Herkes tepkini ve adını görür. Ad gösterimi gelmeden önce verilmiş beğeniler yalnız sayı olarak görünür.</td></tr>
+<tr><td>Forum imzan</td><td>Forum yazılarının altında göstermek</td><td>Herkes. Hesap pencerenden silebilirsin.</td></tr>
+<tr><td>Hangi konuyu nereye kadar okuduğun, takip ettiğin konular ve bölümler, kaydettiğin yazılar</td><td>Okumadıklarını ayırmak, yeni yanıtları bildirmek</td><td>Yalnız sen. Konuların görüntülenme sayısında kimin baktığı yazılmaz.</td></tr>
 <tr><td>Bildirdiğin yazılar ve yazdığın neden</td><td>Kurallara aykırı içeriği incelemek</td><td>Yönetici bildirim sayısını ve nedenini görür, kimin bildirdiğini sitede görmez</td></tr>
 <tr><td>Kişisel notların ve takip listen</td><td>Sana göstermek</td><td>Sitede yalnız sen</td></tr>
 <tr><td>Mesajların ve engellediklerin</td><td>Üyeler arası mesajlaşma</td><td>Mesajı sitede gönderen ve alan görür</td></tr>
@@ -128,9 +131,12 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Your teammate requests and the ones you join</td><td>To find people to play with</td><td>Everyone can see your request. The names of those who joined are shown only to you and to the others who joined. Requests close when their time runs out and are deleted after 30 days at the earliest.</td></tr>
 <tr><td>Your yearly game goal</td><td>To show your progress</td><td>Everyone if your library is public, only you if it is private.</td></tr>
 <tr><td>Game lists you make</td><td>To show on the lists page</td><td>Everyone, even if your library is private. You can delete a list at any time.</td></tr>
+<tr><td>Reactions you give to forum posts and when</td><td>To show them under the post and notify its author</td><td>Everyone sees your reaction and name. Likes given before names were shown appear only as a number.</td></tr>
+<tr><td>Your forum signature</td><td>To show it under your forum posts</td><td>Everyone. You can delete it in your account window.</td></tr>
+<tr><td>How far you have read each topic, topics and sections you follow, posts you saved</td><td>To mark what is unread and notify you of new replies</td><td>Only you. View counts do not record who looked.</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
-<tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted</td></tr>
+<tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted. Reactions to forum posts are the exception.</td></tr>
 <tr><td>Posts you report and the reason you write</td><td>To review content that breaks the rules</td><td>The administrator sees the number of reports and the reasons, and the site does not show who reported</td></tr>
 <tr><td>Your personal notes and watchlist</td><td>To show them to you</td><td>Only you on the site</td></tr>
 <tr><td>Your messages and blocked members</td><td>Messaging between members</td><td>The sender and recipient see a message on the site</td></tr>

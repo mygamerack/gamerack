@@ -48,7 +48,7 @@ const girdi=async id=>{if(!await adim())return;ben=id;try{
  sahip=!!await iyi(sb.rpc('yonetici_mi')).catch(()=>false);
  dfCek().then(gskCek);blGon();icyCek();uyDug();draw();if(sahip&&(yonAdres()||ilkYon)){ilkYon=false;yonGit()}else if(YENI&&ilkMsj){const a=ilkMsj;ilkMsj='';msjGit(a==='/'?'':a,0)}else if(UG!=='ben')uyCiz();if(acik)detay(acik);if(ilkGiris&&es!==id&&say0)say('Bu cihazdaki kütüphanen hesabına taşındı.')
 }catch(e){if(ben===id)ben=null;say('Hesabına ulaşılamadı. Değişiklikler bu cihazda duruyor, bağlantı gelince yeniden denenir.');cekT=Date.now()-1e5}};
-const bosalt=()=>{K={};S={};Y={a:'',g:{}};kdirty={};dirty={};ydirty={};dfBos();for(const k of['k','kd','s','dirty','y','yd','sahip'])try{localStorage.removeItem('oyun.'+k)}catch{}};
+const bosalt=()=>{K={};S={};Y={a:'',g:{}};kdirty={};dirty={};ydirty={};dfBos();for(const k of['k','kd','s','dirty','y','yd','sahip','tas'])try{localStorage.removeItem('oyun.'+k)}catch{}};
 const ciktim=()=>{ben=null;BEN=null;sahip=false;YASAK=DURUM=SL=SK=null;SM=[];okunmamis=0;TASLAK.clear();$('uy').classList.remove('yeni');for(const x of document.querySelectorAll('[data-ok1]'))x.hidden=true;kcol=col=ydb=null;klive=live=ylive=false;yazar=null;yonL=[];yonO=null;if(UG==='yon'||UG==='msj'||UG==='sohbet'){UG='uye';if(yonAdres()||msjAdres())history.replaceState(null,'','#kutuphane')}uyDug();draw();if(UG!=='ben')uyGor(UG)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sb&&Date.now()-cekT>12e4)sb.auth.getSession().then(({data})=>{if(data.session)girdi(data.session.user.id)})});
 addEventListener('online',()=>{if(sb)sb.auth.getSession().then(({data})=>{if(data.session)girdi(data.session.user.id)})});
