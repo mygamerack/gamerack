@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
   pages: write
-  actions: read
+  actions: write
 concurrency: haberler
 jobs:
   yenile:
@@ -58,4 +58,5 @@ jobs:
           git commit -qm "Saatlik haberler"
           git pull -q --rebase origin main || { git rebase --abort; echo "Bu sırada başka bir yenileme yazdı, gelecek saat bakılacak"; exit 0; }
           git push origin HEAD:main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          gh workflow run yayin.yml -R "$GITHUB_REPOSITORY" --ref main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true # yalnız Pages kaynağı dal iken gerekir

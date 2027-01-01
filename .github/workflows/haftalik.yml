@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency: haftalik
 jobs:
   yenile:
@@ -77,4 +78,5 @@ jobs:
           git add index.html en.html surum.txt
           git commit -q --amend --no-edit
           git push origin HEAD:main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          gh workflow run yayin.yml -R "$GITHUB_REPOSITORY" --ref main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true # yalnız Pages kaynağı dal iken gerekir

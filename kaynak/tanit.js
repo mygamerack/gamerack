@@ -36,11 +36,13 @@ haber:()=>[['#tpn .hbg>*','Bütün haberler','Başlığa dokununca haber kendi s
 forum:()=>[['.frm-bt','Bölümler','Her bölümün konu sayısını ve son yazılanı burada görürsün. Renkli nokta, okumadığın bir şey var demek.'],
  ['.frm-ctl','Konuları süz','Sırasını değiştir, yalnız okumadıklarını ya da takip ettiklerini göster.'],
  ['.bll','Bölümler','Genel sohbetten oyun önerilerine, konular bölümlere ayrılır. Birini seçince yalnız o bölüm kalır.'],
- ['#tpus','Konu aç','Yeni konu ile sen de yaz. Yanıt gelince zilde görürsün.']],
+ ['#tpus','Ara ya da konu aç','Gelişmiş arama ile eski yazıları bul. Yeni konu ile sen de yaz. Yanıt gelince zilde görürsün.']],
 konu:()=>[['.frm-ust .sr','Konuyu takip et','Yeni yanıtlar zile düşer. Yazdığın konuları kendiliğinden takip edersin.'],
  ['.frm-tp','Tepki ver','Beğen ya da oku açıp başka bir tepki seç. Tepkini ve adını herkes görür.'],
  ['#tpc .frm-ed','Yazını biçimlendir','Kalın yaz, liste yap, bağlantı ekle. @ yazıp bir üyenin adını seçersen ona haber gider.']],
 yaz:()=>[['#tpf .tpb','Konuna ekle','İstersen konuya bir oyun bağla ya da küçük bir anket koy.']],
+fara:()=>[['#f3a','Yazıları ara','Kelime yaz, istersen yazanı, bölümü ve tarihi de seç. Hem konularda hem yanıtlarda arar.']],
+fmod:()=>[['#tpmo','Moderasyon','Bildirilen yazılar, moderatörler ve kimin ne yaptığı burada.']],
 anket:()=>[['#tpr .ank1,#tpr .akg>:first-child','Günün anketi','Her gün yeni bir soru gelir. Oy verince sonucu görürsün, eskiler aşağıda durur.']],
 liste:()=>[['#lsg .srs','Üye listeleri','Üyelerin hazırladığı oyun listeleri. En yenilere ya da en beğenilenlere bak.'],
  ['#tpus','Kendi listeni yap','En iyi 10 korku oyunun gibi bir liste hazırla, istersen paylaş.']],
@@ -71,7 +73,7 @@ sira:()=>[['.grg','Hangisi daha eski?','Önce çıkan oyuna dokun. Yanlış yapa
 oner:()=>[['#ons','Ne istediğini söyle','Vaktini ve canının ne çektiğini seç, sana uyan üç oyun gelsin.']]};
 // Şu an hangi bölüm ekranda? Boşsa ipucu yok
 const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner',gld:'gunluk',sqd:'sirala',hrd:'harca',ttd:TT.res?'':'tablo',kgd:'kiyas'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
- return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj'}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
+ return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj'}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',ara:'fara',mod:'fmod',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
 const tnEl=s=>{if(!s)return[];const l=[],p=s.split('+');for(const x of p){const e=[...document.querySelectorAll(x)].find(e=>{const r=e.getBoundingClientRect();return r.width>20&&r.height>10&&getComputedStyle(e).visibility!=='hidden'});if(e)l.push(e)}return l};
 const tnKayan=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(p.scrollHeight>p.clientHeight+4&&/auto|scroll/.test(getComputedStyle(p).overflowY))return p};
 const tnYer=kay=>{if(!$('tnd').open)return;const a=TN.a[TN.i],l=tnEl(a[0]),W=innerWidth,H=innerHeight,c=$('tnk'),h=c.offsetHeight,w=c.offsetWidth,i=$('tni');

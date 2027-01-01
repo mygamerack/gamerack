@@ -1,0 +1,58 @@
+# Siteyi yayınlar. Depodaki dosyalara ek olarak forumdaki herkese açık konuları arama motorlarının okuyabileceği sayfalara çevirir (kaynak/net/konu_yaz.py).
+# Bu sayfalar depoya kaydedilmez: silinen bir yazı bir sonraki yayında siteden de kalkar, git geçmişinde iz bırakmaz.
+# main dalına her kayıtta, yarım saatte bir ve öbür iş akışları çağırınca çalışır; değişen bir şey yoksa yayımlamaz.
+# Settings > Pages > Source "GitHub Actions" değilse hiçbir şey yapmaz. Elle çalıştırmak için: Actions > Yayın > Run workflow
+name: Yayın
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - name: Yayın yöntemi
+        id: bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type); echo "Pages: $t"
+          if [ "$t" = workflow ]; then echo "gec=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.bak.outputs.gec
+        with:
+          ref: main
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: kaynak/net
+      - name: Konu sayfaları
+        id: konu
+        if: steps.bak.outputs.gec
+        run: python3 -I kaynak/net/konu_yaz.py . https://gamerack.org "$(git rev-parse HEAD)" | tee /dev/stderr | grep '^degisti=' >> "$GITHUB_OUTPUT"
+      - name: Bütün dosyalar
+        if: steps.konu.outputs.degisti == '1'
+        run: |
+          git sparse-checkout disable
+          test -f index.html && test -f konu/index.html && test "$(find img -type f | wc -l)" -gt 100
+          du -sh --exclude=.git .
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.konu.outputs.degisti == '1'
+        with:
+          path: .
+          include-hidden-files: true
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: yayin
+        if: steps.konu.outputs.degisti == '1'
