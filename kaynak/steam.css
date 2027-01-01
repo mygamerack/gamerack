@@ -1,0 +1,4 @@
+/* Steam'den aktarma */
+.stq{display:flex;flex-wrap:wrap;gap:10px}#std{width:min(100%,980px)}#sti>*+*{margin-top:18px}#sti{margin-top:18px}#sti ul{padding-left:22px;line-height:1.45}#sti li+li{margin-top:8px}.stg{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px;border-radius:12px;transition:transform .5s var(--yay)}.stg:active{transform:scale(.96)}.stg img{display:block;width:216px;height:42px}
+#sti .yt button{min-height:46px;font-size:16px;font-weight:600}#sti .yt b{margin-left:6px;opacity:.75}.sta{position:sticky;bottom:0;z-index:2}.sta .b{width:100%;min-height:54px;font-size:17px}.stb{font-size:24px}#sti [disabled]{opacity:.5}
+#sti .oyg small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--soft)}

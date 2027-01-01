@@ -33,6 +33,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Kütüphanen: oyunlar, durum, saat, puan, oynadığın yıllar</td><td>Sitenin ana işlevi</td><td>Seçimine göre herkes ya da yalnız sen. Gizlesen de yönetici toplam oyun ve saat sayını görür.</td></tr>
 <tr><td>Yorumlar, zorluk ve fiyat tahminleri</td><td>Oyun sayfalarında göstermek</td><td>Herkes</td></tr>
 <tr><td>Forum konuların, yanıtların, hazırladığın anketler ve yazıyı düzenlediğin zaman</td><td>Forumda göstermek</td><td>Herkes</td></tr>
+<tr><td>Steam’den aktarırsan: oyunların ve oynama saatlerin</td><td>Seçtiğin oyunları kütüphanene eklemek</td><td>Yalnız sen “Steam’den aktar”a bastığında alınır. Seçtiğin oyunlar kütüphanenin parçası olur ve Supabase’de, İrlanda’da tutulur. Steam şifreni görmeyiz; Steam numaran ve seçmediklerin saklanmaz.</td></tr>
 <tr><td>Yaptığın oyun listeleri</td><td>Listeler sayfasında göstermek</td><td>Herkes, kütüphanen gizli olsa bile. Listeni istediğin zaman silebilirsin.</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
@@ -101,6 +102,7 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Your library: games, status, hours, score, years played</td><td>The main purpose of the site</td><td>Everyone or only you, as you choose. Even if hidden, the administrator sees your total number of games and hours.</td></tr>
 <tr><td>Reviews, difficulty and price guesses</td><td>To show on game pages</td><td>Everyone</td></tr>
 <tr><td>Your forum topics, replies, the polls you create and when you edited a post</td><td>To show in the forum</td><td>Everyone</td></tr>
+<tr><td>If you import from Steam: your games and hours played</td><td>To add the games you choose to your library</td><td>Taken only when you press “Import from Steam”. The games you choose become part of your library and are stored with Supabase in Ireland. We never see your Steam password; your Steam ID and the games you leave out are not stored.</td></tr>
 <tr><td>Game lists you make</td><td>To show on the lists page</td><td>Everyone, even if your library is private. You can delete a list at any time.</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
