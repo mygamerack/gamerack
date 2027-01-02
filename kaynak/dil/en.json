@@ -1075,7 +1075,6 @@
  "Sonucun kopyalandı. İstediğin yere yapıştırabilirsin.": "Your result is copied. Paste it anywhere you like.",
  "Hangisi önce çıktı?": "Which came out first?",
  "Oyun serileri": "Game series",
- "Bir serinin bütün oyunları çıkış sırasıyla, hangilerini bitirdiğinle birlikte.": "Every game in a series in release order, along with the ones you’ve finished.",
  "Serilere bak": "Browse series",
  "Oyun arkadaşı bul": "Find teammates",
  "İlan aç ya da bir ekibe katıl, birlikte oynayın.": "Post a request or join a group and play together.",
@@ -1642,7 +1641,6 @@
  "Sıralamaya bak": "See the ranking",
  "Oyunları en iyiden en kötüye diz, resmini paylaş.": "Rank games from best to worst and share the image.",
  "Tabloyu aç": "Open the list",
- "Fiyat, süre ve puanlar yan yana. Hangisini alacağına karar ver.": "Price, length and scores side by side. Decide which one to buy.",
  "Karşılaştır": "Compare",
  "{0} lig puanı": "{0} points",
  "Forum imzan": "Forum signature",
@@ -2470,5 +2468,11 @@
  "Ekibin işleri": "Work for the team",
  "Talebin yanıtlandı": "Your ticket was answered",
  "Destek yanıtların": "Your support replies",
- "Duyuruyu kapat": "Close the announcement"
+ "Duyuruyu kapat": "Close the announcement",
+ "Fırsatlar ve listeler": "Deals and lists",
+ "Birlikte": "Together",
+ "Süzgeç": "Filters",
+ "{0}, kaldır": "Remove {0}",
+ "Bir serinin bütün oyunları, çıkış sırasıyla.": "Every game in a series, in release order.",
+ "Fiyat, süre ve puanlar yan yana.": "Price, length and scores side by side."
 }

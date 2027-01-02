@@ -14,7 +14,8 @@ const ekBas=()=>{for(const a of document.querySelectorAll(ekSec)){const D=a.data
   a.dataset.ok=1;if(a.dataset.u){if(e?.foto&&FOTO.test(e.foto)){const i=new Image;i.alt='';i.src=e.foto;a.textContent='';a.append(i)}gifKoy(a,id,e?.sus)}else if(D.ark)arkY(a,id,e?.sus);else if(D.yad){if(e?.yonetici){a.classList.add('pk-yn');a.insertAdjacentHTML('beforeend',ONAY)}}else if(D.md)a.innerHTML=mdH(e?.sv,4);else a.innerHTML=a.dataset.bs?bsHtml(e?.sv,id===ben):ekRz(e)}
  if(ekIs.size&&!ekZ)ekZ=setTimeout(async()=>{const l=[...ekIs].slice(0,60);l.forEach(i=>ekIs.delete(i));try{await ekYuk(l)}catch(e){if(e?.code==='PGRST202')YENI=false}ekZ=0;if(l.some(i=>EK.has(i)))ekBas();if(l.includes(ben)&&$('hd').open)arCiz()},30)};
 const ekSil=id=>{EK.delete(id);for(const a of document.querySelectorAll(EKA.map(k=>ekT(k)+`[data-${k}="${id}"]`).join()))if(!a.dataset.yad){delete a.dataset.ok;if(a.dataset.ark){a.replaceChildren();delete a.dataset.ds;a.style.removeProperty('--zr')}}ekBas()};
-new MutationObserver(ekBas).observe(document.body,{childList:true,subtree:true});
+// Yalnız yeni eklenen parçanın içine bakılır, bütün sayfa her değişiklikte taranmaz
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.isConnected&&(n.matches(ekSec)||n.firstElementChild&&n.querySelector(ekSec)))return ekBas()}).observe(document.body,{childList:true,subtree:true});
 // Kütüphaneden kazanılan rozetler
 const kazan=l=>{const h=l.reduce((t,[,o])=>t+o.h,0),p=l.filter(([,o])=>o.s).length;return[l.length>=100?['Arşivci','altin','100 oyun']:l.length>=25&&['Koleksiyoncu','mavi','25 oyun'],h>=2000?['Efsane','altin','2.000 saat']:h>=500&&['Maratoncu','yesil','500 saat'],p>=20&&['Puancı','mor','20 oyuna puan']].filter(Boolean).map(([a,r,n])=>rz(`${a}`,r).replace('<span',`<span title="${n}"`)).join('')};
 
