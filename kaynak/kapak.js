@@ -15,7 +15,9 @@ const en=b=>b.displayWidth||b.width,boyu=b=>b.displayHeight||b.height;
 const indir=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);const s=kuy.then(()=>coz(r));kuy=s.catch(()=>{});return s};
 // Açılmış en çok iki sayfa kalır; iş bitince onlar da kapanır
 const sayfa=u=>{let p=ac.get(u);if(p)ac.delete(u);else{p=indir(u);p.catch(()=>ac.delete(u))}ac.set(u,p);while(ac.size>2)at(ac.keys().next().value);clearTimeout(bos);bos=setTimeout(()=>{for(const k of[...ac.keys()])at(k)},1200);return p};
-const at=k=>{const p=ac.get(k);ac.delete(k);p.then(b=>setTimeout(()=>b.close(),300)).catch(()=>{})};
+const at=k=>{const p=ac.get(k);ac.delete(k);p.then(b=>setTimeout(()=>{b.kul?b.son=1:b.close()},300)).catch(()=>{})};
+// Kapaklar tek seferde değil, küçük dilimlerle çizilir: arada kareler akar, sayfa geçişi takılmaz. Çizim sürerken sayfa görseli kapatılmaz (kul)
+let dil=0;const nefes=()=>{const t=performance.now();if(t-dil<4)return;return new Promise(r=>setTimeout(()=>{dil=performance.now();r()}))};
 const birak=()=>{for(const k of[...ac.keys()])at(k)};
 // Kapak renkleri önceden çıkarıldı (hepsi/renk.json, kapak başına 16 bit): kart, kapağı inmeden kendi rengini alır
 let RK={};const renkler=j=>{for(const k in j){const s=atob(j[k]),a=new Uint16Array(s.length/2);for(let i=0;i<a.length;i++)a[i]=s.charCodeAt(i*2)|s.charCodeAt(i*2+1)<<8;RK[k]=a}};
@@ -25,7 +27,7 @@ const hareketsiz=()=>document.documentElement.classList.contains('still');
 // Aynı sayfadaki kapaklar tek açılışta çizilir
 const sira=new Map();let is=0;
 // En çok üç sayfa aynı anda iner; sıra beklerken ekrandan çıkan kapaklar atlanır
-const yur=async()=>{if(is>2)return;is++;await 0;while(sira.size){const[u,S]=sira.entries().next().value;sira.delete(u);if(![...S].some(c=>c.isConnected&&c.iste&&!c.dolu))continue;try{const b=await sayfa(u);for(const c of S)if(c.isConnected&&!c.dolu&&c.iste)await bas(c,b,c.dataset.kap,yer(c.dataset.kap))}catch{}}is--};
+const yur=async()=>{if(is>2)return;is++;await 0;while(sira.size){const[u,S]=sira.entries().next().value;sira.delete(u);if(![...S].some(c=>c.isConnected&&c.iste&&!c.dolu))continue;let b;try{b=await sayfa(u);b.kul=(b.kul||0)+1;for(const c of S)if(c.isConnected&&!c.dolu&&c.iste){await nefes();if(c.iste&&!c.dolu)await bas(c,b,c.dataset.kap,yer(c.dataset.kap))}}catch{}if(b&&!--b.kul&&b.son)b.close()}is--};
 const ciz=c=>{c.iste=1;if(c.dolu)return;const u=yer(c.dataset.kap).url;sira.has(u)||sira.set(u,new Set());sira.get(u).add(c);yur()};
 const sil=c=>{c.iste=0;if(c.dolu){c.width=c.height=1;c.dolu=0}};
 const gorenler=new Map(),bakan=(kok,el)=>{let io=gorenler.get(kok);if(!io){io=new IntersectionObserver(es=>{for(const e of es){const c=e.target.querySelector('canvas');e.target.yakin=e.isIntersecting;if(c)e.isIntersecting?ciz(c):sil(c)}},{root:kok,rootMargin:'350px 0px'});io.g=new WeakSet;gorenler.set(kok,io)}
@@ -35,4 +37,7 @@ const sahne=async k=>{if(k.startsWith('img/'))return indir(k);const c=document.c
  if(k.startsWith('kap:')){const o=yer(k.slice(4)),t=document.createElement('canvas');t.width=o.w;t.height=o.h;t.iste=1;t.dataset.kap=k.slice(4);await bas(t,await sayfa(o.url),t.dataset.kap,o);x.drawImage(t,0,o.h*.03,o.w,o.h*.94,0,0,96,54);x.filter='blur(2px)';x.drawImage(c,0,0)}
  else{const g=x.createLinearGradient(20,0,96,54);g.addColorStop(0,'#1a181c');g.addColorStop(1,k.slice(5));x.fillStyle=g;x.fillRect(0,0,96,54)}
  return createImageBitmap(c)};
-return{birak,kare,piksel,en,boyu,ciz,sil,bakan,sahne,renk,renkler,kopya(a,b){if(a?.dolu){b.width=a.width;b.height=a.height;b.getContext('2d',{alpha:false}).drawImage(a,0,0);b.dolu=1}else ciz(b)}}})();
+// Büyük görsel arka plan işçisinde küçülür; işçi yoksa ya da başaramazsa iş burada yapılır
+let isci=null,isNo=0;const isB=new Map(),kucult=async(m,...a)=>{if(kare(m)&&isci!==0&&self.Worker)try{if(!isci){isci=new Worker('gorsel.js');isci.onmessage=e=>{isB.get(e.data.n)?.(e.data.b);isB.delete(e.data.n)};isci.onerror=()=>{isci=0;for(const f of isB.values())f();isB.clear()}}
+ const n=++isNo,f=m.clone(),b=await new Promise(r=>{isB.set(n,r);isci.postMessage({n,f,a},[f])});if(b)return b}catch{}return createImageBitmap(m,...a)};
+return{kucult,nefes,birak,kare,piksel,en,boyu,ciz,sil,bakan,sahne,renk,renkler,kopya(a,b){if(a?.dolu){b.width=a.width;b.height=a.height;b.getContext('2d',{alpha:false}).drawImage(a,0,0);b.dolu=1}else ciz(b)}}})();

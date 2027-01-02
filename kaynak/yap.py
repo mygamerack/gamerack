@@ -145,6 +145,10 @@ u=d(u,("$('l3'),kutup());","$('l3'),kutup()),ktCiz();"),("const Kabuk1=Kabuk({du
  ("""`${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen""","""`<div class="uyar cam1"><label class="uya"><span>Üye ara</span>${svg4(KTI.ara)}<input id="uq" type="search" maxlength="20" autocomplete="off" placeholder="Üye ara" value="${esc(uyQ)}"></label>${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen"""),
  ("""Yönetim</button>':''}<label class="uya">Üye ara<input id="uq" type="search" maxlength="20" autocomplete="off" value="${esc(uyQ)}"></label><div id="uyl">""","""Yönetim</button>':''}</div><div id="uyl">"""))
 # Bütün oyun kartları cam kart olur
+# Hız: boş aramada adlar küçük harfe çevrilmez; öteki sekmelerin içeriği site boştayken hazırlanır, geçiş anına iş kalmaz
+u=d(u,("&&low(g.n+' '+g.s).includes(ar))","&&(!ar||low(g.n+' '+g.s).includes(ar)))"),
+ ("kirli.add(i);cizSayfa(Kabuk1.aktif)}","kirli.add(i);cizSayfa(Kabuk1.aktif);clearTimeout(hazZ);hazZ=setTimeout(hazir1,1200)}"),
+ ("const draw=()=>{","let hazZ=0;const hazBos=self.requestIdleCallback?f=>requestIdleCallback(f,{timeout:3000}):f=>setTimeout(f,250),hazir1=()=>hazBos(()=>{const i=[1,2].find(i=>kirli.has(i)&&i!==Kabuk1.aktif);if(i==null||document.hidden||document.querySelector('dialog[open]'))return;cizSayfa(i);hazir1()});\nconst draw=()=>{"))
 u=d(u,('return`<article class="card" ${krt(g,p)}><div class="cr">${box(g)}','return`<article class="card kuk" ${krt(g,p)}><div class="cr">${box(g)}${g.pc?`<span class="kuk-r" title="Steam yorumlarının olumlu oranı"><b>%${g.pc}</b><span>olumlu</span></span>`:\'\'}'),
  ("${g.pc?`<p class=\"pn\" title=\"Steam yorumlarının olumlu oranı\"><b>%${g.pc}</b>olumlu</p>`:''}${cik&&p!==2","${cik&&p!==2"),
  ("${g.own?'':`<p class=\"su\">${sureYazi(g)}</p>`}${g.s?","${!g.own&&sureYazi(g)?`<p class=\"su\">${svg4(KTI.saat)}<span>${sureYazi(g)}</span></p>`:''}${g.s?"),
@@ -182,11 +186,13 @@ KBK=d(open('kabuk.js').read(),("'h2,.orn,#oz,.cb,.tur,.buyuk,article'","'h2,.orn
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
 KBK=d(KBK,(' onload="this.style.opacity=1"',''),("</div>`;const c=kap.querySelector('canvas');","</div>`;kap.querySelector('img')?.addEventListener('load',e=>{e.target.style.opacity=1});const c=kap.querySelector('canvas');"),("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
+# Kaydırma yeri her karede ölçülmez, kaydırma olayından alınır: tarayıcı aynı karede iki kez yerleşim hesaplamaz
+KBK=d(KBK,("const dongu=t=>{","const KY=SY.map(()=>0);SY.forEach((s,i)=>s.addEventListener('scroll',()=>{KY[i]=s.scrollTop},{passive:true}));\nconst dongu=t=>{"),("if(s.hidden){s.hidden=false;is.sayfa(i);","if(s.hidden){s.hidden=false;is.sayfa(i);KY[i]=s.scrollTop;"),("const k0=SY[0].scrollTop,k1=SY[1].scrollTop,","const k0=KY[0],k1=KY[1],"),("s:SY[kis(Math.round(poz),0,3)].scrollTop","s:KY[kis(Math.round(poz),0,3)]"))
 KBK=d(KBK,("'Takip','Kütüphanem'],ADR=['tum','yakinda','takip','kutuphane']",'''"Takip","Kütüphanem","Topluluk"],SKS=["Oyunlar","Yakında","Takip","Kitaplık","Topluluk"],SEY=i=>`<b class="gu">${SEK[i]}</b><b class="dk">${SKS[i]}</b><sup hidden></sup>`,ADR=['tum','yakinda','takip','kutuphane','topluluk']'''),
  ('SEK.map((s,i)=>`<button data-i="${i}">${s}<sup hidden></sup></button>`)','SEK.map((s,i)=>`<button data-i="${i}">${SEY(i)}</button>`)'),("SEK.map(s=>`<span>${s}<sup hidden></sup></span>`)","SEK.map((s,i)=>`<span>${SEY(i)}</span>`)"),
  ("for(let i=0;i<3;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 3+(x-T[3].x)/T[3].w}","for(let i=0;i<4;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 4+(x-T[4].x)/T[4].w}"),
  ("const i=kis(Math.floor(p),0,2);","const i=kis(Math.floor(p),0,3);"),("aktif=kis(i,0,3);","aktif=kis(i,0,4);"),("b=T[3].x;if(x<a)","b=T[4].x;if(x<a)"),("kis(pozu(x),0,3),i=Math.min(2,p|0)","kis(pozu(x),0,4),i=Math.min(3,p|0)"),
- ("p>3?3+(p-3)*.3:p","p>4?4+(p-4)*.3:p"),("const i=kis(p|0,0,2);","const i=kis(p|0,0,3);"),("SY[kis(Math.round(poz),0,3)]","SY[kis(Math.round(poz),0,4)]"))
+ ("p>3?3+(p-3)*.3:p","p>4?4+(p-4)*.3:p"),("const i=kis(p|0,0,2);","const i=kis(p|0,0,3);"),("KY[kis(Math.round(poz),0,3)]","KY[kis(Math.round(poz),0,4)]"))
 # Büyütülen pencerede fare ve ekran ölçüleri pencerenin kendi ölçüsüne çevrilir
 CAM=d(open('cam.js').read(),("const r=pf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;","const r=pf.getBoundingClientRect(),z=r.width/pf.offsetWidth||1,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;"),
  ("const r=s.getBoundingClientRect(),w=","const r0=s.getBoundingClientRect(),z=r0.width/s.offsetWidth||1,innerWidth=self.innerWidth/z,innerHeight=self.innerHeight/z,r={left:r0.left/z,top:r0.top/z,bottom:r0.bottom/z,width:r0.width/z},w="))
@@ -270,5 +276,5 @@ AC=open('dil/acik-en.json').read()
 assert '@IMZA@' not in w+en and open('imza.txt').read() not in w+en
 V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=csp(w.replace('@S@',V));en=csp(en.replace('@S@',V))
 os.makedirs(SITE+'dil',exist_ok=True);open(SITE+'dil/en.json','w').write(AC);open(SITE+'en.html','w').write(en)
-os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V)
+os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V);open(SITE+'gorsel.js','w').write(open('gorsel.js').read())
 print('üyelikli',V,D,len(w.encode()))
