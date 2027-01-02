@@ -55,4 +55,11 @@ html:not(.still) #marka .mrk g>*{animation:rafa .8s cubic-bezier(.3,1.5,.5,1) ba
 @media(prefers-reduced-motion:no-preference){#upl .upb{animation:upb .5s cubic-bezier(.2,.9,.25,1) backwards}}@keyframes upb{from{opacity:0;transform:translateY(10px)}}
 #kim a.stb{background:#1467b3;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff33}
 /* Açılışta kapak şeridinin boyu belli olana dek başlık çizilmez: yazı önce aşağıda görünüp sonra sıçramaz */
-main:has(#kadran:not([style])) .s{visibility:hidden}
+main.acl .s{visibility:hidden}
+/* Vurgu rengi kökte canlandırılırsa tarayıcı her karede bütün siteyi yeniden hesaplar ve sayfa geçişi takılır. Renk kökte bir anda değişir, yumuşak akış yalnız ekranda görünen küçük bölümlerde olur */
+:root{transition:none}
+#sahne,#sahne1,#ust,.kyk :is(.bas,.cb,.tur,footer){transition:--c .9s ease;--par:color-mix(in oklab,var(--c) 82%,#fff);--koy:color-mix(in oklab,var(--c) 7%,#141316);--yuz:color-mix(in oklab,var(--c) 15%,#1d1b1f);--soft:color-mix(in oklab,var(--c) 16%,#c9c6c6);--cams:radial-gradient(120% 90% at 50% 115%,color-mix(in oklab,var(--c) 55%,#0000),#0000 70%),linear-gradient(#ffffff66,#ffffff2b 45%,#ffffff47)}
+.kyk :is(.bas,.cb,.tur,footer) :is(.bas,.cb,.tur){transition:none}
+.still :is(#sahne,#sahne1,#ust,.bas,.cb,.tur,footer){transition:none}@media(prefers-reduced-motion:reduce){:is(#sahne,#sahne1,#ust,.bas,.cb,.tur,footer){transition:none!important}}
+/* İlk üç parça durur: bazı telefonlarda ucu ekranın altından görünür */
+.yol>.ic>:nth-child(n+4),.yol>footer{display:none!important}
