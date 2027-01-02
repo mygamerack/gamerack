@@ -21,6 +21,10 @@ const pnGit=(t,g='ozet',no='',a=1)=>{if(t==='yon'&&!sahip)t='mod';if(t!=='dst'&&
  if(ay&&UG==='yon'){pnNav();pnIc(1);pnCek()}else uyGor(t==='dst'?'dst':'yon');Kabuk1.SY[3].scrollTop=0};
 const pnOku=(h=location.hash,a=0)=>{const m=/^#(yonetim|moderator|destek)(?:\/([a-z]+|\d+))?(?:\/([0-9a-f-]{1,36}))?$/.exec(h);if(!m)return false;if(m[1]==='destek'){pnGit('dst','ozet',m[2]==='yeni'||/^\d+$/.test(m[2]||'')?m[2]:'',a);return true}if(!sahip&&!pnEkip())return false;pnGit(m[1]==='yonetim'?'yon':'mod',m[2]||'ozet',m[3]||'',a);return true};
 const pnBos=()=>{PN.is++;Object.assign(PN,{v:null,o:null,h:null,ekip:null,no:''})};
+// Panel ve Destek hiçbir sekmeye ait değil: bir sekmeye geçince kapanır, Kütüphanem kendi listesiyle açılır
+const pnAyril=i=>{const k=()=>{PN.is++;uyGor('ben')};if(i===3)return k();setTimeout(()=>{if((UG==='yon'||UG==='dst')&&Kabuk1.aktif!==3)k()},900)};
+// Panelde üstteki arama bütün oyunlarda arar
+addEventListener('input',e=>{if(e.target.id==='q'&&Kabuk1.yersiz)Kabuk1.git(0)},true);
 const pnBas=()=>UG==='dst'?'Destek':PN.t==='yon'?'Yönetici paneli':'Moderatör paneli';
 
 // --- kabuk: solda menü, sağda sayfa. Dar ekranda menü tek bir seçim kutusu olur

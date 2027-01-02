@@ -139,7 +139,7 @@ u=d(u,('OZ&&innerWidth>799?','OZ&&(innerWidth>1640||innerWidth>799&&innerWidth<1
 u=d(u,('/*DILJS*/',open('kitaplik.js').read()+open('tazele.js').read()+'/*DILJS*/'))
 i=u.index('const kkart=([id,o])=>{');j=u.index('\n',i);u=u[:i]+'const kkart=x=>ktKart(x);'+u[j:]
 i=u.index(' return`<div id="oz"><div id="sayi"><div><b>${say3(hep.length)}');j=u.index("${q.trim()?'':`<div class=\"ay\" id=\"oneri\">",i);u=u[:i]+' return`${ktUst({hep,oyn,h,p,en,B,sn,op})}\n'+u[j:]
-u=d(u,("$('l3'),kutup());","$('l3'),kutup()),ktCiz();"),("const Kabuk1=Kabuk({dur:()=>stop,","const Kabuk1=Kabuk({gir:()=>ktHaz&&ktGir(),dur:()=>stop,"),
+u=d(u,("$('l3'),kutup());","$('l3'),kutup()),ktCiz();"),("const Kabuk1=Kabuk({dur:()=>stop,","const Kabuk1=Kabuk({gir:()=>ktHaz&&ktGir(),ayril:i=>pnAyril(i),dur:()=>stop,"),("const a=Kabuk1.aktif;$('q').placeholder=","const a=Kabuk1.yersiz?0:Kabuk1.aktif;$('q').placeholder="),
  ("if(!b)uyCiz()};","if(!b)uyCiz();ktGir()};"),("const uyYaz=h=>{const e=$('l3u');e.innerHTML=h;Kapak.bakan(Kabuk1.SY[3],e)};","const uyYaz=h=>{const e=$('l3u');e.innerHTML=h;Kapak.bakan(Kabuk1.SY[3],e);ktYaz()};"),
  ("const e=$('uyl');if(!e)return;e.innerHTML=(uyL","const e=$('uyl');if(!e)return;const yz=(uyL"),("Daha fazla üye göster</button>');Kapak.bakan(Kabuk1.SY[3],e)};","Daha fazla üye göster</button>');if(e.yz===yz)return;e.innerHTML=e.yz=yz;Kapak.bakan(Kabuk1.SY[3],e);ktCiz()};"),
  ("""`${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen""","""`<div class="uyar cam1"><label class="uya"><span>Üye ara</span>${svg4(KTI.ara)}<input id="uq" type="search" maxlength="20" autocomplete="off" placeholder="Üye ara" value="${esc(uyQ)}"></label>${BEN?'':'<div class="uyc"><p>Üye ol, kütüphanen"""),
@@ -201,6 +201,13 @@ KBK=d(KBK,("'Takip','Kütüphanem'],ADR=['tum','yakinda','takip','kutuphane']",'
  ("for(let i=0;i<3;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 3+(x-T[3].x)/T[3].w}","for(let i=0;i<4;i++)if(x<=T[i+1].x)return i+(x-T[i].x)/(T[i+1].x-T[i].x);return 4+(x-T[4].x)/T[4].w}"),
  ("const i=kis(Math.floor(p),0,2);","const i=kis(Math.floor(p),0,3);"),("aktif=kis(i,0,3);","aktif=kis(i,0,4);"),("b=T[3].x;if(x<a)","b=T[4].x;if(x<a)"),("kis(pozu(x),0,3),i=Math.min(2,p|0)","kis(pozu(x),0,4),i=Math.min(3,p|0)"),
  ("p>3?3+(p-3)*.3:p","p>4?4+(p-4)*.3:p"),("const i=kis(p|0,0,2);","const i=kis(p|0,0,3);"),("KY[kis(Math.round(poz),0,3)]","KY[kis(Math.round(poz),0,4)]"))
+# Yönetim, moderatör ve destek sayfaları hiçbir sekmeye ait değildir: o sayfalarda sekme camı kaybolur
+KBK=d(KBK,("let sur=null,aktif=0,poz=0;","const gz=yay(1,170,18);let sur=null,aktif=0,poz=0,ysz=false;"),("const git=(i,h)=>{","const git=(i,h)=>{if(ysz)is.ayril(i);"),
+ ("const p=k.b-(e.clientX-k.x)/innerWidth-k.v/innerWidth*.16;","const p=k.b-(e.clientX-k.x)/innerWidth-k.v/innerWidth*.16;if(ysz&&Math.round(p)===aktif){mx.t=T[aktif].x;mw.t=T[aktif].w;return}"),
+ ("const YY=[bz,","const YY=[gz,bz,"),("ile(mx,dt);ile(mw,dt);","gz.t=ysz&&aktif===3&&!sur?0:1;ile(gz,dt);const gx=Math.max(0,gz.x);ile(mx,dt);ile(mw,dt);"),
+ ("lw=gn-Math.min(gn*.16,yas*.3),","lw=(gn-Math.min(gn*.16,yas*.3))*gx,"),("+esn.x*3,bh-5);","+esn.x*3,bh-5)*gx;"),
+ ("len:V.len=[R.x+lx,R.y+R.h/2,lw/2,lh/2]","len:V.len=gx>.03?[R.x+lx,R.y+R.h/2,lw/2,lh/2]:[-999,-999,0,0]"),
+ ("return{yaz,akit,","return{get yersiz(){return ysz&&aktif===3},ayir(v){if(ysz===v)return false;ysz=v;TB.forEach((b,n)=>n===aktif&&!v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));uyan();return true},yaz,akit,"))
 # Büyütülen pencerede fare ve ekran ölçüleri pencerenin kendi ölçüsüne çevrilir
 CAM=d(open('cam.js').read(),("const r=pf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;","const r=pf.getBoundingClientRect(),z=r.width/pf.offsetWidth||1,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;"),
  ("const r=s.getBoundingClientRect(),w=","const r0=s.getBoundingClientRect(),z=r0.width/s.offsetWidth||1,innerWidth=self.innerWidth/z,innerHeight=self.innerHeight/z,r={left:r0.left/z,top:r0.top/z,bottom:r0.bottom/z,width:r0.width/z},w="))
