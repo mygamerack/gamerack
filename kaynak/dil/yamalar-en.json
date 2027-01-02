@@ -90,5 +90,9 @@
  [
   "hTar=s=>tamT(s)?fmt(s):s;",
   "hTar=s=>tamT(s)?fmt(s):DIL.w(s||'');"
+ ],
+ [
+  "`${FR.o.n||'Oyun'} forumu`",
+  "`${FR.o.n||'Oyun'} forum`"
  ]
 ]

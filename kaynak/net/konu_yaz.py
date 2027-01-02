@@ -122,6 +122,9 @@ def ana():
     except Exception:eski={}
     try:durum=al(YAYIN+f'/konu/durum.txt?{int(time.time())}',dene=2).decode().strip()
     except Exception:durum=''
+    # haftalık sohbet ve çıkan oyunların konusu: zamanı geldiyse veritabanı kendisi açar (forum4.sql), değilse hiçbir şey olmaz
+    try:print('kendiliğinden açılan konu:',rpc('forum_otomatik',{}))
+    except Exception as x:print('forum_otomatik çalışmadı:',type(x).__name__)
     try:
         H=rpc('forum_harita',{});yeni={}
         for h in H:

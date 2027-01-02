@@ -1,6 +1,6 @@
 # Yasal bilgiler sayfaları: yasal.html (Türkçe) ve legal.html (İngilizce). yap.py çağırır.
 HUKUK,DESTEK='gamerack.legal@gmail.com','gamerack.support@gmail.com'
-GUN=('1 Ocak 2027','January 1, 2027')
+GUN=('2 Ocak 2027','January 2, 2027')
 IL=lambda a:f'<a href="mailto:{a}">{a}</a>'
 TR=[('kosullar','Kullanım koşulları',f'''
 <p>Gamerack, video oyunları için ücretsiz bir arşiv ve kişisel kütüphane sitesidir. Siteyi kullanarak bu koşulları kabul edersin. Kabul etmiyorsan siteyi kullanma.</p>
@@ -11,7 +11,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Yasak olanlar</h3>
 <ul><li>Hakaret, tehdit, taciz, nefret söylemi, müstehcen içerik ve yasa dışı paylaşımlar</li><li>Başkasının kişisel bilgilerini izinsiz paylaşmak</li><li>Hakkı sana ait olmayan bir resmi profil resmi yapmak ya da izinsiz içerik paylaşmak</li><li>Korsan oyun, hile ya da zararlı yazılım bağlantısı vermek</li><li>İstenmeyen toplu mesaj göndermek, siteyi otomatik araçlarla zorlamak, güvenliğini aşmaya çalışmak</li></ul>
 <h3>Yazdıkların</h3>
-<p>Yorumların, puanların, forum konuların, yanıtların, anketlerin, oyun listelerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir.</p>
+<p>Yorumların, puanların, forum konuların, yanıtların, anketlerin, oyun listelerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir. Haftalık sohbet ve çıkan oyunların konuları, “Gamerack” adlı site hesabıyla kendiliğinden açılır.</p>
 <h3>Hukuka aykırı içerik bildirimi</h3>
 <p>Üye sayfalarında, yorumlarda ve forum yazılarında “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, üç ayrı üyenin bildirdiği yazı inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
 <h3>Uyarı ve engelleme</h3>
@@ -51,7 +51,9 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Yaptığın oyun listeleri</td><td>Listeler sayfasında göstermek</td><td>Herkes, kütüphanen gizli olsa bile. Listeni istediğin zaman silebilirsin.</td></tr>
 <tr><td>Forum bildirimlerine en son baktığın zaman</td><td>Hangi yanıtların yeni olduğunu sana göstermek</td><td>Yalnız sen</td></tr>
 <tr><td>Siteyi en son ne zaman kullandığın</td><td>Çevrimiçi üyeleri ve son görülmeyi göstermek</td><td>Herkes. Hesap ayarlarından kapatırsan zaman silinir ve artık saklanmaz. Engellediklerin göremez.</td></tr>
-<tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez. Forum yazılarına verdiğin tepkiler bunun dışındadır.</td></tr>
+<tr><td>Anket oyların ve beğenilerin</td><td>Sonuçları saymak, aynı üyenin iki kez oy vermesini önlemek</td><td>Sitede yalnız toplam sayı görünür, kimin oy verdiği görünmez. Süresi bitmemiş bir forum anketindeki oyunu, anketi hazırlayan izin verdiyse geri çekebilirsin. Forum yazılarına verdiğin tepkiler bunun dışındadır.</td></tr>
+<tr><td>Bir konuya o an yanıt yazdığın bilgisi</td><td>Konuda “yazıyor” göstermek</td><td>O konuya bakanlar, yazmayı bıraktıktan sonra en çok on saniye. Yazdığın metin göndermeden önce hiçbir yere gitmez. Çevrimiçi görünmeyi kapattıysan bu bilgi hiç kaydedilmez.</td></tr>
+<tr><td>Forum kupaların ve aylık yardım sıralaman</td><td>Forumda yardım edenleri göstermek</td><td>Herkes. Konu, yanıt, çözüm, aldığın ve verdiğin tepki ve forum anketi oyu sayılarından her seferinde yeniden hesaplanır.</td></tr>
 <tr><td>Forum yazılarına verdiğin tepkiler ve zamanı</td><td>Yazının altında göstermek, yazana haber vermek</td><td>Herkes tepkini ve adını görür. Ad gösterimi gelmeden önce verilmiş beğeniler yalnız sayı olarak görünür.</td></tr>
 <tr><td>Forum imzan</td><td>Forum yazılarının altında göstermek</td><td>Herkes. Hesap pencerenden silebilirsin.</td></tr>
 <tr><td>Hangi konuyu nereye kadar okuduğun, takip ettiğin konular ve bölümler, kaydettiğin yazılar</td><td>Okumadıklarını ayırmak, yeni yanıtları bildirmek</td><td>Yalnız sen. Konuların görüntülenme sayısında kimin baktığı yazılmaz.</td></tr>
@@ -99,7 +101,7 @@ EN=[('terms','Terms of use',f'''
 <h3>What is not allowed</h3>
 <ul><li>Insults, threats, harassment, hate speech, obscene content and illegal posts</li><li>Sharing someone else’s personal information without permission</li><li>Using a profile picture or posting content you have no right to use</li><li>Links to pirated games, cheats or malware</li><li>Spam, overloading the site with automated tools, or trying to break its security</li></ul>
 <h3>What you write</h3>
-<p>Your reviews, ratings, forum topics, replies, polls, game lists and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it.</p>
+<p>Your reviews, ratings, forum topics, replies, polls, game lists and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it. The weekly chat and the topics about newly released games are opened automatically by the site account named “Gamerack”.</p>
 <h3>Reporting unlawful content</h3>
 <p>Member pages, reviews and forum posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
 <h3>Warnings and bans</h3>
@@ -142,7 +144,9 @@ EN=[('terms','Terms of use',f'''
 <tr><td>How far you have read each topic, topics and sections you follow, posts you saved</td><td>To mark what is unread and notify you of new replies</td><td>Only you. View counts do not record who looked.</td></tr>
 <tr><td>When you last opened your forum notifications</td><td>To show you which replies are new</td><td>Only you</td></tr>
 <tr><td>When you last used the site</td><td>To show who is online and when members were last seen</td><td>Everyone. If you turn it off in your account settings, the time is deleted and no longer stored. Members you block cannot see it.</td></tr>
-<tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted. Reactions to forum posts are the exception.</td></tr>
+<tr><td>Your poll votes and likes</td><td>To count results and keep one vote per member</td><td>The site shows only totals, not who voted. You can withdraw your vote from a forum poll that is still open if its author allows changes. Reactions to forum posts are the exception.</td></tr>
+<tr><td>The fact that you are writing a reply to a topic right now</td><td>To show “is typing” in the topic</td><td>People viewing that topic, for at most ten seconds after you stop typing. The text itself goes nowhere until you send it. If you have turned off appearing online, this is never recorded.</td></tr>
+<tr><td>Your forum trophies and monthly helper ranking</td><td>To show who helps in the forum</td><td>Everyone. They are worked out each time from your number of topics, replies, solutions, reactions given and received, and forum poll votes.</td></tr>
 <tr><td>Posts you report and the reason you write</td><td>To review content that breaks the rules</td><td>The administrator and moderators see the number of reports and the reasons, and the site does not show who reported</td></tr>
 <tr><td>Your personal notes and watchlist</td><td>To show them to you</td><td>Only you on the site</td></tr>
 <tr><td>Your messages and blocked members</td><td>Messaging between members</td><td>The sender and recipient see a message on the site</td></tr>
