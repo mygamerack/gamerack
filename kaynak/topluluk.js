@@ -25,9 +25,9 @@ const durumBak=async()=>{const d=await yeniMi();if(!d)return!!YASAK;const once=o
  if(YASAK){YASAK=null;$('yad').open&&$('yad').close();girdi(ben)}
  for(const e of document.querySelectorAll('[data-ok1]'))e.hidden=!okunmamis,e.textContent=okunmamis>99?'99+':okunmamis;$('uy').classList.toggle('yeni',okunmamis>0);
  if(okunmamis>once&&UG!=='sohbet')say(okunmamis===1?'Yeni bir mesajın var.':`${okunmamis} okunmamış mesajın var.`);
- if(d.uyari?.length)uyariAc(d.uyari[0]);return false};
+ inRoz();if(d.uyari?.length)uyariAc(d.uyari[0]);return false};
 const zaman=t=>new Date(t).toLocaleString('tr',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const yasakAc=()=>{const y=YASAK;$('yt').textContent='Hesabın yasaklandı';$('ym2').textContent=y.neden?`Neden: ${y.neden}`:'';$('yz').textContent=y.bitis?`Yasak ${zaman(y.bitis)} tarihinde kalkacak.`:'Yasak süresiz.';$('yab').hidden=true;$('yc2').hidden=false;const d=$('yad');d.dataset.tur='yasak';if(!d.open){for(const x of document.querySelectorAll('dialog[open]'))x.close();d.showModal()}};
+const yasakAc=()=>{const y=YASAK;$('yt').textContent='Hesabın yasaklandı';$('ym2').textContent=y.neden?`Neden: ${y.neden}`:'';$('yz').textContent=y.bitis?`Yasak ${zaman(y.bitis)} tarihinde kalkacak.`:'Yasak süresiz.';$('yab').hidden=true;$('yc2').hidden=false;$('yitz').hidden=!pnVar();const d=$('yad');d.dataset.tur='yasak';if(!d.open){for(const x of document.querySelectorAll('dialog[open]'))x.close();d.showModal()}};
 let uyNo=0;const uyariAc=u=>{if(document.querySelector('dialog[open]'))return;uyNo=u.id;$('yt').textContent='Yönetimden uyarı';$('ym2').textContent=u.metin;$('yz').textContent=zaman(u.t);$('yab').hidden=false;$('yc2').hidden=true;$('yad').dataset.tur='uyari';$('yad').showModal()};
 $('yab').onclick=async()=>{const n=uyNo;try{await iyi(sb.rpc('uyari_okudum',{no:n}));$('yad').close();DURUM.uyari=DURUM.uyari.filter(x=>x.id!==n);if(DURUM.uyari[0])uyariAc(DURUM.uyari[0])}catch(e){$('yz').textContent=hata(e)}};
 $('yad').addEventListener('cancel',e=>{if($('yad').dataset.tur==='uyari')e.preventDefault()});
@@ -73,7 +73,7 @@ const boyla=e=>{e.style.height='auto';e.style.height=Math.min(140,e.scrollHeight
 $('l3u').addEventListener('submit',e=>{if(e.target.id==='msf'){e.preventDefault();smYolla()}});
 $('l3u').addEventListener('input',e=>{if(e.target.id==='mst'){TASLAK.set(SK.yol||SK.ad,e.target.value);boyla(e.target)}});
 $('l3u').addEventListener('keydown',e=>{if(e.target.id==='mst'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();smYolla()}});
-$('l3u').addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;if(d.msj)msjGit(d.msj);else if(d.mgeri)msjGit();else if(d.ugir)girisAc();else if(d.meski)smEski();else if(d.yonet)yuAc(d.yonet);
+$('l3u').addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;if(d.msj)msjGit(d.msj);else if(d.mgeri)msjGit();else if(d.ugir)girisAc();else if(d.meski)smEski();else if(d.yonet){if(pnEkip())pnGit(PN.t==='dst'?sahip?'yon':'mod':PN.t,'uye',d.yonet);else yuAc(d.yonet)}
  else if(d.mengel){const k=SK;try{await iyi(sb.rpc('engelle',{kim:k.id,durum:!SE}));if(SK!==k)return;SE=!SE;seCiz();slCek()}catch(x){$('msh').textContent=hata(x)}}});
 // Açık sohbet 5 saniyede bir, genel durum 40 saniyede bir sorulur; sayfa gizliyken sorulmaz
 let tk=0;setInterval(()=>{if(document.hidden||!sb||!ben||!YENI)return;tk++;if(!YASAK&&UG==='sohbet'&&Kabuk1.aktif===3&&SK?.id&&!SE)smCek().catch(()=>{});if(!YASAK&&tk%3===0&&(UG==='msj'||UG==='sohbet')&&Kabuk1.aktif===3)slCek();if(tk%8===0)durumBak()},5000);

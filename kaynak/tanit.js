@@ -48,6 +48,9 @@ yeni:()=>[['#tpny .knl','Neler yeni','Bütün bölümlerdeki son konu ve yanıtl
 kupa:()=>[['.f4sr','En çok yardım edenler','Çözüm seçilen ve faydalı bulunan yanıtlar puan kazandırır. Her ay sıfırdan başlar.'],
  ['.f4kl','Kupalar','Forumda yazdıkça kazanırsın. Ne kadar kaldığını çubuk gösterir.']],
 fara:()=>[['#f3a','Yazıları ara','Kelime yaz, istersen yazanı, bölümü ve tarihi de seç. Hem konularda hem yanıtlarda arar.']],
+dst:()=>[['#pni .pnb .b.ana','Ekibe yaz','Sorununu, önerini ya da şikâyetini buradan anlat. Moderatörlere ya da yalnız yönetime yazmayı seçersin.'],['#pni .tls','Yanıtı takip et','Talebe dokununca konuşma açılır. Yanıt gelince zil haber verir.']],
+pyon:()=>[['.pnl,#pnsec','Yönetici paneli','Üyeler, ekip, duyurular, ayarlar ve destek talepleri bu menüde.'],['.pnsl','Bekleyen işler','Sayıya dokununca o işin sayfası açılır.']],
+pmod:()=>[['.pnl,#pnsec','Moderatör paneli','Bildirilen yazılar, destek talepleri, üyeler ve kayıtlar bu menüde.'],['.pnsl','Bekleyen işler','Sayıya dokununca o işin sayfası açılır.']],
 fmod:()=>[['#tpmo','Moderasyon','Bildirilen yazılar, moderatörler ve kimin ne yaptığı burada.']],
 anket:()=>[['#tpr .ank1,#tpr .akg>:first-child','Günün anketi','Her gün yeni bir soru gelir. Oy verince sonucu görürsün, eskiler aşağıda durur.']],
 liste:()=>[['#lsg .srs','Üye listeleri','Üyelerin hazırladığı oyun listeleri. En yenilere ya da en beğenilenlere bak.'],
@@ -82,7 +85,7 @@ sira:()=>[['.grg','Hangisi daha eski?','Önce çıkan oyuna dokun. Yanlış yapa
 oner:()=>[['#ons','Ne istediğini söyle','Vaktini ve canının ne çektiğini seç, sana uyan üç oyun gelsin.']]};
 // Şu an hangi bölüm ekranda? Boşsa ipucu yok
 const tnNer=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>x.id!=='tnd').pop();if(d)return{bud:'bul',grd:'sira',ond:'oner',gld:'gunluk',sqd:'sirala',hrd:'harca',ttd:TT.res?'':'tablo',kgd:'kiyas'}[d.id]||'';if(!$('zlp').hidden)return'';if(Kabuk1.acik)return'oyun';const a=Kabuk1.aktif;
- return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj'}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',ara:'fara',mod:'fmod',yeni:'yeni',kupa:'kupa',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
+ return a===0?'ana':a===1?'yak':a===2?idG?'ind':'tak':a===3?{ben:'kut',uye:'uye',kisi:'kisi',msj:'msj',dst:PN.no?'':'dst',yon:pnEkip()&&PN.g==='ozet'?'p'+PN.t:''}[UG]||'':({akis:'top',haber:'haber',forum:'forum',konu:'konu',yaz:'yaz',anket:'anket',ark:'ark',ara:'fara',mod:'fmod',yeni:'yeni',kupa:'kupa',liste:LS.g==='hep'?'liste':''}[tpG]??(tpG==='ek'?YN.g==='ilan'&&IL2.yaz?'':YN.g==='seri'&&YN.s?'seri1':YN.g:''))};
 const tnEl=s=>{if(!s)return[];const l=[],p=s.split('+');for(const x of p){const e=[...document.querySelectorAll(x)].find(e=>{const r=e.getBoundingClientRect();return r.width>20&&r.height>10&&getComputedStyle(e).visibility!=='hidden'});if(e)l.push(e)}return l};
 const tnKayan=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(p.scrollHeight>p.clientHeight+4&&/auto|scroll/.test(getComputedStyle(p).overflowY))return p};
 const tnYer=kay=>{if(!$('tnd').open)return;const a=TN.a[TN.i],l=tnEl(a[0]),W=innerWidth,H=innerHeight,c=$('tnk'),h=c.offsetHeight,w=c.offsetWidth,i=$('tni');

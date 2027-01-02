@@ -5,7 +5,7 @@ const modM=()=>sahip||DURUM?.mod===true;
 const puR=p=>p>=8?'#7fe0a0':p>=5?'#e8d27a':'#f08f86';
 const hfCek=async()=>{if(F3===false)return;try{HFT=await mrpc('forum_hafta',{});F3=true}catch(e){if(e?.code==='PGRST202')F3=false}if(Kabuk1.aktif===4)tpYaz()};
 const hfH=()=>HFT.length?`<section class="cam1 bll f3h"><h3>Haftanın konuları</h3>${HFT.map((k,i)=>`<button type="button" data-tpk="${k.id}"><i>${i+1}</i><span><b>${esc(k.baslik)}</b><small>${[+k.tepki?`${say3(+k.tepki)} tepki`:'',+k.yazan?`${say3(+k.yazan)} kişi yazdı`:''].filter(Boolean).join(', ')}</small></span></button>`).join('')}</section>`:'';
-const ustF=()=>(F3?'<button type="button" class="b" data-f3="ara">Gelişmiş arama</button>':'')+(F3&&modM()?`<button type="button" class="b" data-f3="yon">Moderasyon${SKY.length?` <b class="ynr">${SKY.length}</b>`:''}</button>`:'')+ustD();
+const ustF=()=>(F3?'<button type="button" class="b" data-f3="ara">Gelişmiş arama</button>':'')+(F3&&modM()?`<button type="button" class="b" data-f3="yon">Moderasyon${(n=>n?` <b class="ynr">${n}</b>`:'')(pnEkip()?+DURUM.is.bildirim+ +DURUM.is.onay:SKY.length)}</button>`:'')+ustD();
 const f3Git=(g,a=1)=>{tpGit(g,a);if(g==='mod'&&modM())moCek()};
 // --- ortak pencere: o.bas başlık, o.ic içerik, o.dug düğme, o.yap gönderince çağrılır (hata metni döndürebilir)
 const f3Ac=o=>{f3G=o;$('f3dt').textContent=o.bas;$('f3di').innerHTML=o.ic;$('f3dh').textContent='';$('f3ds').hidden=!o.dug;$('f3db').textContent=o.dug||'';if(!$('f3d').open)$('f3d').showModal();$('f3d').scrollTop=0;ekBas();o.dug&&$('f3di').querySelector('input,textarea')?.focus({preventScroll:true})};
@@ -78,7 +78,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-f3
  if(d.ksec){f3G.hedef=+d.ksec;for(const x of $('f3kl').children)x.setAttribute('aria-pressed',x===b);return}
  if(d.gr)return d.gr==='yeni'?grYeni():grBil();
  if(d.grs){if(grS.size<19)grS.set(d.grs,d.ad);$('grq').value='';$('grl').innerHTML='';grC();return $('grq').focus()}if(d.grc){grS.delete(d.grc);return grC()}
- if(k==='ara')return f3Git('ara');if(k==='yon')return f3Git('mod');
+ if(k==='ara')return f3Git('ara');if(k==='yon')return pnEkip()?pnGit('mod'):f3Git('mod');
  if(k==='temizle'){Object.assign(AF,{a:'',k:'',b:'',e:'',n:'hepsi',t1:'',t2:'',s:'yeni',l:null,sy:1});$('f3a').remove();$('f3l').remove();return tpYaz()}
  if(k==='bolum'){const h=b.closest('.frm-i').querySelectorAll('.frm-m .frm-bs2')[+d.i];return h&&glide(h)}
  if(k==='yazi')return yaziGit(no);

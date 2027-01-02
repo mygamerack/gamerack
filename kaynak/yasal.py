@@ -13,7 +13,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Yazdıkların</h3>
 <p>Yorumların, puanların, forum konuların, yanıtların, anketlerin, oyun listelerin ve profil resmin sana aittir ve sorumluluğu sendedir. Bunları paylaşarak, sitede gösterilmeleri için Gamerack’e ücretsiz ve yalnız bu amaçla sınırlı bir izin verirsin. Bu izin içeriği ya da hesabını sildiğinde sona erer. Bir konuyu sildiğinde altındaki yanıtlar da silinir. Haftalık sohbet ve çıkan oyunların konuları, “Gamerack” adlı site hesabıyla kendiliğinden açılır.</p>
 <h3>Hukuka aykırı içerik bildirimi</h3>
-<p>Üye sayfalarında, yorumlarda ve forum yazılarında “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları yayından önce denetlenmez; bildirilen içerik incelenir, üç ayrı üyenin bildirdiği yazı inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
+<p>Üye sayfalarında, yorumlarda ve forum yazılarında “bildir”, oyun sayfalarında “Telif ya da hata bildir” bağlantısı vardır. Üye olmayanlar da {IL(HUKUK)} adresine yazabilir. Üyelerin yazdıkları kural olarak yayından önce denetlenmez (spam’e karşı bazı kelimeler gizlenebilir, yeni üyelerin yazıları kısa süre onay bekleyebilir); bildirilen içerik incelenir, üç ayrı üyenin bildirdiği yazı inceleme bitene kadar gizlenir, hukuka aykırı bulunan gecikmeden kaldırılır.</p>
 <h3>Uyarı ve engelleme</h3>
 <p>Yönetici, bu koşullara aykırı içeriği kaldırabilir, üyeyi uyarabilir, hesabı süreli ya da süresiz kapatabilir. Haksız olduğunu düşünüyorsan <a href="#iletisim">iletişim</a> bölümünden itiraz edebilirsin.</p>
 <h3>Bilgilerin doğruluğu</h3>
@@ -62,6 +62,8 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <tr><td>Mesajların ve engellediklerin</td><td>Üyeler arası mesajlaşma</td><td>Mesajı sitede gönderen ve alan görür</td></tr>
 <tr><td>Kurduğun ve katıldığın mesaj grupları, gruba yazdıkların</td><td>Birden çok üyeyle mesajlaşmak</td><td>Yalnız gruptaki üyeler. Sonradan eklenen üye, eklenmeden önce yazılanları görmez. Mesaj almayı kapattıysan gruba eklenemezsin; gruptan dilediğinde ayrılabilirsin.</td></tr>
 <tr><td>Uyarı ve engelleme kayıtları</td><td>Kuralları uygulamak</td><td>Sen ve yönetici</td></tr>
+<tr><td>Destek taleplerin ve ekiple yazışman</td><td>Sorununu çözmek, şikâyetini ya da itirazını incelemek</td><td>Moderatörlere yazdıklarını moderatörler ve yönetici, yönetime yazdıklarını yalnız sen ve yönetici görür. Kapanan talepler 180 gün sonra silinir.</td></tr>
+<tr><td>Aldığın uyarılar, uyarı puanların, yasakların ve ekibin hesabınla ilgili notları</td><td>Kuralları tutarlı uygulamak</td><td>Moderatörler ve yönetici. Uyarılarını sen de Destek sayfasında görürsün. Ekibin notlarını öğrenmek için yönetime yazabilirsin.</td></tr>
 <tr><td>Moderatörlerin yaptığı işlemler: kim, ne zaman, hangi yazıda ne yaptı ve silinen yazının başı</td><td>Haksız işlemleri fark edip düzeltmek</td><td>Moderatörler ve yönetici. Kayıtlar 180 gün sonra silinir.</td></tr>
 <tr><td>Son giriş zamanı, IP adresi gibi teknik kayıtlar</td><td>Güvenlik ve kötüye kullanımı önlemek</td><td>Yönetici ve altyapı sağlayıcısı</td></tr></tbody></table></div>
 <p>Mesajlar ve notlar uçtan uca şifreli değildir. Veritabanını yöneten kişi teknik olarak bunlara erişebilir; bu erişim yalnız bakım, güvenlik ya da yasal zorunluluk için kullanılır. Mesajlarda şifre ya da banka bilgisi paylaşma.</p>
@@ -103,7 +105,7 @@ EN=[('terms','Terms of use',f'''
 <h3>What you write</h3>
 <p>Your reviews, ratings, forum topics, replies, polls, game lists and profile picture belong to you and are your responsibility. By posting them you give Gamerack a free permission, limited to showing them on the site. It ends when you delete the content or your account. Deleting a topic also deletes the replies under it. The weekly chat and the topics about newly released games are opened automatically by the site account named “Gamerack”.</p>
 <h3>Reporting unlawful content</h3>
-<p>Member pages, reviews and forum posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. What members write is not checked before it appears; reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
+<p>Member pages, reviews and forum posts have a “report” link, and game pages have a “Report copyright or an error” link. You can also write to {IL(HUKUK)} without an account. As a rule, what members write is not checked before it appears (to fight spam, some words may be hidden and posts by new members may briefly wait for approval); reported content is reviewed, a post reported by three different members is hidden until the review is done, and content found to be unlawful is removed without delay.</p>
 <h3>Warnings and bans</h3>
 <p>The administrator may remove content that breaks these terms, warn a member, or close an account for a time or permanently. If you think this was a mistake, you can object through the <a href="#contact">contact</a> section.</p>
 <h3>Accuracy</h3>
@@ -152,6 +154,8 @@ EN=[('terms','Terms of use',f'''
 <tr><td>Your messages and blocked members</td><td>Messaging between members</td><td>The sender and recipient see a message on the site</td></tr>
 <tr><td>Message groups you create or join, and what you write in them</td><td>Messaging with several members</td><td>Only members of the group. Someone added later cannot see what was written before they joined. You can’t be added if you turned messages off, and you can leave a group at any time.</td></tr>
 <tr><td>Warning and ban records</td><td>To apply the rules</td><td>You and the administrator</td></tr>
+<tr><td>Your support tickets and the conversation with the team</td><td>To solve your problem and review your complaint or appeal</td><td>Moderators and the administrator see what you write to the moderators. Only you and the administrator see what you write to the admin. Closed tickets are deleted after 180 days.</td></tr>
+<tr><td>Warnings you receive, warning points, bans and the team’s notes about your account</td><td>To apply the rules consistently</td><td>Moderators and the administrator. You can also see your warnings on the Support page. To ask about the team’s notes, write to the admin.</td></tr>
 <tr><td>Actions by moderators: who did what, when and on which post, and the beginning of a deleted post</td><td>To notice and correct unfair actions</td><td>Moderators and the administrator. Records are deleted after 180 days.</td></tr>
 <tr><td>Technical records such as last sign-in time and IP address</td><td>Security and preventing abuse</td><td>The administrator and the infrastructure provider</td></tr></tbody></table></div>
 <p>Messages and notes are not end-to-end encrypted. The person who manages the database can technically access them; that access is used only for maintenance, security or a legal obligation. Do not share passwords or bank details in messages.</p>
