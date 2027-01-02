@@ -1,4 +1,4 @@
-# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, Steam ve Xbox fiyatlarını kaydeder (fiyat/), siteyi yayınlatır.
+# Günde üç kez, Türkiye saatiyle 08:17, 16:17 ve 00:17'de haberleri ve günün anketini (haber.json), yaklaşan oyunların çıkış tarihlerini ve Game Pass / EA Play listesini yeniler, Steam ve Xbox fiyatlarını kaydeder (fiyat/), bedava oyunları, Game Pass hareketlerini ve sistem gereksinimlerini (gerek/) yeniler, siteyi yayınlatır.
 # Oyun veritabanının tamamını haftalik.yml yeniler. Bu dosya değişince de çalışır. Elle çalıştırmak için: Actions > Günlük haberler > Run workflow
 name: Günlük haberler
 on:
@@ -16,7 +16,7 @@ concurrency: haftalik
 jobs:
   yenile:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -25,6 +25,7 @@ jobs:
           sparse-checkout: |
             hepsi
             fiyat
+            gerek
             profil
             sahne
             img/b
@@ -41,6 +42,7 @@ jobs:
         run: |
           python3 -I kaynak/net/uyelik.py
           python3 -I kaynak/net/uyelik_yaz.py
+          python3 -I kaynak/net/gpass.py
       - name: Steam fiyat geçmişi
         continue-on-error: true
         timeout-minutes: 8
@@ -52,6 +54,16 @@ jobs:
       - name: İndirimler listesi
         continue-on-error: true
         run: python3 -I kaynak/net/indirim.py
+      - name: Bedava oyunlar
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 -I kaynak/net/bedava.py
+      - name: Sistem gereksinimleri (her çalışmada 190 oyun)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          python3 -I kaynak/net/gerek_al.py 190
+          python3 -I kaynak/net/gerek_yaz.py
       - name: Steam bilgisini saatlik haberler için sakla
         continue-on-error: true
         run: cp "$RUNNER_TEMP/steam.jsonl" steam.jsonl
@@ -71,7 +83,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A fiyat games.json uyelik.json haber.json gundem.json kaynak/net/uyelik.json
+          git add -A fiyat gerek gp.json games.json uyelik.json haber.json gundem.json kaynak/net/uyelik.json kaynak/net/gp-gecmis.json kaynak/net/gerek.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

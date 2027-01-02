@@ -108,3 +108,5 @@ const f4Tik=async b=>{const d=b.dataset,k=d.f4;
  if(k==='bitir'&&!emin(b,'Emin misin? Bitir'))return;if(tpOyuyor)return;tpOyuyor=1;
  try{if(k==='oy'){const v=(KO.oylarim||[]).map(Number);if(!v.includes(i))await f4Oyla([i])}else if(k==='oyver')await f4Oyla([...(ANS.get(KO.id)||[])]);else if(k==='geri')await f4Oyla([]);else if(k==='bitir'){await iyi(sb.rpc('anket_bitir',{hangi:KO.id}));await konTaze();tpYaz()}}catch(x){say(hata(x))}finally{tpOyuyor=0}};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-f4]');if(!b)return;e.stopPropagation();f4Tik(b)},true);
+// Yıl hedefi madalyası (bilgi.js)
+MDR.hedef='#c4552f';F4C.hedef='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 12h.010';
